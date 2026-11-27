@@ -177,6 +177,22 @@ def validate_live_read_plan(
         raise SafetyError("Live read contracts are invalid")
 
     safety.assert_matches_openapi(effective_schema)
+    manual_ids = {
+        operation_id
+        for operation_id, entry in safety.operations.items()
+        if entry.effect == "read" and entry.live_policy == "manual_only"
+    }
+    manual_operations = {
+        operation_id: operation
+        for operation_id, operation in operation_contract.items()
+        if type(operation) is LiveOperation and operation.kind == "manual_read"
+    }
+    if manual_operations.keys() != manual_ids:
+        raise SafetyError("Manual read roles do not match the operation safety catalog")
+    for operation_id, manual_operation in manual_operations.items():
+        route = effective_schema["paths"].get(manual_operation.path, {})
+        if route.get(manual_operation.method.lower(), {}).get("operationId") != operation_id:
+            raise SafetyError("Manual read endpoint does not match the effective OpenAPI")
     automatic_read_ids = safety.automatic_read_ids
     allowlisted_read_ids = frozenset(
         operation_id

@@ -19,7 +19,7 @@ _EFFECTS = frozenset(
 _LIVE_POLICIES = frozenset({"automatic", "lifecycle_only", "manual_only", "blocked"})
 _ALLOWED_POLICIES = {
     "auth": frozenset({"automatic", "blocked"}),
-    "read": frozenset({"automatic", "blocked"}),
+    "read": frozenset({"automatic", "manual_only", "blocked"}),
     "create": frozenset({"lifecycle_only", "manual_only", "blocked"}),
     "update": frozenset({"lifecycle_only", "manual_only", "blocked"}),
     "delete": frozenset({"lifecycle_only", "manual_only", "blocked"}),

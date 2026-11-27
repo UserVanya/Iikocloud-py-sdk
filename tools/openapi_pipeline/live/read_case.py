@@ -19,6 +19,7 @@ class ReadCapability(str, Enum):
 
 
 class NoLiveTargetCode(str, Enum):
+    DEMO_ORDER_PROFILE = "orders_require_demo_profile"
     ENDPOINT = "endpoint_unavailable"
     CITY = "city_unavailable"
     STREET = "street_unavailable"

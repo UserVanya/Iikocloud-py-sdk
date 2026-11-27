@@ -43,6 +43,17 @@ def _write_generated_fixture(package: Path, *, broken: bool = False) -> None:
     (package / "py.typed").write_bytes(b"")
 
 
+def _write_sdk_project(root: Path, description: str) -> Path:
+    (root / "pyproject.toml").write_bytes(Path("pyproject.toml").read_bytes())
+    (root / "README.md").write_text(description)
+    package = root / "src/iikocloud_client"
+    _write_generated_fixture(package)
+    (package / "_contracts").mkdir()
+    (package / "_contracts/__init__.py").write_text("")
+    (package / "_contracts/rate-limits.yaml").write_text("version: 2\n")
+    return package
+
+
 def test_runtime_dependencies_are_exact_task_11_dependencies() -> None:
     assert RUNTIME_DEPENDENCIES == (
         "httpx>=0.28,<1",
@@ -54,10 +65,14 @@ def test_runtime_dependencies_are_exact_task_11_dependencies() -> None:
 
 def test_root_project_uses_exact_task_11_src_packaging_metadata() -> None:
     project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    lock = tomllib.loads(Path("uv.lock").read_text(encoding="utf-8"))
+    (root_package,) = (
+        package for package in lock["package"] if package["source"] == {"editable": "."}
+    )
 
     assert project["project"] == {
         "name": "iikocloud-client",
-        "version": "0.3.0",
+        "version": root_package["version"],
         "description": "Generated async Python SDK for iiko Cloud API",
         "readme": "README.md",
         "requires-python": ">=3.10",
@@ -99,9 +114,7 @@ def test_package_check_group_and_recursive_lock_match_runtime_closure() -> None:
     assert package_checks_module.locked_runtime_requirements(Path.cwd()) == (
         LOCKED_RUNTIME_REQUIREMENTS
     )
-    assert ("exceptiongroup==1.3.1" in LOCKED_RUNTIME_REQUIREMENTS) is (
-        sys.version_info < (3, 11)
-    )
+    assert ("exceptiongroup==1.3.1" in LOCKED_RUNTIME_REQUIREMENTS) is (sys.version_info < (3, 11))
 
 
 def test_recursive_lock_closure_evaluates_markers_for_simulated_python_310() -> None:
@@ -514,6 +527,9 @@ def test_installed_import_smoke_requires_empty_py_typed_marker(tmp_path: Path) -
 def test_root_wheel_smoke_uses_same_offline_isolated_install(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    from zipfile import ZipFile
+
+    _write_sdk_project(tmp_path, "Root package description")
     (tmp_path / "uv.lock").write_bytes(Path("uv.lock").read_bytes())
     monkeypatch.setenv("PYTHONPATH", "/poisoned/source")
     monkeypatch.setenv("PIP_INDEX_URL", "https://credentials.invalid/simple")
@@ -524,7 +540,19 @@ def test_root_wheel_smoke_uses_same_offline_isolated_install(
         if command[:2] == ["uv", "build"]:
             output = Path(command[command.index("--out-dir") + 1])
             output.mkdir(parents=True)
-            (output / "iikocloud_client-0.0.0-py3-none-any.whl").write_bytes(b"wheel")
+            assert kwargs["cwd"] != tmp_path
+            assert (kwargs["cwd"] / "pyproject.toml").read_bytes() == (
+                tmp_path / "pyproject.toml"
+            ).read_bytes()
+            metadata = tomllib.loads((tmp_path / "pyproject.toml").read_text())
+            prefix = "iikocloud_client-" + metadata["project"]["version"]
+            with ZipFile(output / f"{prefix}-py3-none-any.whl", "w") as archive:
+                for source in (kwargs["cwd"] / "src").rglob("*"):
+                    if source.is_file():
+                        archive.write(source, source.relative_to(kwargs["cwd"] / "src"))
+                for field in ("METADATA", "WHEEL", "RECORD"):
+                    archive.writestr(f"{prefix}.dist-info/{field}", field)
+
         if command[:2] == ["uv", "venv"]:
             environment = Path(command[-1])
             (environment / "bin").mkdir(parents=True)
@@ -664,3 +692,87 @@ def test_generated_contract_gate_cannot_import_healthy_legacy_checkout(
         package_checks_module.verify_generated_contracts(tmp_path, checked)
 
     assert not list(checked.rglob("__pycache__"))
+
+
+def test_pair_wheel_uses_only_current_sources_when_setuptools_cache_contains_retired_module(
+    tmp_path,
+):
+    from zipfile import ZipFile
+
+    from tools.openapi_pipeline.local_update import _wheel
+
+    _write_sdk_project(tmp_path, "Current public description")
+    old = tmp_path / "build/lib/iikocloud_client/retired.py"
+    old.parent.mkdir(parents=True)
+    old.write_text("# previous release")
+    (tmp_path / ".env").write_text("private-fixture")
+    result = _wheel(tmp_path)
+    with ZipFile(result) as archive:
+        assert "iikocloud_client/retired.py" not in archive.namelist()
+        assert archive.read("iikocloud_client/_contracts/rate-limits.yaml") == b"version: 2\n"
+        assert archive.read("iikocloud_client/py.typed") == b""
+        assert (
+            "Current public description"
+            in archive.read(
+                next(n for n in archive.namelist() if n.endswith("/METADATA"))
+            ).decode()
+        )
+    assert old.read_text() == "# previous release"
+
+
+@pytest.mark.parametrize(
+    "changed", ["README.md", "src/iikocloud_client/_contracts/rate-limits.yaml"]
+)
+def test_changed_build_inputs_do_not_replace_previous_wheel(tmp_path, changed):
+    from tools.openapi_pipeline.package_checks import build_project_wheel
+
+    _write_sdk_project(tmp_path, "Initial description")
+    output = tmp_path / "build/pair-wheel"
+    accepted = build_project_wheel(tmp_path, output)
+    previous = accepted.read_bytes()
+
+    def change_input(command, **kwargs):
+        result = subprocess.run(command, **kwargs)
+        (tmp_path / changed).write_text("edited during build")
+        return result
+
+    with pytest.raises(PipelineError, match="metadata input changed|source bytes differ"):
+        build_project_wheel(tmp_path, output, runner=change_input)
+    assert accepted.read_bytes() == previous
+
+
+@pytest.mark.parametrize(
+    "defect", ["extra", "missing", "changed", "extra_root", "missing_rate_contract"]
+)
+def test_wheel_contract_detects_unmatched_public_files_and_bytes(tmp_path, defect):
+    from zipfile import ZipFile
+
+    from tools.openapi_pipeline.package_checks import _verify_wheel_payload
+
+    source = tmp_path / "item.py"
+    source.write_bytes(b"current")
+    rate = tmp_path / "rate-limits.yaml"
+    rate.write_bytes(b"version: 2")
+    inputs = {
+        "iikocloud_client/item.py": source,
+        "iikocloud_client/_contracts/rate-limits.yaml": rate,
+    }
+    payload = {name: path.read_bytes() for name, path in inputs.items()}
+    if defect == "missing":
+        del payload["iikocloud_client/item.py"]
+    elif defect == "missing_rate_contract":
+        del payload["iikocloud_client/_contracts/rate-limits.yaml"]
+    elif defect == "changed":
+        payload["iikocloud_client/item.py"] = b"old"
+    elif defect == "extra":
+        payload["iikocloud_client/retired.py"] = b""
+    else:
+        payload["outside_package.pth"] = b""
+    wheel = tmp_path / "iikocloud_client-0.4.0-py3-none-any.whl"
+    with ZipFile(wheel, "w") as archive:
+        for name, value in payload.items():
+            archive.writestr(name, value)
+        for field in ("METADATA", "WHEEL", "RECORD"):
+            archive.writestr("iikocloud_client-0.4.0.dist-info/" + field, field)
+    with pytest.raises(PipelineError, match="Wheel source"):
+        _verify_wheel_payload(wheel, inputs)

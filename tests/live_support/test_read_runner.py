@@ -798,6 +798,22 @@ async def test_second_terminal_append_failure_stops_without_false_summary() -> N
     assert report.finished == []
 
 
+def test_manual_operation_in_catalog_is_ineligible_for_ordinary_read_plan() -> None:
+    regular = _case("regular")
+    manual = _case("manual_example")
+    contract = MappingProxyType({
+        "regular": LiveOperation("read", None, "POST", "/regular"),
+        "manual_example": LiveOperation("manual_read", None, "POST", "/manual"),
+    })
+    sdk = cast(GeneratedLiveSdk, _FakeSdk(operation_contract=contract))
+    ordinary = read_runner_module._validated_plan_contract(
+        ReadPlan.build((regular,)), contract, sdk
+    )
+    assert tuple(ordinary) == ("regular",)
+    with pytest.raises(SafetyError, match="preflight"):
+        read_runner_module._validated_plan_contract(ReadPlan.build((manual,)), contract, sdk)
+
+
 def test_contract_validation_failure_detaches_safety_error_context() -> None:
     marker = "synthetic-private-validation-value"
     plan = ReadPlan.build((_case("a_read"),))

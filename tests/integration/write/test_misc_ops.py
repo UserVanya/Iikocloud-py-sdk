@@ -20,7 +20,7 @@ async def test_misc_ops_barcodes_webhook_awake_clear(
     live_sdk: GeneratedLiveSdk,
     live_profile: ResolvedLiveProfile,
 ) -> None:
-    """Misc sweep: webhook no-op update, awake, clear stop list.
+    """Wake the demo terminal and read its stop list.
 
     Product barcodes left the sweep with upstream 9.8.6.1 (2026-09-25): the inventory
     barcode endpoint was removed upstream and its nomenclature replacement is not yet
@@ -28,7 +28,6 @@ async def test_misc_ops_barcodes_webhook_awake_clear(
     """
     from iikocloud_client import (
         AwakeTerminalGroupsRequest,
-        ClearStopListRequest,
         StopListsRequest,
     )
 
@@ -59,12 +58,4 @@ async def test_misc_ops_barcodes_webhook_awake_clear(
             organizationIds=[organization_id],
             terminalGroupsIds=[terminal_group_id],
         ),
-    )
-    await exec_write(
-        live_sdk,
-        "clear_stop_list",
-        ClearStopListRequest(
-            organizationId=organization_id,
-            terminalGroupId=terminal_group_id,
-        ).model_dump(mode="json", by_alias=True),
     )

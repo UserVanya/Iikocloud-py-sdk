@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from .errors import PipelineError
 from .paths import RepoPaths
@@ -13,6 +14,8 @@ COMMANDS = (
     "sync",
     "verify",
     "upstream-check",
+    "notify-upstream",
+    "update-local",
     "capture-evidence",
     "discover-read-targets",
     "promote-evidence",
@@ -33,6 +36,13 @@ def build_parser() -> argparse.ArgumentParser:
             command_parser.add_argument("--accept-current-upstream", action="store_true")
         elif command == "upstream-check":
             command_parser.add_argument("--fail-on-drift", action="store_true")
+        elif command == "notify-upstream":
+            command_parser.add_argument("--write-issues", action="store_true")
+            command_parser.add_argument("--base-file", type=Path)
+            command_parser.add_argument("--upstream-file", type=Path)
+        elif command == "update-local":
+            command_parser.add_argument("--manager", type=Path, required=True)
+            command_parser.add_argument("--expected-sha256", required=True)
         elif command == "sync":
             command_parser.add_argument("--offline", action="store_true")
         elif command == "capture-evidence":
@@ -96,6 +106,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise PipelineError(
                     "Upstream OpenAPI drift detected; review build/reports/upstream-diff.*"
                 )
+        elif args.command == "notify-upstream":
+            from .notifications import GitHubIssues, check_upstream
+
+            tracker = GitHubIssues() if args.write_issues else None
+            print(check_upstream(RepoPaths.discover().root, tracker=tracker,
+                                 base_file=args.base_file, upstream_file=args.upstream_file))
+        elif args.command == "update-local":
+            from .local_update import update_local
+
+            print(update_local(RepoPaths.discover().root, args.manager, args.expected_sha256))
         elif args.command == "capture-evidence":
             from . import evidence
 

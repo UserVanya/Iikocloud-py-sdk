@@ -50,6 +50,7 @@ class OtherSyntheticRequest:
 class SyntheticApi:
     handlers: dict[str, Callable[[], Awaitable[ApiResponse[object]]]] = {}
     approved_calls: list[tuple[str, object | None, tuple[float, float]]] = []
+    server_timeouts: list[int | None] = []
     wrong_calls = 0
     clients: list[object] = []
 
@@ -61,7 +62,9 @@ class SyntheticApi:
         *,
         get_organizations_request: SyntheticRequest,
         _request_timeout: tuple[float, float],
+        timeout: int | None = None,
     ) -> ApiResponse[object]:
+        self.server_timeouts.append(timeout)
         self.approved_calls.append(
             ("get_organizations", get_organizations_request, _request_timeout)
         )
@@ -254,6 +257,7 @@ def _forbid_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(sys.modules, request_module.__name__, request_module)
     SyntheticApi.handlers = {}
     SyntheticApi.approved_calls = []
+    SyntheticApi.server_timeouts = []
     SyntheticApi.wrong_calls = 0
     SyntheticApi.clients = []
 
@@ -431,7 +435,10 @@ async def _call_bound(
 
 
 @pytest.mark.asyncio
-async def test_bound_success_uses_only_resolved_method_and_returns_metadata() -> None:
+@pytest.mark.parametrize("timeout", [None, 7])
+async def test_bound_success_uses_only_resolved_method_and_returns_metadata(
+    timeout: int | None,
+) -> None:
     state = StubState()
     guard = StubGuard(state)
     adapter = _adapter(guard=guard, state=state)
@@ -452,6 +459,7 @@ async def test_bound_success_uses_only_resolved_method_and_returns_metadata() ->
         "get_organizations",
         _binding(),
         request,
+        timeout=timeout,
     )
 
     assert isinstance(result, GeneratedCallResult)
@@ -461,6 +469,7 @@ async def test_bound_success_uses_only_resolved_method_and_returns_metadata() ->
     assert SyntheticApi.approved_calls == [
         ("get_organizations", request, (10.0, 30.0))
     ]
+    assert SyntheticApi.server_timeouts == [timeout]
     assert SyntheticApi.wrong_calls == 0
     assert SyntheticApi.clients == [adapter.api_client]
     assert guard.acquired == ["get_organizations"]
@@ -569,6 +578,10 @@ async def test_bound_no_body_request_requires_none() -> None:
 
     with pytest.raises(SafetyError, match="request model"):
         await adapter.call_bound_read("no_body_read", _no_body_binding(), object())
+    assert guard.acquired == []
+
+    with pytest.raises(SafetyError, match="[Tt]imeout"):
+        await adapter.call_bound_read("no_body_read", _no_body_binding(), None, timeout=7)
     assert guard.acquired == []
 
     result = await adapter.call_bound_read("no_body_read", _no_body_binding(), None)

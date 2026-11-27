@@ -77,6 +77,7 @@ def _catalog() -> dict[str, LiveOperation]:
     return {
         "authenticate": LiveOperation("auth", None, "POST", "/api/1/access_token"),
         "get_organizations": LiveOperation("read", None, "POST", "/api/1/organizations"),
+        "manual_example": LiveOperation("manual_read", None, "POST", "/manual"),
     }
 
 
@@ -89,6 +90,17 @@ def _capture(tmp_path: Path, *, known_secrets: tuple[str, ...] = ()) -> LiveCapt
         operation_catalog=_catalog(),
         hints=hints,
     )
+
+
+def test_capture_refuses_manual_read_selection(tmp_path: Path) -> None:
+    capture = _capture(tmp_path)
+    assert capture.selected_operation == "get_organizations"
+    with pytest.raises(SafetyError, match="refuses manual reads"):
+        dataclasses.replace(
+            capture,
+            selected_operation="manual_example",
+            hints=RedactionHints.for_operation(_schema("manual_example"), "manual_example"),
+        )
 
 
 def test_live_capture_dumps_pydantic_json_by_alias_and_uses_schema_values(

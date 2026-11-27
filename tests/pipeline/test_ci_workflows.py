@@ -314,13 +314,11 @@ def test_offline_workflow_never_uses_live_or_mutating_pipeline_commands() -> Non
     ]
 
 
-def test_scheduled_workflow_only_reports_public_upstream_drift() -> None:
+def test_manual_workflow_only_reports_public_upstream_drift() -> None:
     workflow = _load_workflow(UPSTREAM_WORKFLOW)
     triggers = workflow.get("on")
     assert isinstance(triggers, dict)
-    assert set(triggers) == {"schedule", "workflow_dispatch"}
-    schedule = triggers.get("schedule")
-    assert isinstance(schedule, list) and schedule
+    assert set(triggers) == {"workflow_dispatch"}
     _assert_read_only_permissions(workflow)
 
     steps = _steps(_only_job(workflow))

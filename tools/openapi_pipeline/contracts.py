@@ -7,7 +7,7 @@ import jsonpath_rfc9535 as jsonpath
 
 from .errors import ValidationError
 from .io import canonical_json_bytes, sha256_bytes
-from .overlay import apply_overlay
+from .overlay import apply_overlay, structural_value
 
 IIKO_ROOT_SERVER_URL = "https://api-ru.iiko.services"
 IIKO_AUTH_OPERATIONS = frozenset(
@@ -41,6 +41,9 @@ def _guarded_action(
     target: str,
     *,
     issue: str,
+    all_matches: bool = False,
+    absent: tuple[str, ...] = (),
+    shape: bool = False,
     **operation: Any,
 ) -> dict[str, Any]:
     try:
@@ -50,15 +53,23 @@ def _guarded_action(
     if not values:
         raise ValidationError(f"Contract overlay target has no matches: {target}")
     guarded_value = values[0] if len(values) == 1 else values
-    return {
-        "target": target,
-        "x-iiko-sdk-guard": {
-            "issue": issue,
-            "expected-matches": len(values),
-            "expected-sha256": sha256_bytes(canonical_json_bytes(guarded_value)),
-        },
-        **operation,
+    guard: dict[str, Any] = {
+        "issue": issue,
+        "expected-matches": "all" if all_matches else len(values),
     }
+    if absent:
+        guard["expected-absent"] = list(absent)
+    elif shape:
+        shapes: list[Any] = []
+        for value in values:
+            stripped = structural_value(value)
+            if stripped not in shapes:
+                shapes.append(stripped)
+        guard["expected-shapes"] = shapes
+    else:
+        guard["expected-sha256"] = sha256_bytes(canonical_json_bytes(guarded_value))
+    return {"target": target, "x-iiko-sdk-guard": guard, **operation}
+
 
 
 def build_contracts_overlay(source: dict[str, Any]) -> dict[str, Any]:
@@ -78,11 +89,13 @@ def build_contracts_overlay(source: dict[str, Any]) -> dict[str, Any]:
     append(
         "$",
         issue="iiko-root-server",
+        absent=("servers", "security"),
         update={"servers": [{"url": IIKO_ROOT_SERVER_URL}]},
     )
     append(
         "$.components",
         issue="iiko-bearer-scheme",
+        absent=("securitySchemes",),
         update={
             "securitySchemes": {
                 "BearerAuth": {"type": "http", "scheme": "bearer"}
@@ -95,12 +108,16 @@ def build_contracts_overlay(source: dict[str, Any]) -> dict[str, Any]:
         append(
             _RAW_AUTHORIZATION_TARGET,
             issue="remove-raw-authorization-parameters",
+            all_matches=True,
+            shape=True,
             remove=True,
         )
 
     append(
         _HTTP_OPERATIONS_TARGET,
         issue="require-bearer-authentication",
+        all_matches=True,
+        absent=("security",),
         update={"security": [{"BearerAuth": []}]},
     )
 
@@ -114,6 +131,7 @@ def build_contracts_overlay(source: dict[str, Any]) -> dict[str, Any]:
         append(
             operation_target,
             issue=f"mark-{method}-{path}-public",
+            absent=("security",),
             update={"security": []},
         )
 

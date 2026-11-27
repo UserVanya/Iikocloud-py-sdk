@@ -21,6 +21,8 @@ if sys.version_info >= (3, 11):
 else:  # pragma: no cover - exercised on supported Python 3.10
     import tomli as tomllib
 
+from .compatibility import apply_compatibility, assembly_identity, check_previous_contracts
+from .compatibility import operations as sdk_operations
 from .errors import PipelineError
 from .fetch import FetchResult, fetch_candidate
 from .generator import Toolchain, run_generator
@@ -50,6 +52,7 @@ from .promotion import (
     promote_transaction,
     regular_tree_files,
 )
+from .public_surface import compare_public_surface
 from .reports import build_upstream_report, render_upstream_markdown, write_upstream_reports
 from .validate import ensure_valid_effective_schema
 
@@ -489,9 +492,80 @@ def _apply_correction_overlays(
     return apply_overlay_files(effective, remaining)
 
 
+def _compatibility_policy(paths: RepoPaths) -> dict[str, Any]:
+    label = "reviewed SDK compatibility data"
+    body = _reviewed_regular_bytes(
+        paths.root, paths.root / "openapi/compatibility.json",
+        label=label, maximum=_MAX_REVIEWED_JSON_BYTES, required=False,
+    )
+    return _strict_reviewed_json(body, label=label) if body is not None else {}
+
+
+def prepare_update_inputs(paths: RepoPaths, candidate: dict[str, Any]) -> dict[Path, bytes]:
+    """Return reviewed, deterministic generation inputs for the staged candidate."""
+    policy = _compatibility_policy(paths)
+    previous = _load_document(paths.upstream, label="accepted upstream snapshot")
+    old = apply_compatibility(previous, policy)
+    new = apply_compatibility(candidate, policy)
+    moves = {
+        move["from"]: move["to"] for move in policy.get("moves", [])
+        if move["to"] in dict(sdk_operations(new))
+    }
+    check_previous_contracts(old, new, moves)
+    registries = Path("openapi/operation-ids.yaml")
+    model_names = Path("openapi/model-name-overrides.yaml")
+    types = Path("openapi/overlays/types.overlay.yaml")
+    safety = paths.operation_safety.relative_to(paths.root)
+    operations = _load_string_registry(paths.root / registries, "operations")
+    for source, target in moves.items():
+        if source in operations:
+            operations[target] = operations.pop(source)
+    missing: dict[str, dict[str, Any]] = {}
+    for location, operation in sdk_operations(new):
+        if location not in operations:
+            method, path = location.split(" ", 1)
+            missing.setdefault(path, {})[method.lower()] = operation
+    for location, name in _operation_candidates({"paths": missing}).items():
+        if name in operations.values():
+            raise PipelineError(f"Operation name collision for {location}: {name}")
+        operations[location] = name
+    inject_operation_ids(new, operations)
+    models = _load_string_registry(paths.root / model_names, "models")
+    current_names: dict[str, str] = {}
+    for name in _model_schemas(new):
+        key = assembly_identity(name)
+        if key in current_names:
+            raise PipelineError(f"Ambiguous assembly model names: {name}, {current_names[key]}")
+        current_names[key] = name
+    models = {
+        current_names.get(assembly_identity(key), key): value for key, value in models.items()
+    }
+    _apply_model_name_registry(new, models)
+    outputs = {
+        registries: _yaml_bytes({"operations": operations}),
+        model_names: _yaml_bytes({"models": models}),
+        types: _yaml_bytes(build_types_overlay(new)),
+    }
+    catalog = OperationSafetyCatalog.load(paths.operation_safety)
+    added = set(operations.values()) - catalog.operations.keys()
+    if added:
+        entries = {key: {
+            "effect": "unknown", "live_policy": "blocked",
+            "reason": "New operation awaiting review of effects and live request limits.",
+        } for key in sorted(added)}
+        value = _load_yaml(paths.operation_safety, label="operation safety catalog")
+        value["operations"].update(entries)
+        outputs[safety] = _yaml_bytes(value)
+    return {
+        path: body for path, body in outputs.items() if (paths.root / path).read_bytes() != body
+    }
+
+
+
 def _apply_committed_corrections(
     paths: RepoPaths, document: dict[str, Any]
 ) -> tuple[dict[str, Any], dict[str, str]]:
+    document = apply_compatibility(document, _compatibility_policy(paths))
     mechanical_path = paths.root / "openapi/overlays/types.overlay.yaml"
     mechanical = _load_yaml(mechanical_path, label="committed mechanical overlay")
     if not isinstance(mechanical, dict):
@@ -549,6 +623,9 @@ def _stage_generated_outputs(
     _copy_manual_files(dependencies.paths, staged_package)
     dependencies.verify_package(staged_package)
     _verify_contract_copy(dependencies, staged_package)
+    previous_package = dependencies.paths.root / "src/iikocloud_client"
+    if previous_package.is_dir():
+        compare_public_surface(previous_package, staged_package)
     return (
         [
             PromotionItem(staged_snapshot, dependencies.paths.upstream),
@@ -855,7 +932,8 @@ def _compose_reviewed_candidate(
         collisions_body,
         label="Reviewed bootstrap collision candidate",
     )
-    if mechanical != build_types_overlay(document):
+    compatible = apply_compatibility(document, _compatibility_policy(paths))
+    if mechanical != build_types_overlay(compatible):
         raise PipelineError("Reviewed bootstrap type candidate was not derived from raw candidate")
     operations = _reviewed_registry(
         operations_value,
@@ -896,7 +974,7 @@ def _compose_reviewed_candidate(
             raise PipelineError(f"Reviewed semantic overlay {name} must be an object")
         overlay_values[name] = value
 
-    effective = apply_overlay(document, overlay_values["contracts.overlay.yaml"])
+    effective = apply_overlay(compatible, overlay_values["contracts.overlay.yaml"])
     if not isinstance(mechanical, dict):
         raise PipelineError("Reviewed bootstrap type candidate must be an object")
     effective = _apply_mechanical_overlay(effective, mechanical)
@@ -945,8 +1023,15 @@ def _bootstrap_preview(dependencies: PipelineDependencies) -> None:
     fetched = dependencies.fetch()
     document = _load_document(fetched.path, label="candidate OpenAPI document")
     collisions = _model_collisions(document)
-    types_body = _yaml_bytes(build_types_overlay(document))
-    operations_body = _yaml_bytes({"operations": _operation_candidates(document)})
+    policy = _compatibility_policy(dependencies.paths)
+    compatible = apply_compatibility(document, policy)
+    types_body = _yaml_bytes(build_types_overlay(compatible))
+    if policy and dependencies.paths.upstream.is_file():
+        inputs = prepare_update_inputs(dependencies.paths, document)
+        ids = Path("openapi/operation-ids.yaml")
+        operations_body = inputs.get(ids, (dependencies.paths.root / ids).read_bytes())
+    else:
+        operations_body = _yaml_bytes({"operations": _operation_candidates(document)})
     collisions_body = _yaml_bytes({"collisions": collisions})
     report = build_upstream_report(
         _load_committed_for_report(dependencies.paths),
@@ -963,7 +1048,7 @@ def _bootstrap_preview(dependencies: PipelineDependencies) -> None:
         dependencies.paths.build / "reports/upstream-diff.md",
         report_body,
     )
-    if collisions:
+    if collisions and not policy:
         raise PipelineError(
             "Bootstrap has unresolved model collisions; review model-collisions.yaml"
         )
@@ -1136,6 +1221,7 @@ def default_dependencies(*, offline: bool, paths: RepoPaths | None = None) -> Pi
 
     toolchain = Toolchain.load(repo_paths.root / "generator/toolchain.lock")
     package_version = _project_version(repo_paths.root)
+    equivalent_models = _compatibility_policy(repo_paths).get("equivalent_models", {})
     return PipelineDependencies(
         paths=repo_paths,
         fetch=fetch,
@@ -1146,6 +1232,10 @@ def default_dependencies(*, offline: bool, paths: RepoPaths | None = None) -> Pi
             toolchain,
             mappings,
             package_version,
+            model_aliases={
+                mappings[alias]: mappings[base]
+                for alias, base in equivalent_models.items() if alias in mappings
+            },
         ),
         verify_package=lambda package: check_package(
             package,

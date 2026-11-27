@@ -12,3 +12,7 @@ class ValidationError(PipelineError):
 
 class StaleOverlayError(ValidationError):
     """An overlay no longer matches the upstream fragment it was written for."""
+
+
+class PendingOrderCancellation(SafetyError):
+    """A safe diagnostic for a preserved order cancellation journal."""

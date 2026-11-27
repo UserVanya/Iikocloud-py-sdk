@@ -10,8 +10,10 @@ from types import MappingProxyType
 
 from ..errors import SafetyError
 from .generated import GeneratedCallFailure, GeneratedCallResult, GeneratedLiveSdk
+from .order_scope import demo_order_path
 from .read_case import (
     NoLiveTarget,
+    NoLiveTargetCode,
     ReadAssertionFailure,
     ReadCapability,
     ReadCase,
@@ -23,11 +25,10 @@ from .read_case import (
 )
 from .read_planner import ReadPlan
 from .read_report import ReadOutcome, ReadReportWriter, ReadStatus
-from .session import LiveOperation
+from .session import LIVE_OPERATION_KINDS, LiveOperation
 
 _PREFLIGHT_FAILURE = "Live read preflight failed"
 _REPORT_PERSISTENCE_FAILURE = "Read report terminal outcome persistence failed"
-_OPERATION_KINDS = frozenset({"auth", "read", "compensating", "cleanup"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,7 +66,7 @@ def _contract_snapshot(
             or operation_id in snapshot
             or type(operation) is not LiveOperation
             or type(operation.kind) is not str
-            or operation.kind not in _OPERATION_KINDS
+            or operation.kind not in LIVE_OPERATION_KINDS
             or (
                 operation.cleanup is not None
                 and type(operation.cleanup) is not str
@@ -222,6 +223,13 @@ async def _run_case(
     sdk: GeneratedLiveSdk,
 ) -> tuple[ReadOutcome, ReadFailureCode | None]:
     try:
+        if demo_order_path(operation.path) and sdk.profile.name != "write-server":
+            return _outcome(
+                case,
+                operation,
+                ReadStatus.NO_LIVE_TARGET,
+                NoLiveTargetCode.DEMO_ORDER_PROFILE.value,
+            ), None
         capability = case.capability
         if capability is not None:
             disabled = sdk.profile.disabled_read_capabilities

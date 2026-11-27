@@ -1,6 +1,7 @@
 """Exact executable registry for every reviewed automatic iiko read."""
 
 from tests.integration.read.cases.addresses import ADDRESS_CASES
+from tests.integration.read.cases.catalogs import CATALOG_CASES
 from tests.integration.read.cases.deliveries import DELIVERY_CASES
 from tests.integration.read.cases.employees import EMPLOYEE_CASES
 from tests.integration.read.cases.finance import FINANCE_CASES
@@ -22,6 +23,7 @@ ALL_READ_CASES: tuple[ReadCase, ...] = (
     *LOYALTY_CASES,
     *FINANCE_CASES,
     *INVENTORY_CASES,
+    *CATALOG_CASES,
 )
 
 FULL_READ_PLAN = ReadPlan.build(ALL_READ_CASES)

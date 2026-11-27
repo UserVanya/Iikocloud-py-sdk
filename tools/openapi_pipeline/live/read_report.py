@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlsplit
 from ..errors import SafetyError
 from ..io import canonical_json_bytes
 from .read_case import NoLiveTargetCode, ReadFailureCode
-from .session import LiveOperation
+from .session import LIVE_OPERATION_KINDS, LiveOperation
 
 _OPERATION_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\Z")
 _RUN_ID = re.compile(r"[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8,32}\Z")
@@ -728,7 +728,7 @@ def _validated_operation_contract(
             or type(operation) is not LiveOperation
         ):
             raise SafetyError("Read report operation contract is invalid")
-        if operation.kind not in {"auth", "read", "compensating", "cleanup"}:
+        if operation.kind not in LIVE_OPERATION_KINDS:
             raise SafetyError("Read report operation contract kind is invalid")
         if operation.cleanup is not None and (
             type(operation.cleanup) is not str

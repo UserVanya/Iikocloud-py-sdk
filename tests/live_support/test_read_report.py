@@ -238,6 +238,7 @@ def _operation_contract() -> Mapping[str, LiveOperation]:
                 method="POST",
                 path="/api/1/organizations",
             ),
+            "manual_example": LiveOperation("manual_read", None, "POST", "/manual"),
             "add_products_to_stop_list": LiveOperation(
                 kind="compensating",
                 cleanup="remove_products_from_stop_list",
@@ -298,6 +299,7 @@ def test_writer_exact_contract_blocks_sensitive_values_in_outcome_path(
         pytest.param(_outcome(operation_id="unknown_read"), id="unknown"),
         pytest.param(_outcome(method="GET"), id="method"),
         pytest.param(_outcome(path="/api/1/other"), id="path"),
+        pytest.param(_outcome(operation_id="manual_example", path="/manual"), id="manual"),
         pytest.param(
             _outcome(
                 operation_id="add_products_to_stop_list",

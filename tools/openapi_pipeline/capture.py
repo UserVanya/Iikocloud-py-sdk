@@ -532,6 +532,8 @@ class LiveCapture:
             raise SafetyError("Live capture selected operation is absent from catalog")
         if selected.kind == "auth" or self.selected_operation == "authenticate":
             raise SafetyError("Live capture refuses auth operations")
+        if selected.kind == "manual_read":
+            raise SafetyError("Live capture refuses manual reads")
         if not isinstance(self.hints, RedactionHints):
             raise SafetyError("Live capture redaction hints are invalid")
         if self.hints.operation_id != self.selected_operation:
@@ -555,7 +557,7 @@ class LiveCapture:
         except SafetyError:
             return False
         return (
-            kind in {"auth", "read", "compensating", "cleanup"}
+            kind in {"auth", "read", "manual_read", "compensating", "cleanup"}
             and method in {"GET", "POST"}
             and safe_path == path
             and (

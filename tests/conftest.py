@@ -22,6 +22,7 @@ import pytest_asyncio
 from tools.openapi_pipeline.capture import CaptureWriter, LiveCapture, RedactionHints
 from tools.openapi_pipeline.errors import SafetyError
 from tools.openapi_pipeline.live.lock import LiveProcessLock
+from tools.openapi_pipeline.live.order_scope import demo_order_path
 from tools.openapi_pipeline.live.profile import ResolvedLiveProfile, is_safe_profile_name
 from tools.openapi_pipeline.live.pytest_support import (
     LivePreflight,
@@ -259,12 +260,12 @@ def _load_full_read_plan() -> ReadPlan:
         candidate = getattr(module, "FULL_READ_PLAN", None)
     except (ImportError, AttributeError):
         import_failed = True
-    if import_failed or type(candidate) is not ReadPlan or len(candidate.cases) != 90:
+    if import_failed or type(candidate) is not ReadPlan or len(candidate.cases) != 100:
         raise SafetyError("The exhaustive live read registry is unavailable") from None
     return candidate
 
 
-def _selected_operation_is_statically_safe(root: Path, operation_id: str) -> None:
+def _selected_operation_is_statically_safe(root: Path, operation_id: str) -> str:
     from tools.openapi_pipeline.live.safety import OperationSafetyCatalog
 
     safety = OperationSafetyCatalog.load(root / "contracts/operation-safety.yaml")
@@ -282,6 +283,7 @@ def _selected_operation_is_statically_safe(root: Path, operation_id: str) -> Non
     catalog = RateCatalog.load(root / "contracts/rate-limits.yaml")
     catalog.operation_budget(operation_id)
     _load_full_read_plan().case_for(operation_id)
+    return operation.path
 
 
 def _read_mode_from_items(
@@ -341,6 +343,8 @@ def _prepare_live_write_setup(
 ) -> _LiveWritePreflight:
     if config.getoption("--allow-live-write") is not True:
         raise SafetyError("live_write requires explicit --allow-live-write")
+    if profile.name != "write-server":
+        raise SafetyError("Live writes require the configured write-server demo profile")
     if profile.allow_write is not True:
         raise SafetyError("Live profile must set allow_write=true for live_write")
     target = config.getoption("--target-organization")
@@ -351,7 +355,12 @@ def _prepare_live_write_setup(
     scenario_ids = getattr(config, "_iiko_write_scenario_ids", None)
     if not scenario_ids:
         raise SafetyError("live_write requires at least one reviewed write scenario")
-    registry = _load_write_lifecycle_registry(RepoPaths.discover().root)
+    root = RepoPaths.discover().root
+    if "delivery_order" in scenario_ids:
+        from tools.openapi_pipeline.mutations import require_no_pending_pickup
+
+        require_no_pending_pickup(root / ".state", profile.fingerprint, profile.organization_id)
+    registry = _load_write_lifecycle_registry(root)
     operation_ids: set[str] = set()
     required_fields: set[str] = set()
     for scenario_id in scenario_ids:
@@ -462,12 +471,14 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
             )
             root = RepoPaths.discover().root
             _assert_generated_package_origin(root)
+            expected_profile = "amato"
             if read_mode == "selected":
                 assert selected_operation is not None
-                _selected_operation_is_statically_safe(
-                    root,
-                    selected_operation,
-                )
+                path = _selected_operation_is_statically_safe(root, selected_operation)
+                if demo_order_path(path):
+                    expected_profile = "write-server"
+            if live_profile is not None and live_profile != expected_profile:
+                raise SafetyError(f"This live read requires --live-profile {expected_profile}")
         except SafetyError as error:
             usage_error = str(error)
     if usage_error is not None:
@@ -483,6 +494,8 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
         if item.get_closest_marker("live_write") is not None:
             audit_residue = item.get_closest_marker("audit_residue") is not None
             _assert_live_write_cli_gates(config, audit_residue=audit_residue)
+            if live_profile != "write-server":
+                raise pytest.UsageError("Live writes require --live-profile write-server")
             item.add_marker(pytest.mark.usefixtures("_live_environment"))
             live_write_selected = True
             write_items.append(item)
@@ -544,6 +557,20 @@ def _live_environment(request: pytest.FixtureRequest) -> Iterator[_LiveEnvironme
             profile_name=request.config.getoption("--live-profile"),
             env_file_option=request.config.getoption("--env-file"),
         )
+        if profile.name == "write-server":
+            from tools.openapi_pipeline.live.demo_profile import (
+                configured_identities,
+                require_demo_profile,
+            )
+
+            require_demo_profile(profile, configured_identities())
+        elif read_mode is not None:
+            from tests.integration.read.production_profile import (
+                configured_identities,
+                require_production_read_profile,
+            )
+
+            require_production_read_profile(profile, configured_identities())
         if read_mode is not None and (
             profile.organization_id not in profile.allowed_organization_ids
         ):

@@ -31,6 +31,24 @@ def _merge(target: Any, update: Any) -> Any:
     )
 
 
+def structural_value(value: Any) -> Any:
+    """Ignore presentation-only OpenAPI annotations when checking a contract fragment."""
+    if isinstance(value, list):
+        return [structural_value(item) for item in value]
+    if isinstance(value, dict):
+        return {
+            key: (
+                {name: structural_value(schema) for name, schema in item.items()}
+                if key in {"properties", "patternProperties", "$defs", "headers", "content"}
+                and isinstance(item, dict)
+                else structural_value(item)
+            )
+            for key, item in value.items()
+            if key not in {"description", "title", "summary", "example", "examples"}
+        }
+    return value
+
+
 def _guard(action: dict[str, Any], values: list[Any]) -> None:
     guard = action.get("x-iiko-sdk-guard")
     if not isinstance(guard, dict):
@@ -41,7 +59,11 @@ def _guard(action: dict[str, Any], values: list[Any]) -> None:
         raise ValidationError("Overlay guard.issue must be a non-empty string")
 
     expected_matches = guard.get("expected-matches")
-    if (
+    semantic = "expected-absent" in guard or "expected-shapes" in guard
+    if expected_matches == "all" and semantic:
+        if not values:
+            raise StaleOverlayError(f"{issue}: no matching fragments at {action.get('target')}")
+    elif (
         not isinstance(expected_matches, int)
         or isinstance(expected_matches, bool)
         or expected_matches < 1
@@ -56,11 +78,28 @@ def _guard(action: dict[str, Any], values: list[Any]) -> None:
             "Overlay guard.expected-sha256 must be a lowercase SHA-256 digest"
         )
 
-    if expected_matches != len(values):
+    if expected_matches != "all" and expected_matches != len(values):
         raise StaleOverlayError(
             f"{issue}: expected {expected_matches} matches, found {len(values)}"
         )
 
+    if "expected-absent" in guard:
+        absent = guard["expected-absent"]
+        if not isinstance(absent, list) or not absent or any(type(k) is not str for k in absent):
+            raise ValidationError(f"{issue}: expected-absent requires property names")
+        for value in values:
+            if not isinstance(value, dict) or any(key in value for key in absent):
+                raise StaleOverlayError(
+                    f"{issue}: expected absent properties {absent} at {action['target']}"
+                )
+    if "expected-shapes" in guard:
+        shapes = guard["expected-shapes"]
+        if not isinstance(shapes, list) or not shapes:
+            raise ValidationError(f"{issue}: expected-shapes must contain reviewed shapes")
+        if any(structural_value(value) not in shapes for value in values):
+            raise StaleOverlayError(f"{issue}: upstream structure changed at {action['target']}")
+    if expected_hash is None:
+        return
     actual_value = values[0] if len(values) == 1 else values
     actual_hash = sha256_bytes(canonical_json_bytes(actual_value))
     if expected_hash is not None and expected_hash != actual_hash:

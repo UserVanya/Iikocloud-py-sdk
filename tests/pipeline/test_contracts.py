@@ -84,24 +84,22 @@ def test_contract_overlay_builder_is_guarded_sequential_and_non_mutating() -> No
     assert overlay["overlay"] == "1.1.0"
     assert len(overlay["actions"]) == 8
     assert all(
-        action["x-iiko-sdk-guard"]["expected-sha256"]
+        set(action["x-iiko-sdk-guard"]) & {"expected-sha256", "expected-absent", "expected-shapes"}
         for action in overlay["actions"]
     )
     assert effective == valid_iikocloud_document()
     ensure_valid_effective_schema(effective, require_iikocloud_contracts=True)
 
 
-@pytest.mark.skipif(
-    not Path("build/upstream/candidate.json").is_file(),
-    reason="ignored bootstrap candidate is not present in a clean checkout",
-)
-def test_committed_contract_overlay_matches_and_applies_to_exact_raw_candidate() -> None:
-    raw_path = Path("build/upstream/candidate.json")
+def test_committed_contract_overlay_matches_reviewed_source() -> None:
+    from tools.openapi_pipeline import pipeline
+    from tools.openapi_pipeline.compatibility import apply_compatibility
+    from tools.openapi_pipeline.paths import RepoPaths
+
+    paths = RepoPaths.discover()
+    raw_path = paths.upstream
     raw_bytes = raw_path.read_bytes()
-    assert sha256_bytes(raw_bytes) == (
-        "9e23578c322a0e2de11422f1ebe8eac6e5a2dac0c698bbc05c6b62a149be6ddd"
-    )
-    raw = json.loads(raw_bytes)
+    raw = apply_compatibility(json.loads(raw_bytes), pipeline._compatibility_policy(paths))
     expected = build_contracts_overlay(raw)
     committed = yaml.safe_load(
         Path("openapi/overlays/contracts.overlay.yaml").read_text(encoding="utf-8")

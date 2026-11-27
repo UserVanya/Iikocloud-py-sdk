@@ -1,0 +1,9 @@
+[Unit]
+Description=Compare the public iikoCloud schema and maintain the SDK update issue
+
+[Service]
+Type=oneshot
+WorkingDirectory=%f
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/env .venv/bin/python -B -m tools.openapi_pipeline notify-upstream --write-issues
+TimeoutStartSec=5min

@@ -470,7 +470,23 @@ def test_live_read_environment_seeds_context_and_creates_report_before_auth(
 ) -> None:
     fixtures = _fixture_module()
     plan = _single_read_plan()
-    profile = _profile()
+    from dataclasses import replace
+
+    from tests.integration.read import production_profile
+
+    org = "00000000-0000-4000-8000-000000000001"
+    profile = replace(
+        _profile(), name="amato", auth_version="v2", base_url="https://api-ru.iiko.services",
+        app_id="synthetic-app", client_secret="synthetic-secret", organization_id=org,
+        allowed_organization_ids=(org,),
+    )
+    monkeypatch.setattr(production_profile, "configured_identities", lambda: {
+        "read": {
+            "api_key": profile.api_login, "app_id": profile.app_id,
+            "client_secret": profile.client_secret, "organization_id": org,
+        },
+        "write": {"api_key": "different-demo-key"},  # pragma: allowlist secret
+    })
     operation_contract = MappingProxyType(
         {
             "get_organizations": LiveOperation(
@@ -493,7 +509,7 @@ def test_live_read_environment_seeds_context_and_creates_report_before_auth(
     private.mkdir(mode=0o700)
     events: list[str] = []
     options = {
-        "--live-profile": "test-server",
+        "--live-profile": "amato",
         "--env-file": None,
         "--allow-live-write": False,
     }

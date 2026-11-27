@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -11,8 +12,9 @@ from contextlib import suppress
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 
-from .errors import SafetyError
+from .errors import PendingOrderCancellation, SafetyError
 from .io import canonical_json_bytes, write_json_atomic
 from .live.lock import ensure_private_directory, validate_private_regular_file
 from .live.rates import OperationBudget
@@ -162,6 +164,19 @@ def _read_private_journal(path: Path) -> bytes:
     return body
 
 
+def _cancel_command(value: object) -> str:
+    if isinstance(value, str):
+        if value in ("ready", "submitting"):
+            return value
+        try:
+            correlation = UUID(value)
+            if correlation.int and str(correlation) == value:
+                return value
+        except ValueError:
+            pass
+    raise SafetyError("Invalid order cancellation journal state")
+
+
 def _parse_document(body: bytes, *, expected_run_id: str) -> dict[str, Any]:
     try:
         value = json.loads(
@@ -188,10 +203,18 @@ def _parse_document(body: bytes, *, expected_run_id: str) -> dict[str, Any]:
         raise SafetyError("Mutation journal cleanup must be a bounded array")
     parsed_entries: list[dict[str, Any]] = []
     for entry in cleanup:
-        if type(entry) is not dict or set(entry) != _ENTRY_FIELDS:
+        if type(entry) is not dict or set(entry) not in (
+            _ENTRY_FIELDS,
+            _ENTRY_FIELDS | {"cancel_command"},
+        ):
             raise SafetyError("Mutation journal cleanup entry fields are invalid")
         operation_id = _safe_id(entry["operation_id"], label="operation ID")
         done = entry["done"]
+        command = {}
+        if "cancel_command" in entry:
+            if operation_id != "cancel_delivery_order":
+                raise SafetyError("Unexpected order cancellation journal state")
+            command["cancel_command"] = _cancel_command(entry["cancel_command"])
         if type(done) is not bool:
             raise SafetyError("Mutation journal cleanup done flag must be a boolean")
         parsed_entries.append(
@@ -199,6 +222,7 @@ def _parse_document(body: bytes, *, expected_run_id: str) -> dict[str, Any]:
                 "operation_id": operation_id,
                 "payload": _detached_payload(entry["payload"]),
                 "done": done,
+                **command,
             }
         )
     if completed and any(not entry["done"] for entry in parsed_entries):
@@ -319,7 +343,9 @@ class MutationJournal:
         if body != canonical_json_bytes(self._document):
             raise SafetyError("Mutation journal changed after planning")
 
-    def register(self, operation_id: str, payload: dict[str, Any]) -> None:
+    def register(
+        self, operation_id: str, payload: dict[str, Any], *, track_cancel: bool = False
+    ) -> None:
         if self._closed or self.completed:
             raise SafetyError("Cannot register cleanup on a closed mutation journal")
         entry = {
@@ -327,6 +353,10 @@ class MutationJournal:
             "payload": _detached_payload(payload),
             "done": False,
         }
+        if track_cancel:
+            if operation_id != "cancel_delivery_order":
+                raise SafetyError("Only delivery order cancellations have a command state")
+            entry["cancel_command"] = "ready"
         entries: list[dict[str, Any]] = self._document["cleanup"]
         if len(entries) >= _MAX_ACTIONS:
             raise SafetyError("Mutation journal has too many cleanup actions")
@@ -336,6 +366,34 @@ class MutationJournal:
         except BaseException:
             entries.pop()
             raise
+
+    def _pending_order(self, order_id: UUID) -> dict[str, Any]:
+        matches = [
+            entry
+            for entry in self._document["cleanup"]
+            if not entry["done"]
+            and entry["operation_id"] == "cancel_delivery_order"
+            and entry["payload"].get("orderId") == str(order_id)
+        ]
+        if len(matches) != 1 or self._closed:
+            raise SafetyError("The journal must identify one pending order cancellation")
+        return matches[0]
+
+    def order_cancel_state(self, order_id: UUID) -> str | None:
+        return self._pending_order(order_id).get("cancel_command")
+
+    def set_order_cancel_state(self, order_id: UUID, state: str) -> None:
+        entry = self._pending_order(order_id)
+        old = entry.get("cancel_command")
+        state = _cancel_command(state)
+        if not (
+            (old == "ready" and state == "submitting")
+            or (old == "submitting" and state not in ("ready", "submitting"))
+        ):
+            raise SafetyError("The journal does not permit a repeated cancellation")
+        self._assert_disk_matches()
+        entry["cancel_command"] = state
+        self._persist()
 
     def complete(self, operation_id: str) -> None:
         """Mark one pending compensation as done without executing it.
@@ -354,7 +412,13 @@ class MutationJournal:
                 return
         raise SafetyError(f"No pending cleanup entry for {safe_operation_id!r}")
 
-    async def cleanup(self, execute: CleanupExecutor) -> None:
+    async def cleanup(
+        self,
+        execute: CleanupExecutor,
+        *,
+        execute_order: Callable[[MutationJournal, dict[str, Any]], Awaitable[object]]
+        | None = None,
+    ) -> None:
         if self._closed:
             raise SafetyError("Mutation journal is already closed")
         if not callable(execute):
@@ -365,10 +429,17 @@ class MutationJournal:
             if entry["done"]:
                 continue
             try:
-                await execute(
-                    entry["operation_id"],
-                    _detached_payload(entry["payload"]),
-                )
+                payload = _detached_payload(entry["payload"])
+                if entry["operation_id"] == "cancel_delivery_order":
+                    if execute_order is None:
+                        raise SafetyError(
+                            "Delivery order cleanup requires an ownership and status check"
+                        )
+                    await execute_order(self, payload)
+                else:
+                    await execute(entry["operation_id"], payload)
+            except PendingOrderCancellation as error:
+                raise SafetyError(f"Mutation cleanup failed; journal retained. {error}") from None
             except Exception:
                 with suppress(SafetyError):
                     self._persist()
@@ -453,6 +524,77 @@ def _journal_paths(state_root: Path) -> tuple[Path, ...]:
     return entries
 
 
+@dataclass(frozen=True, repr=False)
+class PendingPickupTarget:
+    organization_id: UUID
+    order_id: UUID
+    cancel_correlation: UUID | None
+    cancel_stage: str
+    journal_digest: bytes
+
+
+def pending_pickup_targets(
+    state_root: Path, *, profile_fingerprint: str, organization_id: UUID, run_id: str | None = None
+) -> tuple[PendingPickupTarget, ...]:
+    """Read tracked pending entries under the held project lock, without updating any journal."""
+    selected = _safe_id(run_id, label="run ID") if run_id is not None else None
+    targets = []
+    for path in _journal_paths(state_root):
+        if selected is not None and path.stem != selected:
+            continue
+        journal = MutationJournal.load(path)
+        if journal.profile_fingerprint != profile_fingerprint or journal.completed:
+            continue
+        for entry in journal._document["cleanup"]:
+            marker = entry.get("cancel_command")
+            payload = entry["payload"]
+            if (
+                entry["done"]
+                or entry["operation_id"] != "cancel_delivery_order"
+                or marker is None
+                or payload.get("organizationId") != str(organization_id)
+            ):
+                continue
+            try:
+                order = UUID(payload["orderId"])
+                if not order.int or str(order) != payload["orderId"]:
+                    raise ValueError
+            except (KeyError, TypeError, AttributeError, ValueError):
+                raise SafetyError(
+                    "Pending pickup journal has an invalid order identifier"
+                ) from None
+            known = marker not in ("ready", "submitting")
+            digest = hashlib.sha256(canonical_json_bytes(journal._document)).digest()
+            targets.append(
+                PendingPickupTarget(
+                    organization_id,
+                    order,
+                    UUID(marker) if known else None,
+                    "accepted" if known else marker,
+                    digest,
+                )
+            )
+    return tuple(targets)
+
+
+def require_no_pending_pickup(
+    state_root: Path, profile_fingerprint: str, organization_id: str
+) -> None:
+    """The caller holds the SDK live lock before a fresh demo order is created."""
+    for path in _journal_paths(state_root):
+        journal = MutationJournal.load(path)
+        if journal.profile_fingerprint != profile_fingerprint:
+            continue
+        if any(
+            entry["operation_id"] == "cancel_delivery_order"
+            and not entry["done"]
+            and "cancel_command" in entry
+            and entry["payload"].get("organizationId") == organization_id
+            for entry in journal._document["cleanup"]
+        ):
+            raise SafetyError("Resolve the pending demo pickup before creating another order")
+
+
 def plan_orphan_cleanup(
     state_root: Path,
     *,
@@ -491,6 +633,7 @@ async def cleanup_orphans(
     operation_contract: Mapping[str, LiveOperation],
     reserve_budget: BudgetReservation,
     execute: CleanupExecutor,
+    execute_order: Callable[[MutationJournal, dict[str, Any]], Awaitable[object]] | None = None,
     confirm: Confirmation,
     emit: Emitter,
 ) -> int:
@@ -533,5 +676,5 @@ async def cleanup_orphans(
     for journal in plan._journals:
         journal._assert_disk_matches()
     for journal in plan._journals:
-        await journal.cleanup(execute)
+        await journal.cleanup(execute, execute_order=execute_order)
     return plan.count

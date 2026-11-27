@@ -324,11 +324,56 @@ def _run_generator_command(command: list[str], *, phase: str) -> None:
         ) from error
 
 
+def _serialize_timeout_header(package: Path) -> None:
+    """Render iiko's integer Timeout as a decimal HTTP header for HTTPX."""
+    path = package / "api_client.py"
+    if path.is_symlink() or not path.is_file():
+        raise PipelineError("Missing generated API client for Timeout header serialization")
+    source = path.read_bytes()
+    anchor = b"            header_params = self.sanitize_for_serialization(header_params)\n"
+    if source.count(anchor) != 1:
+        raise PipelineError("Cannot locate the unique generated header serializer for Timeout")
+    conversion = (
+        b"            timeout_header = header_params.get('Timeout')\n"
+        b"            if type(timeout_header) is int:\n"
+        b"                header_params['Timeout'] = str(timeout_header)\n"
+    )
+    write_bytes_atomic(path, source.replace(anchor, anchor + conversion))
+
+
+def _write_equivalent_models(package: Path, aliases: dict[str, str]) -> None:
+    """Expose reviewed wire-identical models as subclasses of the stable Python class."""
+    if not aliases:
+        return
+    models = package / "models"
+    exports = (models / "__init__.py").read_text(encoding="utf-8")
+    modules = {
+        name: module for module, name in re.findall(
+            r"^from iikocloud_client\.models\.(\w+) import (\w+)$", exports, re.MULTILINE
+        )
+    }
+    for alias, base in aliases.items():
+        if alias not in modules or base not in modules or alias == base:
+            raise PipelineError(f"Cannot locate generated equivalent models: {alias}, {base}")
+        destination = models / f"{modules[alias]}.py"
+        if destination.is_symlink() or not destination.is_file():
+            raise PipelineError(f"Missing generated module for equivalent model {alias}")
+        contents = (
+            '"""Generated from the reviewed SDK model compatibility data."""\n\n'
+            f"from iikocloud_client.models.{modules[base]} import {base}\n\n\n"
+            f"class {alias}({base}):\n"
+            f'    """Accept the same wire fields as {base} under the versioned name."""\n'
+        )
+        write_bytes_atomic(destination, contents.encode("utf-8"))
+
+
 def run_generator(
     root: Path,
     toolchain: Toolchain,
     mappings: dict[str, str],
     package_version: str,
+    *,
+    model_aliases: dict[str, str] | None = None,
 ) -> Path:
     resolved_root = _controlled_root(root)
     staging = _staging_path(resolved_root)
@@ -348,6 +393,8 @@ def run_generator(
                 "OpenAPI Generator did not create the expected package "
                 "build/generated/iikocloud_client"
             )
+        _serialize_timeout_header(expected)
+        _write_equivalent_models(expected, model_aliases or {})
         return expected
     except Exception:
         _remove_staging(staging)

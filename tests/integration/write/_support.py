@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import os
+from pathlib import Path
 from typing import Any
 from uuid import UUID
 
@@ -118,3 +121,26 @@ async def verified_compensation(
             f"{operation_id} command did not succeed: state={state!r} details={body!r}"
         )
     journal.complete(operation_id)
+
+
+def demo_workflow_observer(pytestconfig):
+    directory = os.environ.get("IIKO_DEMO_WORKFLOW_DIR")
+    factory = getattr(pytestconfig, "_iiko_demo_workflow_observer", None)
+    return factory(Path(directory)) if factory is not None and directory else None
+
+
+def workflow_checkpoint(workflow):
+    directory = os.environ.get("IIKO_DEMO_WORKFLOW_DIR")
+    stages = []
+
+    def record(stage):
+        if directory:
+            stages.append(stage)
+            path = Path(directory) / f"{workflow}.json"
+            temp = path.with_suffix(".tmp")
+            temp.write_text(
+                json.dumps({"profile": "write-server", "stages": stages}) + "\n", encoding="utf-8"
+            )
+            temp.replace(path)
+
+    return record

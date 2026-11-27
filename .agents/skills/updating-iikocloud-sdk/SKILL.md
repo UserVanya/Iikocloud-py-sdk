@@ -38,10 +38,16 @@ Record the exact added, changed, and removed operations and schemas. Do not use
 `sync` as a substitute for this review: `upstream-check` is report-only, while
 `sync` can replace tracked generated state.
 
-Record the SHA-256 of `build/upstream/candidate.json` after review. Networked
-`sync` currently fetches upstream again; it does not accept that saved file by
-identity. This digest is therefore an acceptance check, not an implementation
-detail to skip.
+The local notification command compares the public main branch to iiko and
+prints a paired update command bound to the published SHA-256:
+
+```bash
+uv run --frozen python -m tools.openapi_pipeline notify-upstream
+```
+
+Review the report before invoking its command. A timer can maintain one SDK
+issue using `notify-upstream --write-issues`. The owner decides separately when
+to enable the timer. See `docs/generation.md` for installation.
 
 ### Stop on unapproved removals
 
@@ -102,21 +108,19 @@ mark a rate limit verified from guesswork.
 Accept only when the final composed effective schema and generated public API
 contain no unapproved removals. A removal in raw upstream is non-blocking only
 when a reviewed, tested retention mechanism restores its entire public surface.
-Then apply reviewed corrections and accept the public candidate atomically:
+For paired SDK and manager updates, run the command printed by the report from
+the active SDK checkout, using the exact reviewed digest:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 \
-uv run --frozen python -m tools.openapi_pipeline sync
+uv run --frozen python -m tools.openapi_pipeline update-local \
+  --manager ../Iikocloud-manager --expected-sha256 <reviewed-sha256>
 ```
 
-Recheck the resulting operation/schema inventory and the complete Git diff.
-Compare the promoted `openapi/upstream/iikocloud.openapi.json` SHA-256 with the
-recorded reviewed-candidate SHA-256 before further edits or tests. If they
-differ, the refetch raced the review: do not commit or run live checks; stop
-and classify the new report. This post-check detects the current pipeline
-limitation but does not make `sync` exact-candidate acceptance. Use
-`sync --offline` only to regenerate from the already tracked snapshot; it
-cannot accept a new public candidate.
+The command uses the same verified bytes for generation and acceptance. A hash
+mismatch prints a new report and stops. Inspect compatibility decisions,
+generated public contracts and the paired report. The reported Python
+environment contains the tested SDK and manager wheels. Use `sync --offline`
+for SDK-only reproduction of the already accepted tracked snapshot.
 
 Do not bump the package version merely to review drift. Versioning and release
 publication are separate decisions.

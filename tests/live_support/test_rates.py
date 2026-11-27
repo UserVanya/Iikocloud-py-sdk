@@ -165,7 +165,30 @@ RATE_V2: dict[str, Any] = {
     },
 }
 
+_BOUNDED_CATALOG_ENDPOINTS = {
+    "calculate_inventory_stock_operations": (
+        "POST",
+        "/api/inventory/v1/stock-operations/calculate",
+    ),
+    "list_employee_schedule_types": ("POST", "/api/employees/v1/schedule/schedule_types/list"),
+    "list_employee_schedules": ("POST", "/api/employees/v1/schedule/list"),
+    "list_inventory_independent_price_lists": (
+        "POST",
+        "/api/inventory/v1/independent-price-list/list",
+    ),
+    "list_inventory_storages_v2": ("POST", "/api/inventory/v2/storages/list"),
+    "list_nomenclature_alcohol_classes": ("POST", "/api/nomenclature/v1/alcohol-class/list"),
+    "list_nomenclature_nutrition_components": (
+        "POST",
+        "/api/nomenclature/v1/nutrition-component/list",
+    ),
+    "list_nomenclature_pay_in_out_types": ("POST", "/api/nomenclature/v1/pay-in-out-type/list"),
+    "list_nomenclature_schedule_types": ("POST", "/api/nomenclature/v1/schedule-type/list"),
+    "list_purchasing_workflows": ("POST", "/api/purchasing/v1/workflows/list"),
+}
+
 _READ_ENDPOINTS = {
+    **_BOUNDED_CATALOG_ENDPOINTS,
     "calculate_combo_price": ("POST", "/api/1/combo/calculate"),
     "calculate_inventory_cost_prices": ("POST", "/api/inventory/v1/costings/calculate"),
     "calculate_loyalty_checkin": ("POST", "/api/1/loyalty/iiko/calculate"),
@@ -640,6 +663,18 @@ def _expected_committed_rate_operations() -> dict[str, Any]:
             for operation_id in _WRITE_LIFECYCLE_OPERATIONS + _EXTENDED_RATE_OPERATIONS
         }
     )
+    for operation_id in _BOUNDED_CATALOG_ENDPOINTS:
+        operations[operation_id]["test_budget"]["source"] = (
+            "owner-approved-first-page-reads-2026-11-27"
+        )
+    operations["list_nomenclature_product_categories"] = {
+        "test_budget": {
+            "min_interval_seconds": 30,
+            "source": "owner-approved-manual-category-2026-11-27",
+            "verified": True,
+        },
+        "server_limit": None,
+    }
     return dict(sorted(operations.items()))
 
 
@@ -648,7 +683,7 @@ def test_committed_rate_catalog_is_exact_and_budgets_every_guarded_operation() -
     packaged_path = Path("src/iikocloud_client/_contracts/rate-limits.yaml")
     assert path.read_bytes() == packaged_path.read_bytes()
     expected_operations = _expected_committed_rate_operations()
-    assert len(expected_operations) == 140
+    assert len(expected_operations) == 151
     value = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert value == {
         "version": 2,
@@ -669,6 +704,12 @@ def test_committed_rate_catalog_is_exact_and_budgets_every_guarded_operation() -
 def test_committed_live_operation_contract_is_the_exact_reviewed_read_allowlist() -> None:
     value = yaml.safe_load(Path("contracts/live-operations.yaml").read_text(encoding="utf-8"))
     expected_operations = {
+        "list_nomenclature_product_categories": {
+            "kind": "manual_read",
+            "cleanup": None,
+            "method": "POST",
+            "path": "/api/nomenclature/v1/category/list",
+        },
         "authenticate": {
             "kind": "auth",
             "cleanup": None,
@@ -773,7 +814,7 @@ def test_committed_live_operation_contract_is_the_exact_reviewed_read_allowlist(
         },
     }
     assert value == {"version": 1, "operations": expected_operations}
-    assert len(expected_operations) == 140
+    assert len(expected_operations) == 151
 
     safety = OperationSafetyCatalog.load(Path("contracts/operation-safety.yaml"))
     assert safety.automatic_read_ids == frozenset(_READ_ENDPOINTS)

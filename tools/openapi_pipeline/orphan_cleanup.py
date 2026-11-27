@@ -7,17 +7,18 @@ from pathlib import Path
 from typing import Any
 
 from .errors import SafetyError
+from .live.demo_profile import configured_identities, require_demo_profile
 from .live.lock import LiveProcessLock
 from .live.profile import ResolvedLiveProfile, is_safe_profile_name
 from .live.pytest_support import explicit_env_path, resolve_locked_live_profile
 from .live.rates import LiveRateGuard, OperationBudget, RateCatalog
 from .live.session import LiveOperation, SafeLiveSession, load_operation_contract
 from .live.state import LiveStateStore
-from .mutations import cleanup_orphans
+from .mutations import MutationJournal, cleanup_orphans
 from .paths import RepoPaths
 
 _PROFILE_FINGERPRINT = re.compile(r"[a-f0-9]{64}\Z")
-_AUTH_OPERATION = LiveOperation("auth", None, "POST", "/api/1/access_token")
+_AUTH_OPERATION = LiveOperation("auth", None, "POST", "/api/v2/access_token")
 CleanupRequestValidator = Callable[[str, object, ResolvedLiveProfile], object]
 
 
@@ -37,6 +38,7 @@ class CleanupOrphansDependencies:
     cleanup_runner: Callable[..., Awaitable[int]]
     confirm: Callable[[str], str]
     emit: Callable[[str], object]
+    identity_loader: Callable[[Path], object] = configured_identities
 
 
 @dataclass(frozen=True)
@@ -94,11 +96,34 @@ def default_cleanup_orphans_dependencies(
 
 
 class _CleanupBudgetValidator:
-    def __init__(self, catalog: RateCatalog) -> None:
+    def __init__(self, catalog: RateCatalog, operations: Mapping[str, LiveOperation]) -> None:
         self._catalog = catalog
+        self._operations = operations
         self._counts: dict[str, int] = {}
 
     def __call__(self, operation_id: str) -> OperationBudget:
+        budget = self._reserve(operation_id)
+        reads = {
+            "remove_products_from_stop_list": ("get_stop_lists", "get_command_status"),
+            "cancel_delivery_order": (
+                "search_deliveries",
+                "get_command_status",
+                "get_deliveries_by_id",
+            ),
+        }.get(operation_id, ())
+        paths = {
+            "get_stop_lists": "/api/1/stop_lists",
+            "search_deliveries": "/api/1/deliveries/by_delivery_date_and_source_key_and_filter",
+            "get_command_status": "/api/1/commands/status",
+            "get_deliveries_by_id": "/api/1/deliveries/by_id",
+        }
+        for read in reads:
+            if self._operations.get(read) != LiveOperation("read", None, "POST", paths[read]):
+                raise SafetyError("Orphan verification operation is not approved")
+            self._reserve(read)
+        return budget
+
+    def _reserve(self, operation_id: str) -> OperationBudget:
         budget = self._catalog.operation_budget(operation_id)
         count = self._counts.get(operation_id, 0)
         if count >= budget.max_calls_per_run:
@@ -122,6 +147,7 @@ class _LazyGeneratedCleanupExecutor:
         self._catalog = catalog
         self._operations = operations
         self._process_lock = process_lock
+        self.pos_order_never_created = False
         self._session: Any | None = None
         self._api_client: Any | None = None
         self._adapter: Any | None = None
@@ -161,19 +187,40 @@ class _LazyGeneratedCleanupExecutor:
             operation_contract=self._operations,
         )
 
-    async def execute(self, operation_id: str, payload: dict[str, Any]) -> None:
-        validated_payload = self._dependencies.cleanup_validator(
-            operation_id,
-            payload,
-            self._profile,
-        )
+    async def _get_adapter(self):
         adapter = self._adapter
         if adapter is None:
             await self._start()
             adapter = self._adapter
         if adapter is None:
             raise SafetyError("Generated cleanup client did not initialize")
-        await adapter.execute_write(operation_id, validated_payload)
+        return adapter
+
+    async def execute_order(self, journal: MutationJournal, payload: dict[str, Any]) -> None:
+        from .live.order_cleanup import recover_order
+
+        request = self._dependencies.cleanup_validator(
+            "cancel_delivery_order", payload, self._profile
+        )
+        outcome = await recover_order(await self._get_adapter(), self._profile, request, journal)
+        if outcome == "pos_order_never_created":
+            self.pos_order_never_created = True
+
+    async def execute(self, operation_id: str, payload: dict[str, Any]) -> None:
+        validated_payload = self._dependencies.cleanup_validator(
+            operation_id,
+            payload,
+            self._profile,
+        )
+        if operation_id == "cancel_delivery_order":
+            raise SafetyError("A delivery cancellation requires its pending journal")
+        adapter = await self._get_adapter()
+        if operation_id == "remove_products_from_stop_list":
+            from .live.stop_list_cleanup import recover_stop_list_entry
+
+            await recover_stop_list_entry(adapter, self._profile, validated_payload)
+        else:
+            await adapter.execute_write(operation_id, validated_payload)
 
     async def close(self) -> None:
         try:
@@ -200,15 +247,15 @@ async def cleanup_orphans_command(
 ) -> int:
     selected = dependencies or default_cleanup_orphans_dependencies()
     paths = selected.paths
-    if not is_safe_profile_name(live_profile):
-        raise SafetyError("--live-profile must be a safe lowercase profile name")
+    if not is_safe_profile_name(live_profile) or live_profile != "write-server":
+        raise SafetyError("Orphan cleanup requires the configured write-server demo profile")
 
     catalog = selected.rate_catalog_loader(paths.root / "contracts/rate-limits.yaml")
     operations = selected.operation_contract_loader(paths.root / "contracts/live-operations.yaml")
-    if operations.get("authenticate") != _AUTH_OPERATION:
+    if operations.get("authenticate_v2") != _AUTH_OPERATION:
         raise SafetyError("Orphan cleanup authentication contract is not approved")
     try:
-        catalog.operation_budget("authenticate")
+        catalog.operation_budget("authenticate_v2")
     except Exception:
         raise SafetyError("Orphan cleanup authentication rate budget is not verified") from None
     env_option = _validated_env_option(selected, env_file)
@@ -226,6 +273,7 @@ async def cleanup_orphans_command(
             or _PROFILE_FINGERPRINT.fullmatch(profile.fingerprint) is None
         ):
             raise SafetyError("Orphan cleanup resolved profile is invalid")
+        require_demo_profile(profile, selected.identity_loader(paths.root))
         try:
             selected.emit(f"orphan cleanup profile fingerprint: {profile.fingerprint}")
         except Exception:
@@ -239,14 +287,18 @@ async def cleanup_orphans_command(
             process_lock=process_lock,
         )
         try:
-            return await selected.cleanup_runner(
+            count = await selected.cleanup_runner(
                 paths.root / ".state",
                 profile_fingerprint=profile.fingerprint,
                 operation_contract=operations,
-                reserve_budget=_CleanupBudgetValidator(catalog),
+                reserve_budget=_CleanupBudgetValidator(catalog, operations),
                 execute=executor.execute,
+                execute_order=executor.execute_order,
                 confirm=selected.confirm,
                 emit=selected.emit,
             )
+            if executor.pos_order_never_created:
+                selected.emit("pickup_compensation=pos_order_never_created")
+            return count
         finally:
             await executor.close()

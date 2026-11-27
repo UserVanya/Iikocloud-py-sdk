@@ -25,6 +25,8 @@ def test_cli_exposes_only_explicit_pipeline_commands() -> None:
         "sync",
         "verify",
         "upstream-check",
+        "notify-upstream",
+        "update-local",
         "capture-evidence",
         "discover-read-targets",
         "promote-evidence",

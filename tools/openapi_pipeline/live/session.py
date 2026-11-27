@@ -16,6 +16,7 @@ import yaml
 
 from ..errors import SafetyError
 from ..paths import RepoPaths
+from .order_scope import demo_order_path
 from .profile import ResolvedDiscoveryProfile, ResolvedLiveProfile
 from .receipt import AUTH_OPERATION_IDS, LiveReceipt
 from .state import LiveStateStore
@@ -25,6 +26,7 @@ if TYPE_CHECKING:
 
 _OPERATION_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\Z")
 _METHODS = {"GET", "POST"}
+LIVE_OPERATION_KINDS = frozenset({"auth", "read", "manual_read", "compensating", "cleanup"})
 _MAX_TOKEN_BODY = 64 * 1024
 _MAX_CAPTURE_BODY = 64 * 1024 * 1024
 
@@ -94,13 +96,12 @@ def load_operation_contract(path: Path) -> Mapping[str, LiveOperation]:
         cleanup = entry["cleanup"]
         method = entry["method"]
         endpoint_path = entry["path"]
-        if not isinstance(kind, str) or kind not in {
-            "auth",
-            "read",
-            "compensating",
-            "cleanup",
-        }:
+        if not isinstance(kind, str) or kind not in LIVE_OPERATION_KINDS:
             raise SafetyError(f"Live operation {operation_id!r} has an invalid kind")
+        if kind == "manual_read" and cleanup is not None:
+            raise SafetyError(
+                f"Live operation {operation_id!r}: manual read cannot reference cleanup"
+            )
         if cleanup is not None and (
             not isinstance(cleanup, str) or _OPERATION_ID.fullmatch(cleanup) is None
         ):
@@ -391,6 +392,8 @@ class SafeLiveSession:
             raise SafetyError(f"Unknown live operation {operation_id!r}")
         if operation.kind != "read":
             raise SafetyError(f"Safe live session refuses non-read operation {operation_id!r}")
+        if demo_order_path(operation.path) and self.profile.name != "write-server":
+            raise SafetyError("Order tests require the configured write-server demo profile")
         if not isinstance(method, str) or method not in _METHODS:
             raise SafetyError("Live request method must be uppercase GET or POST")
         safe_path = _safe_relative_path(path)

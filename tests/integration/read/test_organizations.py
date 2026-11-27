@@ -44,6 +44,7 @@ async def test_generated_sdk_lists_target_organization(
             request_keyword="get_organizations_request",
         ),
         request,
+        timeout=7,
     )
     response = result.data
 

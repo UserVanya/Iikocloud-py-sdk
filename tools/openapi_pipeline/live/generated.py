@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 import time
 from collections.abc import Awaitable, Callable, Mapping
@@ -22,6 +23,9 @@ from iikocloud_client.api.deliveries_create_and_update_api import (
 from iikocloud_client.api.drafts_api import DraftsApi
 from iikocloud_client.api.employees_api import EmployeesApi
 from iikocloud_client.api.menu_api import MenuApi
+from iikocloud_client.api.nomenclature_nomenclature_category_api import (
+    NomenclatureNomenclatureCategoryApi,
+)
 from iikocloud_client.api.orders_api import OrdersApi
 from iikocloud_client.api.terminal_groups_api import TerminalGroupsApi
 from iikocloud_client.api.webhooks_api import WebhooksApi
@@ -84,6 +88,13 @@ from iikocloud_client.models.delivery_order_create_product_item import (
 )
 from iikocloud_client.models.init_table_order_request import InitTableOrderRequest
 from iikocloud_client.models.lock_or_unlock_draft_request import LockOrUnlockDraftRequest
+from iikocloud_client.models.nomenclature_category_list_request import (
+    NomenclatureCategoryListRequest,
+)
+from iikocloud_client.models.nomenclature_category_list_response import (
+    NomenclatureCategoryListResponse,
+)
+from iikocloud_client.models.nomenclature_category_response import NomenclatureCategoryResponse
 from iikocloud_client.models.open_personal_session_request import OpenPersonalSessionRequest
 from iikocloud_client.models.print_bill_request import PrintBillRequest
 from iikocloud_client.models.print_delivery_bill_request import PrintDeliveryBillRequest
@@ -101,6 +112,13 @@ from iikocloud_client.models.update_web_hook_settings_request import (
 
 from ..capture import LiveCapture
 from ..errors import SafetyError
+from .category_approval import (
+    CATEGORY_OPERATION,
+    CATEGORY_PATH,
+    CategoryPageApproval,
+    CategoryPageDenied,
+)
+from .order_scope import demo_order_path
 from .profile import ResolvedLiveProfile
 from .rates import LiveRateGuard
 from .read_case import GeneratedReadBinding, ReadFailureCode
@@ -1562,11 +1580,61 @@ class GeneratedLiveSdk:
             invoke,
         )
 
+    async def read_manual_category_page(
+        self, approval: CategoryPageApproval,
+    ) -> GeneratedCallResult[tuple[int, int]]:
+        """Read one first page under its separately consumed demo authorization."""
+        self._assert_usable()
+        operation = self.operation_contract.get(CATEGORY_OPERATION)
+        if (
+            type(approval) is not CategoryPageApproval
+            or operation != LiveOperation("manual_read", None, "POST", CATEGORY_PATH)
+            or self.capture is not None or self.receipt is None
+            or self.receipt.operations != (
+                "authenticate_v2" if self.profile.auth_version == "v2" else "authenticate",
+                "get_organizations",
+            )
+        ):
+            raise SafetyError("Manual category page requires its dedicated scope and run")
+        run_id = self.receipt.run_id
+        approval.check(self.profile, self.guard.process_lock, run_id)
+        request = NomenclatureCategoryListRequest(limit=1, offset=0, includeDeleted=False)
+        api = NomenclatureNomenclatureCategoryApi(self.api_client)
+
+        async def invoke() -> ApiResponse[object]:
+            # Rate acquisition may sleep past the owner's deadline.
+            approval.begin_send(self.profile, self.guard.process_lock, run_id)
+            response = await api.list_nomenclature_product_categories_with_http_info(
+                nomenclature_category_list_request=request, _request_timeout=(10.0, 30.0)
+            )
+            return cast(ApiResponse[object], response)
+
+        result = await self._call_generated(CATEGORY_OPERATION, operation, request, invoke)
+        data = result.data
+        if (
+            type(data) is not NomenclatureCategoryListResponse
+            or type(data.items) is not list or type(data.total_count) is not int
+            or data.total_count < 0 or len(data.items) != min(data.total_count, 1)
+            or data.limit not in (None, 1) or data.offset not in (None, 0)
+            or any(type(item) is not NomenclatureCategoryResponse
+                   or type(item.id) is not UUID or not item.id.int or item.is_deleted is True
+                   for item in data.items)
+        ):
+            self._unusable = True
+            self._raise_call_failure(ReadFailureCode.ASSERTION_FAILED, result.status_code)
+        return GeneratedCallResult(
+            data=(len(data.items), data.total_count),
+            status_code=result.status_code,
+            duration_ms=result.duration_ms,
+        )
+
     async def call_bound_read(
         self,
         operation_id: str,
         binding: GeneratedReadBinding,
         request_model: object | None,
+        *,
+        timeout: int | None = None,
     ) -> GeneratedCallResult[object]:
         self._assert_usable()
         if type(operation_id) is not str:
@@ -1574,6 +1642,8 @@ class GeneratedLiveSdk:
         operation = self.operation_contract.get(operation_id)
         if operation is None or operation.kind != "read":
             raise SafetyError("Generated read operation is not allowlisted")
+        if demo_order_path(operation.path) and self.profile.name != "write-server":
+            raise SafetyError("Order tests require the configured demo profile")
         if type(binding) is not GeneratedReadBinding or (
             binding.method_name != f"{operation_id}_with_http_info"
         ):
@@ -1614,6 +1684,10 @@ class GeneratedLiveSdk:
             self._raise_call_failure(ReadFailureCode.INVOCATION_FAILED)
 
         kwargs: dict[str, object] = {"_request_timeout": (10.0, 30.0)}
+        if timeout is not None:
+            if type(timeout) is not int or "timeout" not in inspect.signature(method).parameters:
+                raise SafetyError("This read requires a supported integer Timeout header")
+            kwargs["timeout"] = timeout
         if binding.request_keyword is not None:
             kwargs[binding.request_keyword] = request_model
 
@@ -1653,6 +1727,9 @@ class GeneratedLiveSdk:
         transport_failed = False
         try:
             response = await invoke()
+        except CategoryPageDenied:
+            self._unusable = True
+            raise
         except asyncio.CancelledError as error:
             cancelled = error
         except ApiException as error:

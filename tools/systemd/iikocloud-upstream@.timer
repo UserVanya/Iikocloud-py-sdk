@@ -1,0 +1,9 @@
+[Unit]
+Description=Check the public iikoCloud API every week
+
+[Timer]
+OnCalendar=Mon *-*-* 07:17:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

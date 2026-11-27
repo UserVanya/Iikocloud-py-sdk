@@ -25,7 +25,9 @@ _STOP_LIST_SCENARIO_OPERATION_IDS = tuple(
             "get_organizations",
             "get_stop_lists",
             "add_products_to_stop_list",
+            "check_products_in_stop_list",
             "remove_products_from_stop_list",
+            "get_command_status",
         )
     )
 )
@@ -53,7 +55,7 @@ class _Config:
 
 def _profile(**overrides: Any) -> ResolvedLiveProfile:
     profile = ResolvedLiveProfile(
-        name="test",
+        name="write-server",
         base_url="https://api.example.invalid",
         api_login="synthetic-login",
         organization_id=_ORGANIZATION_ID,
@@ -126,6 +128,7 @@ def test_write_cli_gate_requires_explicit_single_worker_before_private_setup() -
 @pytest.mark.parametrize(
     ("profile", "options", "message"),
     [
+        (_profile(name="other", allow_write=True), {}, "write-server"),
         (_profile(allow_write=False), {}, "allow_write"),
         (_profile(), {"--allow-live-write": False}, "--allow-live-write"),
         (_profile(), {"--target-organization": "different"}, "does not match"),
@@ -278,6 +281,15 @@ def test_write_collect_with_profile_rejects_missing_audit_approval_before_privat
     assert result.returncode == int(pytest.ExitCode.USAGE_ERROR)
     assert "--allow-audit-residue" in result.stderr
     assert "Private" not in result.stderr
+
+
+def test_alternative_writable_profile_is_rejected_during_collection() -> None:
+    result = _collect_write_test(
+        "--live-profile", "alternative", "--target-organization", _ORGANIZATION_ID,
+        "--allow-live-write", "--allow-audit-residue",
+    )
+    assert result.returncode == int(pytest.ExitCode.USAGE_ERROR)
+    assert "--live-profile write-server" in result.stderr
 
 
 def test_write_scenario_marker_rejects_unknown_disabled_and_missing(

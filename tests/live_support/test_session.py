@@ -340,6 +340,7 @@ async def test_request_rejects_unknown_write_method_path_and_payload_before_acqu
     ) as session:
         await session.authenticate()
         bad_calls = [
+            ("get_deliveries_by_id", "POST", "/api/1/deliveries/by_id", {}),
             ("missing", "POST", "/api/1/organizations", {}),
             ("add_products_to_stop_list", "POST", "/api/1/stop_lists/add", {}),
             ("get_organizations", "post", "/api/1/organizations", {}),
@@ -426,6 +427,20 @@ def test_committed_operation_contract_binds_exact_methods_and_paths() -> None:
     assert operations["authenticate_v2"].path == "/api/v2/access_token"
     assert operations["get_organizations"].method == "POST"
     assert operations["get_organizations"].path == "/api/1/organizations"
+
+
+def test_manual_read_cannot_reference_a_cleanup(tmp_path: Path) -> None:
+    contract = yaml.safe_load(Path("contracts/live-operations.yaml").read_bytes())
+    contract["operations"]["manual_example"] = {
+        "kind": "manual_read",
+        "cleanup": "remove_products_from_stop_list",
+        "method": "POST",
+        "path": "/manual",
+    }
+    path = tmp_path / "operations.yaml"
+    path.write_text(yaml.safe_dump(contract), encoding="utf-8")
+    with pytest.raises(SafetyError, match="manual read cannot reference cleanup"):
+        load_operation_contract(path)
 
 
 def test_operation_contract_rejects_unreviewed_authentication_operation(

@@ -4,6 +4,7 @@ import dataclasses
 import hashlib
 import inspect
 import json
+from functools import lru_cache
 from itertools import permutations
 from typing import Any, cast, get_args, get_type_hints
 
@@ -12,6 +13,7 @@ import pytest
 from iikocloud_client import api as generated_api
 from tests.integration.read.cases import ALL_READ_CASES, FULL_READ_PLAN
 from tests.integration.read.cases.addresses import ADDRESS_CASES
+from tests.integration.read.cases.catalogs import CATALOG_CASES
 from tests.integration.read.cases.deliveries import DELIVERY_CASES
 from tests.integration.read.cases.employees import EMPLOYEE_CASES
 from tests.integration.read.cases.finance import FINANCE_CASES
@@ -20,6 +22,7 @@ from tests.integration.read.cases.inventory import INVENTORY_CASES
 from tests.integration.read.cases.loyalty import LOYALTY_CASES
 from tests.integration.read.cases.menu import MENU_CASES
 from tests.integration.read.cases.reserves_orders import RESERVE_ORDER_CASES
+from tools.openapi_pipeline import pipeline
 from tools.openapi_pipeline.live.read_case import (
     NO_REQUEST,
     GeneratedReadBinding,
@@ -28,6 +31,7 @@ from tools.openapi_pipeline.live.read_case import (
     ReadCase,
 )
 from tools.openapi_pipeline.live.read_planner import ReadPlan
+from tools.openapi_pipeline.paths import RepoPaths
 
 _POLYMORPHIC_REQUEST_MODELS = {
     "get_customer_info_with_http_info": (
@@ -35,6 +39,23 @@ _POLYMORPHIC_REQUEST_MODELS = {
         "GetCustomerInfoByIdRequest",
     ),
 }
+
+
+@lru_cache(maxsize=1)
+def _reviewed_api_aliases() -> dict[str, set[str]]:
+    paths = RepoPaths.discover()
+    upstream = json.loads(paths.upstream.read_bytes())["paths"]
+    operations = pipeline._load_string_registry(
+        paths.root / "openapi/operation-ids.yaml", "operations"
+    )
+    aliases: dict[str, set[str]] = {}
+    for location, previous_tags in (
+        pipeline._compatibility_policy(paths).get("previous_tags", {}).items()
+    ):
+        method, route = location.split(" ", 1)
+        tags = set(previous_tags) | set(upstream[route][method.lower()]["tags"])
+        aliases[operations[location]] = {tag.replace(".", "") + "Api" for tag in tags}
+    return aliases
 
 
 def _assert_binding_matches_generated_declaration(
@@ -46,12 +67,19 @@ def _assert_binding_matches_generated_declaration(
         if api_class.__module__.startswith("iikocloud_client.api.")
         and binding.method_name in vars(api_class)
     )
-    assert len(matches) == 1
-    api_class = matches[0]
-    assert (binding.api_module, binding.api_class) == (
-        api_class.__module__,
-        api_class.__name__,
-    )
+    operation_id = binding.method_name.removesuffix("_with_http_info")
+    expected_classes = _reviewed_api_aliases().get(operation_id, {binding.api_class})
+    assert {cls.__name__ for cls in matches} == expected_classes
+    [api_class] = [
+        cls
+        for cls in matches
+        if (cls.__module__, cls.__name__) == (binding.api_module, binding.api_class)
+    ]
+    # Each reviewed alias must execute the same request, including HTTP method,
+    # route, security settings and serialization, as the explicitly bound class.
+    for member in (binding.method_name, f"_{operation_id}_serialize"):
+        sources = {inspect.getsource(getattr(cls, member)) for cls in matches}
+        assert len(sources) == 1
 
     method = getattr(api_class, binding.method_name)
     request_parameters = tuple(
@@ -380,11 +408,12 @@ def test_real_read_registry_has_exact_domain_order_and_count() -> None:
         *LOYALTY_CASES,
         *FINANCE_CASES,
         *INVENTORY_CASES,
+        *CATALOG_CASES,
     )
     assert type(ALL_READ_CASES) is tuple
     assert expected == ALL_READ_CASES
-    assert len(ALL_READ_CASES) == 90
-    assert len(FULL_READ_PLAN.cases) == 90
+    assert len(ALL_READ_CASES) == 100
+    assert len(FULL_READ_PLAN.cases) == 100
     assert set(FULL_READ_PLAN.ordered_operation_ids) == {
         case.operation_id for case in ALL_READ_CASES
     }
@@ -435,4 +464,7 @@ def test_real_registry_declares_every_expected_no_target_code() -> None:
     # stays declared because stored read reports from earlier live runs may carry it.
     assert frozenset(
         code for case in context_dependent for code in case.allowed_no_target_codes
-    ) == frozenset(NoLiveTargetCode) - {NoLiveTargetCode.ENDPOINT}
+    ) == frozenset(NoLiveTargetCode) - {
+        NoLiveTargetCode.ENDPOINT,
+        NoLiveTargetCode.DEMO_ORDER_PROFILE,
+    }

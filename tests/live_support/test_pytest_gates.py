@@ -820,7 +820,7 @@ def test_real_repository_has_exact_executable_read_parity() -> None:
         operation_id for operation_id, operation in operations.items() if operation.kind == "read"
     )
     assert validated is FULL_READ_PLAN
-    assert len(FULL_READ_PLAN.cases) == 90
+    assert len(FULL_READ_PLAN.cases) == 100
     assert frozenset(FULL_READ_PLAN.ordered_operation_ids) == automatic_read_ids
     assert automatic_read_ids == live_contract_read_ids
     assert all(catalog.operation_budget(op) for op in automatic_read_ids)
@@ -828,6 +828,67 @@ def test_real_repository_has_exact_executable_read_parity() -> None:
     assert safety.operations["authenticate"].live_policy == "automatic"
     assert safety.operations["authenticate_v2"].live_policy == "automatic"
     assert "authenticate_v2" in live_operation_ids
+    pilot = "list_nomenclature_product_categories"
+    assert safety.operations[pilot].effect == "read"
+    assert safety.operations[pilot].live_policy == "manual_only"
+    assert operations[pilot].kind == "manual_read"
+    assert pilot not in validated.ordered_operation_ids
+    with pytest.raises(SafetyError, match="not an automatic read"):
+        validate_live_read_plan(
+            FULL_READ_PLAN,
+            mode="selected",
+            selected_operation=pilot,
+            safety=safety,
+            operation_contract=operations,
+            catalog=catalog,
+            effective_schema=effective,
+        )
+
+
+@pytest.mark.parametrize(
+    ("policy", "manual_operation"),
+    [
+        ("blocked", LiveOperation("manual_read", None, "POST", "/manual")),
+        ("manual_only", None),
+        ("manual_only", LiveOperation("manual_read", None, "POST", "/other")),
+        ("manual_only", LiveOperation("manual_read", None, "GET", "/manual")),
+    ],
+)
+def test_read_preflight_rejects_inconsistent_manual_role(
+    monkeypatch: pytest.MonkeyPatch,
+    policy: str,
+    manual_operation: LiveOperation | None,
+) -> None:
+    auto = "get_organizations"
+    pilot = "manual_example"
+    _, operations, rates, _ = _read_contracts((auto,))
+    safety = OperationSafetyCatalog.from_mapping(
+        {
+            "version": 1,
+            "operations": {
+                auto: {"effect": "read", "live_policy": "automatic", "reason": "Automatic read"},
+                pilot: {"effect": "read", "live_policy": policy, "reason": "Manual check"},
+            },
+        }
+    )
+    manual_contract = dict(operations)
+    if manual_operation is not None:
+        manual_contract[pilot] = manual_operation
+    effective = {"paths": {
+        "/synthetic/get_organizations": {"post": {"operationId": auto}},
+        "/manual": {"post": {"operationId": pilot}},
+    }}
+    monkeypatch.setattr(GeneratedReadBinding, "resolve", lambda _self: object())
+    with pytest.raises(SafetyError, match="Manual read"):
+        validate_live_read_plan(
+            ReadPlan.build((_read_case(auto),)),
+            mode="full",
+            selected_operation=None,
+            safety=safety,
+            operation_contract=manual_contract,
+            catalog=rates,
+            effective_schema=effective,
+        )
 
 
 @pytest.mark.parametrize(
@@ -905,6 +966,23 @@ def test_real_repository_has_exact_executable_read_parity() -> None:
                 "tests/integration/read/test_selected_read.py",
             ),
             "refuses authentication",
+        ),
+        (
+            ("-m", "live_read_full", "-n0", "--live-profile", "write-server",
+             "--collect-only", "tests/integration/read/test_all_reads.py"),
+            "--live-profile amato",
+        ),
+        (
+            ("-m", "live_read_selected", "-n0", "--capture-http", "--capture-operation",
+             "get_deliveries_by_id", "--live-profile", "amato", "--collect-only",
+             "tests/integration/read/test_selected_read.py"),
+            "--live-profile write-server",
+        ),
+        (
+            ("-m", "live_read_selected", "-n0", "--capture-http", "--capture-operation",
+             "list_nomenclature_schedule_types", "--live-profile", "write-server",
+             "--collect-only", "tests/integration/read/test_selected_read.py"),
+            "--live-profile amato",
         ),
     ],
 )

@@ -4,6 +4,8 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import zipfile
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
@@ -14,6 +16,8 @@ from packaging.markers import (
     UndefinedEnvironmentName,
     default_environment,
 )
+from packaging.utils import InvalidWheelFilename, canonicalize_name, parse_wheel_filename
+from packaging.version import Version
 
 if sys.version_info >= (3, 11):
     import tomllib
@@ -151,6 +155,7 @@ def _sanitized_environment() -> dict[str, str]:
         and not (key.upper().startswith("UV_") and key.upper() != "UV_CACHE_DIR")
     }
     environment["PYTHONNOUSERSITE"] = "1"
+    environment["PYTHON_DOTENV_DISABLED"] = "1"
     return environment
 
 
@@ -525,6 +530,139 @@ def verify_package(
     )
 
 
+def _wheel_sources(package: Path, *, data_patterns: Sequence[str]) -> dict[str, Path]:
+    files: dict[str, Path] = {}
+    for path in regular_tree_files(package, label="Wheel package"):
+        relative = path.relative_to(package)
+        if "__pycache__" in relative.parts or any(part.startswith(".") for part in relative.parts):
+            continue
+        if path.suffix in {".py", ".pyi"} or any(relative.match(p) for p in data_patterns):
+            files[f"{package.name}/{relative.as_posix()}"] = path
+    required = {f"{package.name}/__init__.py", f"{package.name}/py.typed"}
+    if package.name == "iikocloud_client":
+        required.update(
+            {
+                "iikocloud_client/_contracts/__init__.py",
+                "iikocloud_client/_contracts/rate-limits.yaml",
+            }
+        )
+    if missing := required.difference(files):
+        raise PipelineError(f"Missing required wheel input: {min(missing)}")
+    return files
+
+
+def _verify_wheel_payload(wheel: Path, sources: Mapping[str, Path]) -> None:
+    # Only distribution metadata may sit outside the exact public package inputs.
+    name, version = wheel.name.split("-")[:2]
+    metadata = f"{name}-{version}.dist-info/"
+    try:
+        with zipfile.ZipFile(wheel) as archive:
+            names = [info.filename for info in archive.infolist() if not info.is_dir()]
+            if len(names) != len(set(names)) or any(
+                n.startswith("/") or ".." in Path(n).parts or "\\" in n for n in names
+            ):
+                raise PipelineError("Wheel contains duplicate or unsafe paths")
+            for entry in ("METADATA", "WHEEL", "RECORD"):
+                if metadata + entry not in names:
+                    raise PipelineError(f"Wheel lacks distribution metadata: {entry}")
+            actual = {n for n in names if not n.startswith(metadata)}
+            if difference := actual.symmetric_difference(sources):
+                raise PipelineError(f"Wheel source paths differ: {min(difference)}")
+            for name, source in sources.items():
+                if archive.read(name) != source.read_bytes():
+                    raise PipelineError(f"Wheel source bytes differ: {name}")
+    except (zipfile.BadZipFile, OSError) as error:
+        raise PipelineError("Cannot compare the wheel with its current sources") from error
+
+
+def build_project_wheel(root: Path, output: Path, *, runner: Runner | None = None) -> Path:
+    """Build the actual SDK or manager distribution in a fresh directory and verify its payload."""
+    root, output = root.resolve(strict=True), output.absolute()
+    pyproject = root / "pyproject.toml"
+    if pyproject.is_symlink() or not pyproject.is_file():
+        raise PipelineError("Wheel project metadata must be a regular file")
+    metadata = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+    project = metadata["project"]
+    if project["name"] == "iikocloud-client":
+        package = root / "src/iikocloud_client"
+        patterns = tuple(metadata["tool"]["setuptools"]["package-data"]["iikocloud_client"])
+    elif project["name"] == "iikocloud-manager":
+        package = root / "iikocloud"
+        patterns = ("py.typed",)
+    else:
+        raise PipelineError("Unknown wheel project")
+    if package.resolve(strict=False) != package:
+        raise PipelineError("Wheel package must be inside the actual checkout")
+    sources = _wheel_sources(package, data_patterns=patterns)
+    if output.is_symlink() or not output.resolve().is_relative_to(root / "build"):
+        raise PipelineError("Wheel output must be inside the project's build directory")
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".wheel-", dir=output) as scratch:
+        stage = Path(scratch)
+        root_files = {"pyproject.toml"}
+        readme = project.get("readme")
+        if isinstance(readme, str):
+            root_files.add(readme)
+        for field in (readme, project.get("license")):
+            if isinstance(field, dict) and "file" in field:
+                root_files.add(field["file"])
+        for pattern in project.get(
+            "license-files", ("LICEN[CS]E*", "COPYING*", "NOTICE*", "AUTHORS*")
+        ):
+            if Path(pattern).is_absolute() or ".." in Path(pattern).parts:
+                raise PipelineError("Invalid wheel license path")
+            root_files.update(
+                p.relative_to(root).as_posix() for p in root.glob(pattern) if p.is_file()
+            )
+        for name in sorted(root_files):
+            path = root / name
+            if (
+                path.is_symlink()
+                or not path.is_file()
+                or path.resolve() != root / name
+                or not path.resolve().is_relative_to(root)
+                or Path(name).is_absolute()
+                or ".." in Path(name).parts
+            ):
+                raise PipelineError(f"Invalid wheel metadata input: {name}")
+            (stage / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, stage / name)
+        for source in sources.values():
+            dest = stage / source.relative_to(root)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest)
+        env = {
+            k: v
+            for k, v in _sanitized_environment().items()
+            if not k.startswith(("IIKO_", "IIKOCLOUD_", "PYTEST_"))
+        }
+        env.update(PYTHONDONTWRITEBYTECODE="1", UV_OFFLINE="1")
+        dist = stage / "dist"
+        _run(
+            ["uv", "build", "--offline", "--no-config", "--wheel", "--out-dir", str(dist)],
+            cwd=stage,
+            purpose="Root wheel build",
+            runner=runner or subprocess.run,
+            env=env,
+        )
+        wheels = sorted(dist.glob("*.whl"))
+        if len(wheels) != 1:
+            raise PipelineError("Root wheel build did not produce exactly one wheel")
+        wheel = wheels[0]
+        try:
+            name, version, _, _ = parse_wheel_filename(wheel.name)
+        except InvalidWheelFilename as error:
+            raise PipelineError("Wheel has an invalid distribution filename") from error
+        if name != canonicalize_name(project["name"]) or version != Version(project["version"]):
+            raise PipelineError("Wheel distribution differs from the current project metadata")
+        _verify_wheel_payload(wheel, _wheel_sources(package, data_patterns=patterns))
+        if any((stage / name).read_bytes() != (root / name).read_bytes() for name in root_files):
+            raise PipelineError("Wheel metadata input changed during the build")
+        destination = output / wheel.name
+        os.replace(wheel, destination)
+        return destination
+
+
 def verify_root_wheel(root: Path, *, runner: Runner | None = None) -> None:
     resolved_root = root.resolve(strict=True)
     _assert_runtime_lock(resolved_root)
@@ -534,27 +672,10 @@ def verify_root_wheel(root: Path, *, runner: Runner | None = None) -> None:
         raise PipelineError(f"Root wheel build directory must not be a symlink: {build_root}")
     output = build_root / "root-wheel-check"
     _clean_directory(output, controlled_root=build_root)
-    _run(
-        [
-            "uv",
-            "build",
-            "--offline",
-            "--no-config",
-            "--wheel",
-            "--out-dir",
-            str(output / "dist"),
-        ],
-        cwd=resolved_root,
-        purpose="Root wheel build",
-        runner=command_runner,
-        env=_sanitized_environment(),
-    )
-    wheels = sorted((output / "dist").glob("*.whl"))
-    if len(wheels) != 1:
-        raise PipelineError("Root wheel build did not produce exactly one wheel")
+    wheel = build_project_wheel(resolved_root, output / "dist", runner=command_runner)
     environment = output / "venv"
     _install_and_verify_wheel(
-        wheels[0],
+        wheel,
         environment=environment,
         workspace=output,
         purpose_prefix="Root wheel",

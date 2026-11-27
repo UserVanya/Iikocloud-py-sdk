@@ -371,6 +371,21 @@ def assert_known_secrets_absent(files: Iterable[Path], known_secrets: Iterable[s
             raise SafetyError(f"Known active secret found in tracked/staged file: {path}")
 
 
+def verify_public_files(
+    root: Path,
+    paths: Iterable[str],
+    known_secrets: Iterable[str] = (),
+    *,
+    runner: CommandRunner = subprocess.run,
+) -> bytes:
+    """Scan the exact public files specified by Git or by a prepared pair build."""
+    baseline = _load_baseline(root)
+    relative, absolute = _regular_scan_files(root, assert_secret_path_policy(paths))
+    _run_detector(root, relative, baseline, runner=runner)
+    assert_known_secrets_absent(absolute, known_secrets)
+    return baseline
+
+
 def verify_no_secrets(
     root: Path,
     known_secrets: Iterable[str] = (),
@@ -381,11 +396,9 @@ def verify_no_secrets(
 
     repository = root.resolve(strict=True)
     tracked, staged = _collect_tracked_and_staged_paths(repository, runner=runner)
-    paths = assert_secret_path_policy((*tracked, *staged))
-    baseline_body = _load_baseline(repository)
-    relative_files, absolute_files = _regular_scan_files(repository, paths)
-    _run_detector(repository, relative_files, baseline_body, runner=runner)
-    assert_known_secrets_absent(absolute_files, known_secrets)
+    baseline_body = verify_public_files(
+        repository, (*tracked, *staged), known_secrets, runner=runner
+    )
     if staged:
         with tempfile.TemporaryDirectory(prefix="iikocloud-index-scan-") as directory:
             snapshot_root = Path(directory)

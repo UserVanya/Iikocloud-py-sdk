@@ -7,9 +7,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
+from uuid import UUID
 
 import pytest
 
+from iikocloud_client import (
+    CorrelationIdResponse,
+    GetCommandStatusRequest,
+    RmsTerminalGroupStopListItemsResponse,
+    StopListItem,
+    StopListsResponse,
+    SuccessCommandStatus,
+    TerminalGroupStopList,
+)
 from tools.openapi_pipeline.errors import SafetyError
 from tools.openapi_pipeline.live.generated import validate_generated_cleanup_request
 from tools.openapi_pipeline.live.profile import ResolvedLiveProfile
@@ -28,6 +38,11 @@ _TERMINAL_GROUP_ID = "22222222-2222-4222-8222-222222222222"
 _PRODUCT_ID = "33333333-3333-4333-8333-333333333333"
 _OTHER_ID = "99999999-9999-4999-8999-999999999999"
 _PRIVATE_PAYLOAD = "private-payload-marker"
+_REMOVAL = {
+    "organizationId": _ORGANIZATION_ID,
+    "terminalGroupId": _TERMINAL_GROUP_ID,
+    "items": [{"productId": _PRODUCT_ID}],
+}
 
 
 class _Catalog:
@@ -84,9 +99,12 @@ def _forbid_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def _profile() -> ResolvedLiveProfile:
     return ResolvedLiveProfile(
-        name="test-server",
-        base_url="https://api.example.invalid",
+        name="write-server",
+        base_url="https://api-ru.iiko.services",
         api_login="private-api-login",
+        auth_version="v2",
+        app_id="private-app",
+        client_secret="private-secret",  # pragma: allowlist secret
         organization_id=_ORGANIZATION_ID,
         external_menu_id="menu-id",
         terminal_group_id=_TERMINAL_GROUP_ID,
@@ -99,7 +117,9 @@ def _profile() -> ResolvedLiveProfile:
 
 def _operation_contract() -> dict[str, LiveOperation]:
     return {
-        "authenticate": LiveOperation("auth", None, "POST", "/api/1/access_token"),
+        "authenticate_v2": LiveOperation("auth", None, "POST", "/api/v2/access_token"),
+        "get_stop_lists": LiveOperation("read", None, "POST", "/api/1/stop_lists"),
+        "get_command_status": LiveOperation("read", None, "POST", "/api/1/commands/status"),
         _CLEANUP_OPERATION: LiveOperation(
             "cleanup",
             None,
@@ -162,7 +182,7 @@ def _harness(
     ) -> ResolvedLiveProfile:
         assert root == tmp_path
         assert process_lock.held
-        assert profile_name == "test-server"
+        assert profile_name == "write-server"
         assert env_file_option in {None, str(tmp_path / ".env")}
         events.append("profile:resolve")
         return _profile()
@@ -221,15 +241,35 @@ def _harness(
             assert guard.state is kwargs["state"]
             events.append("generated-sdk:create")
 
+        async def call_bound_read(
+            self, op: str, binding: object, request: object
+        ) -> SimpleNamespace:
+            events.append(f"read:{op}")
+            if op == "get_stop_lists":
+                item = StopListItem(productId=UUID(_PRODUCT_ID), balance=0)
+                group = TerminalGroupStopList(
+                    terminalGroupId=UUID(_TERMINAL_GROUP_ID), items=[item]
+                )
+                org = RmsTerminalGroupStopListItemsResponse(
+                    organizationId=UUID(_ORGANIZATION_ID), items=[group]
+                )
+                return SimpleNamespace(
+                    data=StopListsResponse(correlationId=UUID(int=1), terminalGroupStopLists=[org])
+                )
+            assert op == "get_command_status" and isinstance(request, GetCommandStatusRequest)
+            assert request.correlation_id == UUID(int=1)
+            return SimpleNamespace(data=SuccessCommandStatus(state="Success"))
+
         async def execute_write(
             self,
             operation_id: str,
             payload: dict[str, Any],
-        ) -> None:
+        ) -> SimpleNamespace:
             events.append(f"cleanup:{operation_id}")
             cleanup_calls.append((operation_id, payload))
             if fail_execute:
                 raise RuntimeError("private-execute-marker")
+            return SimpleNamespace(data=CorrelationIdResponse(correlationId=UUID(int=1)))
 
     def load_runtime() -> SimpleNamespace:
         events.append("runtime:load")
@@ -259,6 +299,18 @@ def _harness(
     return _Harness(
         dependencies=CleanupOrphansDependencies(
             paths=RepoPaths(tmp_path),
+            identity_loader=lambda _: {
+                "read": {"api_key": "separate-read"},  # pragma: allowlist secret
+                "write": {
+                    "api_key": "private-api-login",  # pragma: allowlist secret
+                    "app_id": "private-app",
+                    "client_secret": "private-secret",  # pragma: allowlist secret
+                    "organization_id": _ORGANIZATION_ID,
+                    "terminal_group_id": _TERMINAL_GROUP_ID,
+                    "product_id": _PRODUCT_ID,
+                    "menu_id": "menu-id",
+                },
+            },
             rate_catalog_loader=cast(Any, load_catalog),
             operation_contract_loader=load_contract,
             env_file_validator=validate_env,
@@ -290,24 +342,24 @@ async def test_cleanup_command_preflights_then_lazily_authenticates_and_closes_c
 ) -> None:
     state_root = tmp_path / ".state"
     journal = MutationJournal.create(state_root, "run-1", "f" * 64)
-    journal.register(_CLEANUP_OPERATION, {"id": _PRIVATE_PAYLOAD})
+    journal.register(_CLEANUP_OPERATION, {**_REMOVAL, "marker": _PRIVATE_PAYLOAD})
     events: list[str] = []
     harness = _harness(tmp_path, events)
 
     count = await cleanup_orphans_command(
-        live_profile="test-server",
+        live_profile="write-server",
         env_file=".env",
         dependencies=harness.dependencies,
     )
 
     assert count == 1
     assert not journal.path.exists()
-    assert harness.cleanup_calls == [(_CLEANUP_OPERATION, {"id": _PRIVATE_PAYLOAD})]
+    assert harness.cleanup_calls == [(_CLEANUP_OPERATION, _REMOVAL)]
     _assert_in_order(
         events,
         "catalog:load",
         "contract:load",
-        "budget:authenticate",
+        "budget:authenticate_v2",
         "env:.env",
         "lock:enter",
         "profile:resolve",
@@ -322,7 +374,9 @@ async def test_cleanup_command_preflights_then_lazily_authenticates_and_closes_c
         "configuration:create",
         "api-client:create",
         "generated-sdk:create",
+        "read:get_stop_lists",
         f"cleanup:{_CLEANUP_OPERATION}",
+        "read:get_command_status",
         "api-client:close",
         "session:close",
         "lock:exit",
@@ -364,7 +418,7 @@ async def test_schema_valid_orphan_outside_profile_fails_before_state_session_or
 
     with pytest.raises(SafetyError, match="journal retained") as caught:
         await cleanup_orphans_command(
-            live_profile="test-server",
+            live_profile="write-server",
             env_file=None,
             dependencies=harness.dependencies,
         )
@@ -397,7 +451,7 @@ async def test_duplicate_operation_budget_fails_before_auth_or_cleanup(
 
     with pytest.raises(SafetyError, match="reserve every cleanup budget"):
         await cleanup_orphans_command(
-            live_profile="test-server",
+            live_profile="write-server",
             env_file=None,
             dependencies=harness.dependencies,
         )
@@ -421,7 +475,7 @@ async def test_decline_and_no_actions_never_create_live_clients(tmp_path: Path) 
 
     with pytest.raises(SafetyError, match="not confirmed"):
         await cleanup_orphans_command(
-            live_profile="test-server",
+            live_profile="write-server",
             env_file=None,
             dependencies=declined.dependencies,
         )
@@ -435,7 +489,7 @@ async def test_decline_and_no_actions_never_create_live_clients(tmp_path: Path) 
     empty_events: list[str] = []
     empty = _harness(tmp_path, empty_events)
     result = await cleanup_orphans_command(
-        live_profile="test-server",
+        live_profile="write-server",
         env_file=None,
         dependencies=empty.dependencies,
     )
@@ -473,7 +527,7 @@ async def test_invalid_journal_fails_before_prompt_or_live_clients_and_is_retain
 
     with pytest.raises(SafetyError):
         await cleanup_orphans_command(
-            live_profile="test-server",
+            live_profile="write-server",
             env_file=None,
             dependencies=harness.dependencies,
         )
@@ -491,13 +545,13 @@ async def test_cleanup_failure_retains_journal_and_closes_both_clients(
 ) -> None:
     state_root = tmp_path / ".state"
     journal = MutationJournal.create(state_root, "run-1", "f" * 64)
-    journal.register(_CLEANUP_OPERATION, {"id": _PRIVATE_PAYLOAD})
+    journal.register(_CLEANUP_OPERATION, {**_REMOVAL, "marker": _PRIVATE_PAYLOAD})
     events: list[str] = []
     harness = _harness(tmp_path, events, fail_execute=True)
 
     with pytest.raises(SafetyError, match="journal retained") as caught:
         await cleanup_orphans_command(
-            live_profile="test-server",
+            live_profile="write-server",
             env_file=None,
             dependencies=harness.dependencies,
         )
@@ -516,7 +570,7 @@ async def test_public_preflight_and_env_validation_fail_before_private_access(
     events: list[str] = []
     contract = _operation_contract()
     if failure == "contract":
-        contract["authenticate"] = LiveOperation(
+        contract["authenticate_v2"] = LiveOperation(
             "auth",
             None,
             "POST",
@@ -524,7 +578,7 @@ async def test_public_preflight_and_env_validation_fail_before_private_access(
         )
     catalog = _Catalog(
         events,
-        fail_operation="authenticate" if failure == "auth-budget" else None,
+        fail_operation="authenticate_v2" if failure == "auth-budget" else None,
     )
     harness = _harness(
         tmp_path,
@@ -536,7 +590,7 @@ async def test_public_preflight_and_env_validation_fail_before_private_access(
 
     with pytest.raises(SafetyError):
         await cleanup_orphans_command(
-            live_profile="test-server",
+            live_profile="write-server",
             env_file=".env",
             dependencies=harness.dependencies,
         )
@@ -544,3 +598,87 @@ async def test_public_preflight_and_env_validation_fail_before_private_access(
     assert "profile:resolve" not in events
     assert "state:create" not in events
     assert "session:create" not in events
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "field",
+    [
+        "api_key",
+        "app_id",
+        "client_secret",
+        "organization_id",
+        "terminal_group_id",
+        "product_id",
+        "menu_id",
+    ],
+)
+async def test_mismatched_demo_identity_stops_orphans_before_authentication(tmp_path, field):
+    from dataclasses import replace
+
+    events = []
+    harness = _harness(tmp_path, events)
+    identity = harness.dependencies.identity_loader(tmp_path)
+    identity["write"][field] = "different"
+    dependencies = replace(harness.dependencies, identity_loader=lambda _: identity)
+    with pytest.raises(SafetyError, match="WRITE identity"):
+        await cleanup_orphans_command(
+            live_profile="write-server", env_file=".env", dependencies=dependencies
+        )
+    assert "state:create" not in events and "session:create" not in events
+    assert not harness.cleanup_calls
+
+
+@pytest.mark.asyncio
+async def test_orphan_command_preflights_all_order_reads_and_keeps_failed_verification(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tools.openapi_pipeline.live import order_cleanup
+
+    events = []
+    order_id = UUID(int=99)
+    contract = _operation_contract()
+    contract.update(
+        {
+            "cancel_delivery_order": LiveOperation(
+                "cleanup", None, "POST", "/api/1/deliveries/cancel"
+            ),
+            "search_deliveries": LiveOperation(
+                "read",
+                None,
+                "POST",
+                "/api/1/deliveries/by_delivery_date_and_source_key_and_filter",
+            ),
+            "get_deliveries_by_id": LiveOperation("read", None, "POST", "/api/1/deliveries/by_id"),
+        }
+    )
+    journal = MutationJournal.create(tmp_path / ".state", "entry", "f" * 64)
+    journal.register(
+        "cancel_delivery_order",
+        {"organizationId": _ORGANIZATION_ID, "orderId": str(order_id)},
+        track_cancel=True,
+    )
+    harness = _harness(tmp_path, events, operation_contract=contract)
+
+    async def verify(adapter, profile, payload, original):
+        assert original.path == journal.path and original.order_cancel_state(order_id) == "ready"
+        assert UUID(payload["orderId"]) == order_id
+        events.append("verified_order_dispatch")
+        raise SafetyError("The cash register did not confirm cancellation")
+
+    monkeypatch.setattr(order_cleanup, "recover_order", verify)
+    with pytest.raises(SafetyError, match="journal retained"):
+        await cleanup_orphans_command(
+            live_profile="write-server", env_file=".env", dependencies=harness.dependencies
+        )
+    _assert_in_order(
+        events,
+        "budget:search_deliveries",
+        "budget:get_command_status",
+        "budget:get_deliveries_by_id",
+        "session:authenticate",
+        "verified_order_dispatch",
+    )
+    assert MutationJournal.load(journal.path).pending_count == 1
+    assert not harness.cleanup_calls

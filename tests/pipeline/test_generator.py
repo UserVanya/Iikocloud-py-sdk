@@ -407,8 +407,9 @@ def test_commands_reject_missing_or_ambiguous_bind_root(tmp_path: Path) -> None:
         build_generate_command(ambiguous, toolchain)
 
 
-def test_run_generator_cleans_staging_and_requires_expected_package(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize("serializer_count", [0, 1, 2])
+def test_run_generator_cleans_staging_and_requires_unique_header_serializer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, serializer_count: int
 ) -> None:
     base = tmp_path / "generator/config.yaml"
     _write_base_config(base)
@@ -421,19 +422,34 @@ def test_run_generator_cleans_staging_and_requires_expected_package(
         assert not stale.exists()
         commands.append(command)
         if "generate" in command:
-            (tmp_path / "build/generated/iikocloud_client").mkdir(parents=True)
+            package = tmp_path / "build/generated/iikocloud_client"
+            package.mkdir(parents=True)
+            (package / "api_client.py").write_text(
+                "            header_params = self.sanitize_for_serialization(header_params)\n"
+                * serializer_count,
+                encoding="utf-8",
+            )
         return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
 
     monkeypatch.setattr(generator_module.subprocess, "run", fake_run)
 
+    toolchain = Toolchain(EXPECTED_IMAGE, EXPECTED_VERSION, VALID_DIGEST)
+    if serializer_count != 1:
+        with pytest.raises(PipelineError, match="unique generated header serializer"):
+            run_generator(tmp_path, toolchain, {"Source": "Target"}, "1.2.3")
+        assert not (tmp_path / "build/generated").exists()
+        return
+
     result = run_generator(
         tmp_path,
-        Toolchain(EXPECTED_IMAGE, EXPECTED_VERSION, VALID_DIGEST),
+        toolchain,
         {"Source": "Target"},
         "1.2.3",
     )
 
     assert result == tmp_path / "build/generated/iikocloud_client"
+    source = (result / "api_client.py").read_text(encoding="utf-8")
+    assert source.count("header_params['Timeout'] = str(timeout_header)") == 1
     assert len(commands) == 2
     assert "validate" in commands[0]
     assert "generate" in commands[1]

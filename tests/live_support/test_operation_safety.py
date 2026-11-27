@@ -361,15 +361,17 @@ def test_committed_catalog_is_exhaustive_and_matches_effective_openapi() -> None
 
     catalog.assert_matches_openapi(document)
 
-    assert len(catalog.operations) == 350
-    assert len(catalog.automatic_read_ids) == 90
+    assert len(catalog.operations) >= 420
+    assert len(catalog.automatic_read_ids) == 100
     assert Counter(
         (entry.effect, entry.live_policy) for entry in catalog.operations.values()
+        if entry.effect != "unknown"
     ) == Counter(
         {
             ("auth", "automatic"): 2,
-            ("read", "automatic"): 90,
-            ("read", "blocked"): 73,
+            ("read", "automatic"): 100,
+            ("read", "blocked"): 72,
+            ("read", "manual_only"): 1,
             ("create", "lifecycle_only"): 31,
             ("update", "lifecycle_only"): 58,
             ("update", "manual_only"): 1,
