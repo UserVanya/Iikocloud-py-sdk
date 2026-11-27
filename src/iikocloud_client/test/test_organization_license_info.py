@@ -35,6 +35,7 @@ class TestOrganizationLicenseInfo(unittest.TestCase):
         model = OrganizationLicenseInfo()
         if include_optional:
             return OrganizationLicenseInfo(
+                is_chain = True,
                 licenses = [
                     iikocloud_client.models.iiko_transport/public_api/contracts/licensing/license_item.iikoTransport.PublicApi.Contracts.Licensing.LicenseItem(
                         expires = '2019-08-24 14:15:22.123', 

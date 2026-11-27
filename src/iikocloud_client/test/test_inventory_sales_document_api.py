@@ -40,6 +40,13 @@ class TestInventorySalesDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_delete_inventory_sales_document_v2(self) -> None:
+        """Test case for delete_inventory_sales_document_v2
+
+        Delete sales document
+        """
+        pass
+
     async def test_get_inventory_sales_document(self) -> None:
         """Test case for get_inventory_sales_document
 

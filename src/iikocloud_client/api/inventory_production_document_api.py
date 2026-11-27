@@ -21,10 +21,14 @@ from typing_extensions import Annotated
 from iikocloud_client.models.get_by_id_request import GetByIDRequest
 from iikocloud_client.models.list_request import ListRequest
 from iikocloud_client.models.production_document_create_request import ProductionDocumentCreateRequest
+from iikocloud_client.models.production_document_create_request_v2 import ProductionDocumentCreateRequestV2
 from iikocloud_client.models.production_document_get_response import ProductionDocumentGetResponse
+from iikocloud_client.models.production_document_get_response_v2 import ProductionDocumentGetResponseV2
 from iikocloud_client.models.production_document_list_item import ProductionDocumentListItem
+from iikocloud_client.models.production_document_list_item_v2 import ProductionDocumentListItemV2
 from iikocloud_client.models.production_document_save_response import ProductionDocumentSaveResponse
 from iikocloud_client.models.production_document_update_request import ProductionDocumentUpdateRequest
+from iikocloud_client.models.production_document_update_request_v2 import ProductionDocumentUpdateRequestV2
 
 from iikocloud_client.api_client import ApiClient, RequestSerialized
 from iikocloud_client.api_response import ApiResponse
@@ -62,7 +66,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ProductionDocumentSaveResponse:
-        """Cancel production document draft
+        """(Deprecated) Cancel production document draft
 
         Changes the production document status from NEW to CANCELED
 
@@ -91,6 +95,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/cancel is deprecated.", DeprecationWarning)
 
         _param = self._cancel_inventory_production_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -138,7 +143,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ProductionDocumentSaveResponse]:
-        """Cancel production document draft
+        """(Deprecated) Cancel production document draft
 
         Changes the production document status from NEW to CANCELED
 
@@ -167,6 +172,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/cancel is deprecated.", DeprecationWarning)
 
         _param = self._cancel_inventory_production_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -214,7 +220,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Cancel production document draft
+        """(Deprecated) Cancel production document draft
 
         Changes the production document status from NEW to CANCELED
 
@@ -243,6 +249,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/cancel is deprecated.", DeprecationWarning)
 
         _param = self._cancel_inventory_production_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -366,7 +373,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ProductionDocumentSaveResponse:
-        """Create production document
+        """(Deprecated) Create production document
 
         Creates a new production document
 
@@ -395,6 +402,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/create is deprecated.", DeprecationWarning)
 
         _param = self._create_inventory_production_document_serialize(
             production_document_create_request=production_document_create_request,
@@ -442,7 +450,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ProductionDocumentSaveResponse]:
-        """Create production document
+        """(Deprecated) Create production document
 
         Creates a new production document
 
@@ -471,6 +479,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/create is deprecated.", DeprecationWarning)
 
         _param = self._create_inventory_production_document_serialize(
             production_document_create_request=production_document_create_request,
@@ -518,7 +527,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create production document
+        """(Deprecated) Create production document
 
         Creates a new production document
 
@@ -547,6 +556,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/create is deprecated.", DeprecationWarning)
 
         _param = self._create_inventory_production_document_serialize(
             production_document_create_request=production_document_create_request,
@@ -653,6 +663,611 @@ class InventoryProductionDocumentApi:
 
 
     @validate_call
+    async def create_inventory_production_document_v2(
+        self,
+        production_document_create_request_v2: Annotated[ProductionDocumentCreateRequestV2, Field(description="Document creation request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ProductionDocumentSaveResponse:
+        """Create production document
+
+        Creates a new production document
+
+        :param production_document_create_request_v2: Document creation request body (required)
+        :type production_document_create_request_v2: ProductionDocumentCreateRequestV2
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_inventory_production_document_v2_serialize(
+            production_document_create_request_v2=production_document_create_request_v2,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def create_inventory_production_document_v2_with_http_info(
+        self,
+        production_document_create_request_v2: Annotated[ProductionDocumentCreateRequestV2, Field(description="Document creation request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ProductionDocumentSaveResponse]:
+        """Create production document
+
+        Creates a new production document
+
+        :param production_document_create_request_v2: Document creation request body (required)
+        :type production_document_create_request_v2: ProductionDocumentCreateRequestV2
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_inventory_production_document_v2_serialize(
+            production_document_create_request_v2=production_document_create_request_v2,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def create_inventory_production_document_v2_without_preload_content(
+        self,
+        production_document_create_request_v2: Annotated[ProductionDocumentCreateRequestV2, Field(description="Document creation request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create production document
+
+        Creates a new production document
+
+        :param production_document_create_request_v2: Document creation request body (required)
+        :type production_document_create_request_v2: ProductionDocumentCreateRequestV2
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_inventory_production_document_v2_serialize(
+            production_document_create_request_v2=production_document_create_request_v2,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_inventory_production_document_v2_serialize(
+        self,
+        production_document_create_request_v2,
+        timeout,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if timeout is not None:
+            _header_params['Timeout'] = timeout
+        # process the form parameters
+        # process the body parameter
+        if production_document_create_request_v2 is not None:
+            _body_params = production_document_create_request_v2
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/inventory/v2/production_document/create',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def delete_inventory_production_document_v2(
+        self,
+        get_by_id_request: Annotated[GetByIDRequest, Field(description="Document draft deletion request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ProductionDocumentSaveResponse:
+        """Delete production document
+
+        Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+
+        :param get_by_id_request: Document draft deletion request body (required)
+        :type get_by_id_request: GetByIDRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_inventory_production_document_v2_serialize(
+            get_by_id_request=get_by_id_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '405': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def delete_inventory_production_document_v2_with_http_info(
+        self,
+        get_by_id_request: Annotated[GetByIDRequest, Field(description="Document draft deletion request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ProductionDocumentSaveResponse]:
+        """Delete production document
+
+        Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+
+        :param get_by_id_request: Document draft deletion request body (required)
+        :type get_by_id_request: GetByIDRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_inventory_production_document_v2_serialize(
+            get_by_id_request=get_by_id_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '405': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def delete_inventory_production_document_v2_without_preload_content(
+        self,
+        get_by_id_request: Annotated[GetByIDRequest, Field(description="Document draft deletion request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete production document
+
+        Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+
+        :param get_by_id_request: Document draft deletion request body (required)
+        :type get_by_id_request: GetByIDRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_inventory_production_document_v2_serialize(
+            get_by_id_request=get_by_id_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '405': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _delete_inventory_production_document_v2_serialize(
+        self,
+        get_by_id_request,
+        timeout,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if timeout is not None:
+            _header_params['Timeout'] = timeout
+        # process the form parameters
+        # process the body parameter
+        if get_by_id_request is not None:
+            _body_params = get_by_id_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/inventory/v2/production_document/delete',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def get_inventory_production_document(
         self,
         get_by_id_request: Annotated[GetByIDRequest, Field(description="Document retrieval by identifier request body")],
@@ -670,7 +1285,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ProductionDocumentGetResponse:
-        """Get production document
+        """(Deprecated) Get production document
 
         Gets a production document by identifier
 
@@ -699,6 +1314,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/get is deprecated.", DeprecationWarning)
 
         _param = self._get_inventory_production_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -746,7 +1362,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ProductionDocumentGetResponse]:
-        """Get production document
+        """(Deprecated) Get production document
 
         Gets a production document by identifier
 
@@ -775,6 +1391,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/get is deprecated.", DeprecationWarning)
 
         _param = self._get_inventory_production_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -822,7 +1439,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get production document
+        """(Deprecated) Get production document
 
         Gets a production document by identifier
 
@@ -851,6 +1468,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/get is deprecated.", DeprecationWarning)
 
         _param = self._get_inventory_production_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -957,6 +1575,310 @@ class InventoryProductionDocumentApi:
 
 
     @validate_call
+    async def get_inventory_production_document_v2(
+        self,
+        get_by_id_request: Annotated[GetByIDRequest, Field(description="Document retrieval by identifier request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ProductionDocumentGetResponseV2:
+        """Get production document
+
+        Gets a production document by identifier
+
+        :param get_by_id_request: Document retrieval by identifier request body (required)
+        :type get_by_id_request: GetByIDRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_inventory_production_document_v2_serialize(
+            get_by_id_request=get_by_id_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentGetResponseV2",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '404': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def get_inventory_production_document_v2_with_http_info(
+        self,
+        get_by_id_request: Annotated[GetByIDRequest, Field(description="Document retrieval by identifier request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ProductionDocumentGetResponseV2]:
+        """Get production document
+
+        Gets a production document by identifier
+
+        :param get_by_id_request: Document retrieval by identifier request body (required)
+        :type get_by_id_request: GetByIDRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_inventory_production_document_v2_serialize(
+            get_by_id_request=get_by_id_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentGetResponseV2",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '404': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def get_inventory_production_document_v2_without_preload_content(
+        self,
+        get_by_id_request: Annotated[GetByIDRequest, Field(description="Document retrieval by identifier request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get production document
+
+        Gets a production document by identifier
+
+        :param get_by_id_request: Document retrieval by identifier request body (required)
+        :type get_by_id_request: GetByIDRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_inventory_production_document_v2_serialize(
+            get_by_id_request=get_by_id_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentGetResponseV2",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '404': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_inventory_production_document_v2_serialize(
+        self,
+        get_by_id_request,
+        timeout,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if timeout is not None:
+            _header_params['Timeout'] = timeout
+        # process the form parameters
+        # process the body parameter
+        if get_by_id_request is not None:
+            _body_params = get_by_id_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/inventory/v2/production_document/get',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def list_inventory_production_documents(
         self,
         list_request: Annotated[ListRequest, Field(description="Document list retrieval request body")],
@@ -974,7 +1896,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> List[ProductionDocumentListItem]:
-        """Export production documents
+        """(Deprecated) Export production documents
 
         Exports production documents for the specified period
 
@@ -1003,6 +1925,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/list is deprecated.", DeprecationWarning)
 
         _param = self._list_inventory_production_documents_serialize(
             list_request=list_request,
@@ -1050,7 +1973,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[List[ProductionDocumentListItem]]:
-        """Export production documents
+        """(Deprecated) Export production documents
 
         Exports production documents for the specified period
 
@@ -1079,6 +2002,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/list is deprecated.", DeprecationWarning)
 
         _param = self._list_inventory_production_documents_serialize(
             list_request=list_request,
@@ -1126,7 +2050,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Export production documents
+        """(Deprecated) Export production documents
 
         Exports production documents for the specified period
 
@@ -1155,6 +2079,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/list is deprecated.", DeprecationWarning)
 
         _param = self._list_inventory_production_documents_serialize(
             list_request=list_request,
@@ -1245,6 +2170,304 @@ class InventoryProductionDocumentApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/api/inventory/v1/production_document/list',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def list_inventory_production_documents_v2(
+        self,
+        list_request: Annotated[ListRequest, Field(description="Document list retrieval request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[ProductionDocumentListItemV2]:
+        """Export production documents
+
+        Exports production documents for the specified period
+
+        :param list_request: Document list retrieval request body (required)
+        :type list_request: ListRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_inventory_production_documents_v2_serialize(
+            list_request=list_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ProductionDocumentListItemV2]",
+            '400': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def list_inventory_production_documents_v2_with_http_info(
+        self,
+        list_request: Annotated[ListRequest, Field(description="Document list retrieval request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[ProductionDocumentListItemV2]]:
+        """Export production documents
+
+        Exports production documents for the specified period
+
+        :param list_request: Document list retrieval request body (required)
+        :type list_request: ListRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_inventory_production_documents_v2_serialize(
+            list_request=list_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ProductionDocumentListItemV2]",
+            '400': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def list_inventory_production_documents_v2_without_preload_content(
+        self,
+        list_request: Annotated[ListRequest, Field(description="Document list retrieval request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Export production documents
+
+        Exports production documents for the specified period
+
+        :param list_request: Document list retrieval request body (required)
+        :type list_request: ListRequest
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_inventory_production_documents_v2_serialize(
+            list_request=list_request,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ProductionDocumentListItemV2]",
+            '400': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_inventory_production_documents_v2_serialize(
+        self,
+        list_request,
+        timeout,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if timeout is not None:
+            _header_params['Timeout'] = timeout
+        # process the form parameters
+        # process the body parameter
+        if list_request is not None:
+            _body_params = list_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/inventory/v2/production_document/list',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1886,7 +3109,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ProductionDocumentSaveResponse:
-        """Edit production document
+        """(Deprecated) Edit production document
 
         Edits an existing production document
 
@@ -1915,6 +3138,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/update is deprecated.", DeprecationWarning)
 
         _param = self._update_inventory_production_document_serialize(
             production_document_update_request=production_document_update_request,
@@ -1962,7 +3186,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ProductionDocumentSaveResponse]:
-        """Edit production document
+        """(Deprecated) Edit production document
 
         Edits an existing production document
 
@@ -1991,6 +3215,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/update is deprecated.", DeprecationWarning)
 
         _param = self._update_inventory_production_document_serialize(
             production_document_update_request=production_document_update_request,
@@ -2038,7 +3263,7 @@ class InventoryProductionDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Edit production document
+        """(Deprecated) Edit production document
 
         Edits an existing production document
 
@@ -2067,6 +3292,7 @@ class InventoryProductionDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/production_document/update is deprecated.", DeprecationWarning)
 
         _param = self._update_inventory_production_document_serialize(
             production_document_update_request=production_document_update_request,
@@ -2157,6 +3383,307 @@ class InventoryProductionDocumentApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/api/inventory/v1/production_document/update',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def update_inventory_production_document_v2(
+        self,
+        production_document_update_request_v2: Annotated[ProductionDocumentUpdateRequestV2, Field(description="Document update request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ProductionDocumentSaveResponse:
+        """Edit production document
+
+        Edits an existing production document
+
+        :param production_document_update_request_v2: Document update request body (required)
+        :type production_document_update_request_v2: ProductionDocumentUpdateRequestV2
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_inventory_production_document_v2_serialize(
+            production_document_update_request_v2=production_document_update_request_v2,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def update_inventory_production_document_v2_with_http_info(
+        self,
+        production_document_update_request_v2: Annotated[ProductionDocumentUpdateRequestV2, Field(description="Document update request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ProductionDocumentSaveResponse]:
+        """Edit production document
+
+        Edits an existing production document
+
+        :param production_document_update_request_v2: Document update request body (required)
+        :type production_document_update_request_v2: ProductionDocumentUpdateRequestV2
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_inventory_production_document_v2_serialize(
+            production_document_update_request_v2=production_document_update_request_v2,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def update_inventory_production_document_v2_without_preload_content(
+        self,
+        production_document_update_request_v2: Annotated[ProductionDocumentUpdateRequestV2, Field(description="Document update request body")],
+        timeout: Annotated[Optional[StrictInt], Field(description="Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Edit production document
+
+        Edits an existing production document
+
+        :param production_document_update_request_v2: Document update request body (required)
+        :type production_document_update_request_v2: ProductionDocumentUpdateRequestV2
+        :param timeout: Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds. 
+        :type timeout: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_inventory_production_document_v2_serialize(
+            production_document_update_request_v2=production_document_update_request_v2,
+            timeout=timeout,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ProductionDocumentSaveResponse",
+            '400': "GenericErrorResponse",
+            '401': "GenericErrorResponse",
+            '429': "GenericErrorResponse",
+            '500': "GenericErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_inventory_production_document_v2_serialize(
+        self,
+        production_document_update_request_v2,
+        timeout,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if timeout is not None:
+            _header_params['Timeout'] = timeout
+        # process the form parameters
+        # process the body parameter
+        if production_document_update_request_v2 is not None:
+            _body_params = production_document_update_request_v2
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/inventory/v2/production_document/update',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

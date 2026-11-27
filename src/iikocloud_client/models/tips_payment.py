@@ -38,7 +38,7 @@ class TipsPayment(BaseModel):
     Base class of delivery order payment item.
     """ # noqa: E501
     is_fiscalized_externally: Optional[StrictBool] = Field(default=None, description="Whether the payment item is externally fiscalized.   > Allowed from version `7.6.3`.", alias="isFiscalizedExternally")
-    is_prepay: Optional[StrictBool] = Field(default=None, description="Whether the payment item is prepay. Unavailable for `paymentKindType.LoyaltyCard`.   > Allowed from version `8.2.6`.", alias="isPrepay")
+    is_prepay: Optional[StrictBool] = Field(default=None, description="Whether the payment item is prepay. Unavailable for `paymentKindType.LoyaltyCard`.  Not supported for `paymentTypeKind.Credit`.   > Allowed from version `8.2.6`.", alias="isPrepay")
     is_processed_externally: Optional[StrictBool] = Field(default=None, description="Whether payment item is processed by external payment system (made from outside).", alias="isProcessedExternally")
     payment_additional_data: Optional[PaymentAdditionalData] = Field(default=None, description="Additional payment parameters.", alias="paymentAdditionalData")
     payment_type_id: UUID = Field(description="Payment type.                 Can be obtained by `/api/1/payment_types` operation.", alias="paymentTypeId")

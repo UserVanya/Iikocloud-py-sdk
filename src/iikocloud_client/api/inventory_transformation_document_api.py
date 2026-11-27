@@ -62,7 +62,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TransformationDocumentSaveResponse:
-        """Cancel transformation document draft
+        """(Deprecated) Cancel transformation document draft
 
         Changes the transformation document status from NEW to CANCELED
 
@@ -91,6 +91,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/cancel is deprecated.", DeprecationWarning)
 
         _param = self._cancel_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -138,7 +139,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TransformationDocumentSaveResponse]:
-        """Cancel transformation document draft
+        """(Deprecated) Cancel transformation document draft
 
         Changes the transformation document status from NEW to CANCELED
 
@@ -167,6 +168,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/cancel is deprecated.", DeprecationWarning)
 
         _param = self._cancel_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -214,7 +216,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Cancel transformation document draft
+        """(Deprecated) Cancel transformation document draft
 
         Changes the transformation document status from NEW to CANCELED
 
@@ -243,6 +245,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/cancel is deprecated.", DeprecationWarning)
 
         _param = self._cancel_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -366,7 +369,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TransformationDocumentSaveResponse:
-        """Create transformation document
+        """(Deprecated) Create transformation document
 
         Creates a new transformation document
 
@@ -395,6 +398,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/create is deprecated.", DeprecationWarning)
 
         _param = self._create_inventory_transformation_document_serialize(
             transformation_document_create_request=transformation_document_create_request,
@@ -442,7 +446,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TransformationDocumentSaveResponse]:
-        """Create transformation document
+        """(Deprecated) Create transformation document
 
         Creates a new transformation document
 
@@ -471,6 +475,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/create is deprecated.", DeprecationWarning)
 
         _param = self._create_inventory_transformation_document_serialize(
             transformation_document_create_request=transformation_document_create_request,
@@ -518,7 +523,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create transformation document
+        """(Deprecated) Create transformation document
 
         Creates a new transformation document
 
@@ -547,6 +552,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/create is deprecated.", DeprecationWarning)
 
         _param = self._create_inventory_transformation_document_serialize(
             transformation_document_create_request=transformation_document_create_request,
@@ -670,7 +676,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TransformationDocumentGetResponse:
-        """Get transformation document
+        """(Deprecated) Get transformation document
 
         Gets a transformation document by identifier
 
@@ -699,6 +705,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/get is deprecated.", DeprecationWarning)
 
         _param = self._get_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -746,7 +753,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TransformationDocumentGetResponse]:
-        """Get transformation document
+        """(Deprecated) Get transformation document
 
         Gets a transformation document by identifier
 
@@ -775,6 +782,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/get is deprecated.", DeprecationWarning)
 
         _param = self._get_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -822,7 +830,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get transformation document
+        """(Deprecated) Get transformation document
 
         Gets a transformation document by identifier
 
@@ -851,6 +859,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/get is deprecated.", DeprecationWarning)
 
         _param = self._get_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -974,7 +983,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> List[TransformationDocumentListItem]:
-        """List transformation documents
+        """(Deprecated) List transformation documents
 
         Returns a list of transformation documents for the specified period
 
@@ -1003,6 +1012,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/list is deprecated.", DeprecationWarning)
 
         _param = self._list_inventory_transformation_documents_serialize(
             list_request=list_request,
@@ -1050,7 +1060,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[List[TransformationDocumentListItem]]:
-        """List transformation documents
+        """(Deprecated) List transformation documents
 
         Returns a list of transformation documents for the specified period
 
@@ -1079,6 +1089,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/list is deprecated.", DeprecationWarning)
 
         _param = self._list_inventory_transformation_documents_serialize(
             list_request=list_request,
@@ -1126,7 +1137,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List transformation documents
+        """(Deprecated) List transformation documents
 
         Returns a list of transformation documents for the specified period
 
@@ -1155,6 +1166,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/list is deprecated.", DeprecationWarning)
 
         _param = self._list_inventory_transformation_documents_serialize(
             list_request=list_request,
@@ -1278,7 +1290,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TransformationDocumentSaveResponse:
-        """Post transformation document
+        """(Deprecated) Post transformation document
 
         Changes the transformation document status from NEW to PROCESSED
 
@@ -1307,6 +1319,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/post is deprecated.", DeprecationWarning)
 
         _param = self._post_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -1354,7 +1367,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TransformationDocumentSaveResponse]:
-        """Post transformation document
+        """(Deprecated) Post transformation document
 
         Changes the transformation document status from NEW to PROCESSED
 
@@ -1383,6 +1396,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/post is deprecated.", DeprecationWarning)
 
         _param = self._post_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -1430,7 +1444,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Post transformation document
+        """(Deprecated) Post transformation document
 
         Changes the transformation document status from NEW to PROCESSED
 
@@ -1459,6 +1473,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/post is deprecated.", DeprecationWarning)
 
         _param = self._post_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -1582,7 +1597,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TransformationDocumentSaveResponse:
-        """Unpost transformation document
+        """(Deprecated) Unpost transformation document
 
         Changes the transformation document status from PROCESSED to NEW
 
@@ -1611,6 +1626,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/unpost is deprecated.", DeprecationWarning)
 
         _param = self._unpost_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -1658,7 +1674,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TransformationDocumentSaveResponse]:
-        """Unpost transformation document
+        """(Deprecated) Unpost transformation document
 
         Changes the transformation document status from PROCESSED to NEW
 
@@ -1687,6 +1703,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/unpost is deprecated.", DeprecationWarning)
 
         _param = self._unpost_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -1734,7 +1751,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Unpost transformation document
+        """(Deprecated) Unpost transformation document
 
         Changes the transformation document status from PROCESSED to NEW
 
@@ -1763,6 +1780,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/unpost is deprecated.", DeprecationWarning)
 
         _param = self._unpost_inventory_transformation_document_serialize(
             get_by_id_request=get_by_id_request,
@@ -1886,7 +1904,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TransformationDocumentSaveResponse:
-        """Edit transformation document
+        """(Deprecated) Edit transformation document
 
         Edits an existing transformation document
 
@@ -1915,6 +1933,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/update is deprecated.", DeprecationWarning)
 
         _param = self._update_inventory_transformation_document_serialize(
             transformation_document_update_request=transformation_document_update_request,
@@ -1962,7 +1981,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TransformationDocumentSaveResponse]:
-        """Edit transformation document
+        """(Deprecated) Edit transformation document
 
         Edits an existing transformation document
 
@@ -1991,6 +2010,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/update is deprecated.", DeprecationWarning)
 
         _param = self._update_inventory_transformation_document_serialize(
             transformation_document_update_request=transformation_document_update_request,
@@ -2038,7 +2058,7 @@ class InventoryTransformationDocumentApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Edit transformation document
+        """(Deprecated) Edit transformation document
 
         Edits an existing transformation document
 
@@ -2067,6 +2087,7 @@ class InventoryTransformationDocumentApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /api/inventory/v1/transformation_document/update is deprecated.", DeprecationWarning)
 
         _param = self._update_inventory_transformation_document_serialize(
             transformation_document_update_request=transformation_document_update_request,

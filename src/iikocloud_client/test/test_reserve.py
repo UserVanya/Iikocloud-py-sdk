@@ -96,6 +96,7 @@ class TestReserve(unittest.TestCase):
                             is_preliminary = True, 
                             is_prepay = True, 
                             is_processed_externally = True, 
+                            payment_additional_data = null, 
                             payment_type = null, 
                             sum = 1.337, )
                         ], 
@@ -110,6 +111,7 @@ class TestReserve(unittest.TestCase):
                             is_preliminary = True, 
                             is_prepay = True, 
                             is_processed_externally = True, 
+                            payment_additional_data = null, 
                             payment_type = null, 
                             sum = 1.337, 
                             tips_type = null, )

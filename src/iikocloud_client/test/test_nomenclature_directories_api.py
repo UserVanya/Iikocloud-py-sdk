@@ -33,6 +33,13 @@ class TestNomenclatureDirectoriesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_list_nomenclature_alcohol_classes(self) -> None:
+        """Test case for list_nomenclature_alcohol_classes
+
+        Get a list of alcohol classes
+        """
+        pass
+
     async def test_list_nomenclature_allergen_groups(self) -> None:
         """Test case for list_nomenclature_allergen_groups
 
@@ -82,10 +89,24 @@ class TestNomenclatureDirectoriesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_list_nomenclature_nutrition_components(self) -> None:
+        """Test case for list_nomenclature_nutrition_components
+
+        Get a list of nutritional value components
+        """
+        pass
+
     async def test_list_nomenclature_outer_economic_activity_codes(self) -> None:
         """Test case for list_nomenclature_outer_economic_activity_codes
 
         Get the foreign economic activity commodity code directory
+        """
+        pass
+
+    async def test_list_nomenclature_pay_in_out_types(self) -> None:
+        """Test case for list_nomenclature_pay_in_out_types
+
+        Get a list of pay in/out types
         """
         pass
 
@@ -114,6 +135,13 @@ class TestNomenclatureDirectoriesApi(unittest.IsolatedAsyncioTestCase):
         """Test case for list_nomenclature_product_tags
 
         Get a list of product tags
+        """
+        pass
+
+    async def test_list_nomenclature_schedule_types(self) -> None:
+        """Test case for list_nomenclature_schedule_types
+
+        Get a list of schedule types
         """
         pass
 

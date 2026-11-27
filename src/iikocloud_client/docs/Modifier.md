@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **amount** | **float** | Quantity. | 
 **position_id** | **UUID** | Unique identifier of the item in the order.  MUST be unique for the whole system. Therefore it must be generated with Guid.NewGuid().  &gt; If sent null, it generates automatically on iikoTransport side. | [optional] 
 **price** | **float** | Unit price. | [optional] 
-**product_group_id** | **UUID** | Modifiers group ID (for group modifier). Required for a group modifier.                Can be obtained by &#x60;/api/1/nomenclature&#x60; operation. | [optional] 
-**product_id** | **UUID** | Modifier item ID.                Can be obtained by &#x60;/api/1/nomenclature&#x60; operation. | 
+**product_group_id** | **UUID** | Modifiers group ID (for group modifier). Required for a group modifier.                Can be obtained by &#x60;api/menu/v3/by_id&#x60; operation (&#x60;itemsGroups[].items[].modifierGroups[].id&#x60;). | [optional] 
+**product_id** | **UUID** | Modifier item ID.                Can be obtained by &#x60;api/menu/v3/by_id&#x60; operation (&#x60;itemsGroups[].items[].modifierGroups[].items[].id&#x60;). | 
 
 ## Example
 

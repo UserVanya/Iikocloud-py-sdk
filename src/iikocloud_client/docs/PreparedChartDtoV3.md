@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **assembled_amount** | **float** | Bookmark rate of the prepared dish | [optional] 
 **date_from** | **str** | Start date of the validity period (YYYY-MM-DD) | [optional] 
-**date_to** | **str** | End date of the validity period (YYYY-MM-DD) | [optional] 
+**date_to** | **str** | End date of the validity period (YYYY-MM-DD). An assembly chart is valid until the next version starts, so the value is normalized: for the latest version null is returned (valid until 2500-01-01) | [optional] 
 **id** | **UUID** | UUID of the assembly chart | [optional] 
 **items** | [**List[PreparedChartItemDtoV3]**](PreparedChartItemDtoV3.md) | Ingredient lines of the assembly chart | [optional] 
 **product_id** | **UUID** | UUID of the product this breakdown belongs to | [optional] 

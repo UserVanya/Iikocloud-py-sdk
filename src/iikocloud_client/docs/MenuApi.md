@@ -552,6 +552,12 @@ Name | Type | Description  | Notes
 Retrieve external menu V3 by ID.
 
 > Generated from Plain menu converter.
+            
+Menu v3 is denormalized: the same `productId` may appear in several `itemsGroups[].items[]`
+placements with different properties (price, image, description, modifiers). This is by design —
+for the cash register all placements of one productId are the same product.
+            
+To create an order, use `productId` (+ `sizePrices[].sizeId` if the product has a size scale).
 
  > Restriction group: `Data: menu`.
 

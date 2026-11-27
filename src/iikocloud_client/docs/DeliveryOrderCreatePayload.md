@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **operator_id** | **UUID** | Operator ID.   &gt; Allowed from version &#x60;7.6.3&#x60;. | [optional] 
 **order_service_type** | [**DeliveryOrderCreateServiceType**](DeliveryOrderCreateServiceType.md) | Order service type.  &gt; Only one of the fields must be defined: **orderTypeId** or **orderServiceType**.   &gt; Allowed from version &#x60;7.0.3&#x60;. | [optional] 
 **order_type_id** | **UUID** | Order type ID.     Can be obtained by &#x60;/api/1/deliveries/order_types&#x60; operation.    &gt; Only one of the fields must be defined: **orderTypeId** or **orderServiceType**. | [optional] 
-**payments** | [**List[Payment]**](Payment.md) | Order payment components.   &gt; Type **LoyaltyCard** allowed from version &#x60;7.1.5&#x60;. | [optional] 
+**payments** | [**List[Payment]**](Payment.md) | Order payment components.  &gt; Payment item type Credit is supported for delivery orders only.   &gt; Type **LoyaltyCard** allowed from version &#x60;7.1.5&#x60;.   &gt; Type **Credit** allowed from version &#x60;9.2.6&#x60;. | [optional] 
 **phone** | **str** | Telephone number.  &gt; Must begin with symbol \&quot;+\&quot; and must be at least 8 digits. | 
 **phone_extension** | **str** | Extension telephone number.  &gt; Must contain only digits and have length from 1 to 10 symbols.   &gt; Allowed from version &#x60;9.2.5&#x60;. | [optional] 
 **price_category_id** | **UUID** | Price category id of the order.    Can be obtained by &#x60;/api/2/menu&#x60; operation.   &gt; Allowed from version &#x60;9.0.5&#x60;. | [optional] 

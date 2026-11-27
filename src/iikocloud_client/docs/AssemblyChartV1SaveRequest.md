@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **appearance** | **str** | Presentation and serving requirements (up to 2000 characters) | [optional] 
 **assembled_amount** | **float** | Assembled amount (bookmark rate). Must be greater than 0 | [optional] 
 **date_from** | **str** | Start date of the validity period (YYYY-MM-DD) | [optional] 
-**date_to** | **str** | End date of the validity period (YYYY-MM-DD) | 
+**date_to** | **str** | End date of the validity period (YYYY-MM-DD). An assembly chart is valid until the next version starts, so the value is normalized: for the latest version null is returned (valid until 2500-01-01) | 
 **description** | **str** | Free-text description field (up to 2000 characters) | [optional] 
 **direct_writeoff_store_specification** | [**StoreSpecification**](StoreSpecification.md) | Department filter for DIRECT write-off strategy. null — applies to all departments | [optional] 
 **franchise_master_id** | **str** | Franchise master UUID. null — not a franchise object | [optional] 

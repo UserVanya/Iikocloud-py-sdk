@@ -40,6 +40,20 @@ class TestInventoryInternalTransferApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_create_inventory_internal_transfer_v2(self) -> None:
+        """Test case for create_inventory_internal_transfer_v2
+
+        Create internal transfer act
+        """
+        pass
+
+    async def test_delete_inventory_internal_transfer_v2(self) -> None:
+        """Test case for delete_inventory_internal_transfer_v2
+
+        Delete internal transfer act
+        """
+        pass
+
     async def test_get_inventory_internal_transfer(self) -> None:
         """Test case for get_inventory_internal_transfer
 
@@ -47,8 +61,22 @@ class TestInventoryInternalTransferApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_get_inventory_internal_transfer_v2(self) -> None:
+        """Test case for get_inventory_internal_transfer_v2
+
+        Get internal transfer act by identifier
+        """
+        pass
+
     async def test_list_inventory_internal_transfers(self) -> None:
         """Test case for list_inventory_internal_transfers
+
+        Export internal transfer acts
+        """
+        pass
+
+    async def test_list_inventory_internal_transfers_v2(self) -> None:
+        """Test case for list_inventory_internal_transfers_v2
 
         Export internal transfer acts
         """
@@ -70,6 +98,13 @@ class TestInventoryInternalTransferApi(unittest.IsolatedAsyncioTestCase):
 
     async def test_update_inventory_internal_transfer(self) -> None:
         """Test case for update_inventory_internal_transfer
+
+        Edit internal transfer act
+        """
+        pass
+
+    async def test_update_inventory_internal_transfer_v2(self) -> None:
+        """Test case for update_inventory_internal_transfer_v2
 
         Edit internal transfer act
         """

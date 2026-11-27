@@ -33,7 +33,7 @@ class AssemblyChartV2SaveRequest(BaseModel):
     appearance: Optional[StrictStr] = Field(default=None, description="Presentation and serving requirements (up to 2000 characters)")
     assembled_quantity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Assembled quantity (bookmark rate). Must be greater than 0", alias="assembledQuantity")
     date_from: Optional[StrictStr] = Field(default=None, description="Start date of the validity period (YYYY-MM-DD)", alias="dateFrom")
-    date_to: StrictStr = Field(description="End date of the validity period (YYYY-MM-DD)", alias="dateTo")
+    date_to: StrictStr = Field(description="End date of the validity period (YYYY-MM-DD). An assembly chart is valid until the next version starts, so the value is normalized: for the latest version null is returned (valid until 2500-01-01)", alias="dateTo")
     description: Optional[StrictStr] = Field(default=None, description="Free-text description field (up to 2000 characters)")
     direct_writeoff_store_specification: Optional[StoreSpecification] = Field(default=None, description="Organization (structural unit) filter for DIRECT write-off strategy. null — applies to all organizations", alias="directWriteoffStoreSpecification")
     franchise_master_id: Optional[UUID] = Field(default=None, description="Franchise master UUID. null — not a franchise object", alias="franchiseMasterId")

@@ -39,7 +39,7 @@ class IncomingReturnedInvoiceCreateItem(BaseModel):
     price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Price including VAT. Required if sum is not specified")
     product: StrictStr = Field(description="Product identifier (GUID)")
     product_size: Optional[StrictStr] = Field(default=None, description="Product size identifier (GUID)", alias="productSize")
-    store: StrictStr = Field(description="Store identifier (GUID)")
+    store: StrictStr = Field(description="Storage identifier (GUID)")
     sum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount including VAT. Required if price is not specified")
     supplier_product: Optional[StrictStr] = Field(default=None, description="Buyer's product", alias="supplierProduct")
     vat_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="VAT percentage", alias="vatPercent")

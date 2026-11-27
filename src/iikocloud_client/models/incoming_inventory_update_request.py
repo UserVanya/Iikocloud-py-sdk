@@ -41,7 +41,7 @@ class IncomingInventoryUpdateRequest(BaseModel):
     items_first_step: List[IncomingInventoryCreateFirstStepItem] = Field(description="First step items (dishes, preparations, modifiers). Can be an empty array", alias="itemsFirstStep")
     number: StrictStr = Field(description="Document number")
     organization_id: StrictStr = Field(description="Organization identifier (GUID)", alias="organizationId")
-    store: StrictStr = Field(description="Inventory store identifier (GUID)")
+    store: StrictStr = Field(description="Inventory storage identifier (GUID)")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["accountShortage", "accountSurplus", "comment", "conception", "date", "documentId", "isAutomatic", "isEditable", "items", "itemsFirstStep", "number", "organizationId", "store"]
 

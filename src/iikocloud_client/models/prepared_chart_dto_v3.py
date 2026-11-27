@@ -31,7 +31,7 @@ class PreparedChartDtoV3(BaseModel):
     """ # noqa: E501
     assembled_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Bookmark rate of the prepared dish", alias="assembledAmount")
     date_from: Optional[StrictStr] = Field(default=None, description="Start date of the validity period (YYYY-MM-DD)", alias="dateFrom")
-    date_to: Optional[StrictStr] = Field(default=None, description="End date of the validity period (YYYY-MM-DD)", alias="dateTo")
+    date_to: Optional[StrictStr] = Field(default=None, description="End date of the validity period (YYYY-MM-DD). An assembly chart is valid until the next version starts, so the value is normalized: for the latest version null is returned (valid until 2500-01-01)", alias="dateTo")
     id: Optional[UUID] = Field(default=None, description="UUID of the assembly chart")
     items: Optional[List[PreparedChartItemDtoV3]] = Field(default=None, description="Ingredient lines of the assembly chart")
     product_id: Optional[UUID] = Field(default=None, description="UUID of the product this breakdown belongs to", alias="productId")

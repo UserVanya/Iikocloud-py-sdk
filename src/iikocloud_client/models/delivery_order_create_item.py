@@ -39,7 +39,7 @@ class DeliveryOrderCreateItem(BaseModel):
     amount: Union[Annotated[float, Field(le=999.999, strict=True, ge=0)], Annotated[int, Field(le=999, strict=True, ge=0)]] = Field(description="Quantity.")
     combo_information: Optional[DeliveryOrderCreateComboItemInformation] = Field(default=None, description="Combo details if combo includes order item.", alias="comboInformation")
     comment: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]] = Field(default=None, description="Comment.")
-    product_size_id: Optional[UUID] = Field(default=None, description="Size ID. Required if a stock list item has a size scale.", alias="productSizeId")
+    product_size_id: Optional[UUID] = Field(default=None, description="Size ID. Required if a stock list item has a size scale.  Can be obtained by `api/menu/v3/by_id` operation (`itemsGroups[].items[].sizePrices[].sizeId`).", alias="productSizeId")
     type: StrictStr
     __properties: ClassVar[List[str]] = ["amount", "comboInformation", "comment", "productSizeId", "type"]
 

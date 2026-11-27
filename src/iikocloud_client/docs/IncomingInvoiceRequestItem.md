@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **num** | **int** | Item sequence number | 
 **price** | **float** | Price including VAT. Required if sum is not specified | [optional] 
 **product** | **str** | Product identifier (GUID) | 
-**store** | **str** | Store identifier (GUID) | 
+**store** | **str** | Storage identifier (GUID) | 
 **sum** | **float** | Amount including VAT. Required if price is not specified | [optional] 
 **supplier_product** | **str** | Supplier product | [optional] 
 **vat_percent** | **float** | VAT percentage | [optional] 

@@ -34,7 +34,7 @@ class ReturnedInvoiceGetResponse(BaseModel):
     var_date: Optional[StrictStr] = Field(default=None, description="Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)", alias="date")
     date_created: Optional[StrictStr] = Field(default=None, description="Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)", alias="dateCreated")
     date_modified: Optional[StrictStr] = Field(default=None, description="Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)", alias="dateModified")
-    default_store: Optional[StrictStr] = Field(default=None, description="Default store identifier (GUID)", alias="defaultStore")
+    default_store: Optional[StrictStr] = Field(default=None, description="Default storage identifier (GUID)", alias="defaultStore")
     document_id: Optional[StrictStr] = Field(default=None, description="Document identifier (GUID)", alias="documentId")
     expense_account: Optional[StrictStr] = Field(default=None, description="Expense account identifier (GUID)", alias="expenseAccount")
     incoming_invoice_id: Optional[StrictStr] = Field(default=None, description="Associated incoming invoice identifier (GUID)", alias="incomingInvoiceId")

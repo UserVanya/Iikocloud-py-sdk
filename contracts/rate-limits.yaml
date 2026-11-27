@@ -82,6 +82,12 @@ operations:
       source: user-approved-global-cadence-2026-07-22
       verified: true
     server_limit: null
+  calculate_inventory_stock_operations:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
   calculate_loyalty_checkin:
     test_budget:
       min_interval_seconds: 30
@@ -664,6 +670,18 @@ operations:
       source: user-approved-write-lifecycles-2026-07-24
       verified: true
     server_limit: null
+  list_employee_schedule_types:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
+  list_employee_schedules:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
   list_finance_account_transactions:
     test_budget:
       min_interval_seconds: 30
@@ -706,6 +724,12 @@ operations:
       source: user-approved-global-cadence-2026-07-22
       verified: true
     server_limit: null
+  list_inventory_independent_price_lists:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
   list_inventory_internal_transfers:
     test_budget:
       min_interval_seconds: 30
@@ -736,6 +760,12 @@ operations:
       source: user-approved-global-cadence-2026-07-22
       verified: true
     server_limit: null
+  list_inventory_storages_v2:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
   list_inventory_transformation_documents:
     test_budget:
       min_interval_seconds: 30
@@ -748,10 +778,46 @@ operations:
       source: user-approved-global-cadence-2026-07-22
       verified: true
     server_limit: null
+  list_nomenclature_alcohol_classes:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
+  list_nomenclature_nutrition_components:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
+  list_nomenclature_pay_in_out_types:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
+  list_nomenclature_product_categories:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-manual-category-2026-11-27
+      verified: true
+    server_limit: null
+  list_nomenclature_schedule_types:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
+      verified: true
+    server_limit: null
   list_organizations:
     test_budget:
       min_interval_seconds: 30
       source: user-approved-global-cadence-2026-07-22
+      verified: true
+    server_limit: null
+  list_purchasing_workflows:
+    test_budget:
+      min_interval_seconds: 30
+      source: owner-approved-first-page-reads-2026-11-27
       verified: true
     server_limit: null
   lock_delivery_draft:

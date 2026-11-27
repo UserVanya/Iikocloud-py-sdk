@@ -26,6 +26,34 @@ class TestInventoryCounteragentsApi(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self) -> None:
         await self.api.api_client.close()
 
+    async def test_create_inventory_counteragent(self) -> None:
+        """Test case for create_inventory_counteragent
+
+        Create counteragent
+        """
+        pass
+
+    async def test_create_inventory_supplier_price_list(self) -> None:
+        """Test case for create_inventory_supplier_price_list
+
+        Create a supplier price list
+        """
+        pass
+
+    async def test_delete_inventory_supplier_price_list(self) -> None:
+        """Test case for delete_inventory_supplier_price_list
+
+        Delete a supplier price list
+        """
+        pass
+
+    async def test_get_inventory_counteragent(self) -> None:
+        """Test case for get_inventory_counteragent
+
+        Get counteragent
+        """
+        pass
+
     async def test_list_inventory_counteragents(self) -> None:
         """Test case for list_inventory_counteragents
 
@@ -37,6 +65,20 @@ class TestInventoryCounteragentsApi(unittest.IsolatedAsyncioTestCase):
         """Test case for list_inventory_supplier_price_list
 
         Get supplier price list
+        """
+        pass
+
+    async def test_update_inventory_counteragent(self) -> None:
+        """Test case for update_inventory_counteragent
+
+        Update counteragent
+        """
+        pass
+
+    async def test_update_inventory_supplier_price_list(self) -> None:
+        """Test case for update_inventory_supplier_price_list
+
+        Update a supplier price list
         """
         pass
 

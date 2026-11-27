@@ -32,7 +32,7 @@ class ReturnedInvoiceCreateRequest(BaseModel):
     conception: Optional[StrictStr] = Field(default=None, description="Concept identifier (GUID)")
     counteragent: StrictStr = Field(description="Counteragent identifier (GUID)")
     var_date: StrictStr = Field(description="Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)", alias="date")
-    default_store: Optional[StrictStr] = Field(default=None, description="Default store identifier (GUID)", alias="defaultStore")
+    default_store: Optional[StrictStr] = Field(default=None, description="Default storage identifier (GUID)", alias="defaultStore")
     document_id: Optional[StrictStr] = Field(default=None, alias="documentId")
     expense_account: Optional[StrictStr] = Field(default=None, description="Expense account identifier (GUID)", alias="expenseAccount")
     incoming_invoice_id: Optional[StrictStr] = Field(default=None, description="Associated incoming invoice identifier (GUID)", alias="incomingInvoiceId")

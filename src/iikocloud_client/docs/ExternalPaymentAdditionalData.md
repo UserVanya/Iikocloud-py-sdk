@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**custom_data** | **str** | Payment custom data. | 
+**custom_data** | **str** | Payment custom data.   &gt; Allowed from version &#x60;8.7.6&#x60;. | 
 
 ## Example
 

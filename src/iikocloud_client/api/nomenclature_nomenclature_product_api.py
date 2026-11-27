@@ -3476,7 +3476,7 @@ class NomenclatureNomenclatureProductApi:
     ) -> NomenclatureProductUpdateResponse:
         """Update a product (v2)
 
-        Updates an existing nomenclature product. The `productId` (UUID of the product to update), `name`, `type` and `amountUnitId` fields are required. 
+        Updates an existing nomenclature product. The `productId` (UUID of the product to update), `name`, `type`, `amountUnitId` and `code` fields are required. Fields omitted from the request keep their current values. 
 
         :param nomenclature_product_update_request: Request body for updating a nomenclature product (required)
         :type nomenclature_product_update_request: NomenclatureProductUpdateRequest
@@ -3553,7 +3553,7 @@ class NomenclatureNomenclatureProductApi:
     ) -> ApiResponse[NomenclatureProductUpdateResponse]:
         """Update a product (v2)
 
-        Updates an existing nomenclature product. The `productId` (UUID of the product to update), `name`, `type` and `amountUnitId` fields are required. 
+        Updates an existing nomenclature product. The `productId` (UUID of the product to update), `name`, `type`, `amountUnitId` and `code` fields are required. Fields omitted from the request keep their current values. 
 
         :param nomenclature_product_update_request: Request body for updating a nomenclature product (required)
         :type nomenclature_product_update_request: NomenclatureProductUpdateRequest
@@ -3630,7 +3630,7 @@ class NomenclatureNomenclatureProductApi:
     ) -> RESTResponseType:
         """Update a product (v2)
 
-        Updates an existing nomenclature product. The `productId` (UUID of the product to update), `name`, `type` and `amountUnitId` fields are required. 
+        Updates an existing nomenclature product. The `productId` (UUID of the product to update), `name`, `type`, `amountUnitId` and `code` fields are required. Fields omitted from the request keep their current values. 
 
         :param nomenclature_product_update_request: Request body for updating a nomenclature product (required)
         :type nomenclature_product_update_request: NomenclatureProductUpdateRequest

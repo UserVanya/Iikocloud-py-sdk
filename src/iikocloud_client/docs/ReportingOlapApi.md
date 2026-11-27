@@ -285,7 +285,7 @@ Name | Type | Description  | Notes
 
 Get saved OLAP presets
 
-Returns the list of OLAP presets saved in iikoOffice — ready-made report configurations set up by the restaurant owner. Each item contains an identifier (`presetId`) and the preset name. The method returns all saved presets.
+Returns the list of OLAP presets — ready-made report configurations set up by the restaurant owner. Each item contains an identifier (`presetId`) and the preset name. The method returns all saved presets.
 
 
 ### Example

@@ -28,7 +28,7 @@ class ExternalPaymentAdditionalData(PaymentAdditionalData):
     """
     ExternalPaymentAdditionalData
     """ # noqa: E501
-    custom_data: StrictStr = Field(description="Payment custom data.", alias="customData")
+    custom_data: StrictStr = Field(description="Payment custom data.   > Allowed from version `8.7.6`.", alias="customData")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "customData"]
 

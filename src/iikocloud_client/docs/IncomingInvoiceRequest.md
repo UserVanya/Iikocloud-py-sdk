@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **conception** | **str** | Concept identifier (GUID) | [optional] 
 **counteragent** | **str** | Counteragent identifier (GUID) | 
 **var_date** | **str** | Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) | 
-**default_store** | **str** | Default store identifier (GUID) | [optional] 
+**default_store** | **str** | Default storage identifier (GUID) | [optional] 
 **delivery_on_time** | **bool** | On-time delivery flag | [optional] 
 **document_id** | **str** | Document identifier (GUID) | [optional] 
 **due_date** | **str** | Payment due date | [optional] 

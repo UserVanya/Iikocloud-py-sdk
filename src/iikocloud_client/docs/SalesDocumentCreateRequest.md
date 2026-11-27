@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **comment** | **str** | Comment | [optional] 
 **conception** | **str** | Concept identifier (GUID) | [optional] 
 **var_date** | **str** | Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) | 
-**default_store** | **str** | Default store identifier (GUID) | [optional] 
+**default_store** | **str** | Default storage identifier (GUID) | [optional] 
 **document_id** | **str** |  | [optional] 
 **expense_account** | **str** | Expense account identifier (GUID) | [optional] 
 **is_automatic** | **bool** | Automatic document creation flag | [optional] 

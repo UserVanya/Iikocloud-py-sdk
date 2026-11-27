@@ -10,7 +10,9 @@ scenarios:
       - {role: prepare, operation: get_organizations}
       - {role: prepare, operation: get_stop_lists}
       - {role: create, operation: add_products_to_stop_list}
+      - {role: check, operation: check_products_in_stop_list}
       - {role: cleanup, operation: remove_products_from_stop_list, compensates: add_products_to_stop_list}
+      - {role: check, operation: get_command_status}
   customer:
     enabled: true
     requires_profile_fields: []
@@ -59,11 +61,14 @@ scenarios:
       value: "+70000000042"
     steps:
       - {role: prepare, operation: get_organizations}
+      - {role: prepare, operation: check_terminal_groups_availability}
       - {role: prepare, operation: get_external_menu_by_id}
       - {role: prepare, operation: get_delivery_order_types}
       - {role: create, operation: create_delivery_order}
-      - {role: check, operation: get_deliveries_by_id}
+      - {role: check, operation: search_deliveries}
       - {role: cleanup, operation: cancel_delivery_order, compensates: create_delivery_order}
+      - {role: check, operation: get_command_status}
+      - {role: check, operation: get_deliveries_by_id}
   draft_flow:
     enabled: true
     requires_profile_fields: [terminal_group_id, write_product_id]
@@ -151,7 +156,6 @@ scenarios:
       - {role: prepare, operation: get_stop_lists}
       - {role: mutate, operation: update_webhook_settings}
       - {role: mutate, operation: awake_terminal_groups}
-      - {role: mutate, operation: clear_stop_list}
   session_ops:
     enabled: true
     requires_profile_fields: [terminal_group_id]

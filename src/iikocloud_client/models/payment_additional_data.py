@@ -27,6 +27,7 @@ from pydantic_core import to_jsonable_python
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from iikocloud_client.models.card_payment_additional_data import CardPaymentAdditionalData
+    from iikocloud_client.models.credit_payment_additional_data import CreditPaymentAdditionalData
     from iikocloud_client.models.external_payment_additional_data import ExternalPaymentAdditionalData
     from iikocloud_client.models.loyalty_card_payment_additional_data import LoyaltyCardPaymentAdditionalData
 
@@ -50,7 +51,7 @@ class PaymentAdditionalData(BaseModel):
 
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
-        'Card': 'CardPaymentAdditionalData','External': 'ExternalPaymentAdditionalData','LoyaltyCard': 'LoyaltyCardPaymentAdditionalData'
+        'Card': 'CardPaymentAdditionalData','Credit': 'CreditPaymentAdditionalData','External': 'ExternalPaymentAdditionalData','LoyaltyCard': 'LoyaltyCardPaymentAdditionalData'
     }
 
     @classmethod
@@ -71,7 +72,7 @@ class PaymentAdditionalData(BaseModel):
         return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
-    def from_json(cls, json_str: str) -> Optional[Union[CardPaymentAdditionalData, ExternalPaymentAdditionalData, LoyaltyCardPaymentAdditionalData]]:
+    def from_json(cls, json_str: str) -> Optional[Union[CardPaymentAdditionalData, CreditPaymentAdditionalData, ExternalPaymentAdditionalData, LoyaltyCardPaymentAdditionalData]]:
         """Create an instance of PaymentAdditionalData from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
@@ -96,12 +97,14 @@ class PaymentAdditionalData(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: Dict[str, Any]) -> Optional[Union[CardPaymentAdditionalData, ExternalPaymentAdditionalData, LoyaltyCardPaymentAdditionalData]]:
+    def from_dict(cls, obj: Dict[str, Any]) -> Optional[Union[CardPaymentAdditionalData, CreditPaymentAdditionalData, ExternalPaymentAdditionalData, LoyaltyCardPaymentAdditionalData]]:
         """Create an instance of PaymentAdditionalData from a dict"""
         # look up the object type based on discriminator mapping
         object_type = cls.get_discriminator_value(obj)
         if object_type ==  'CardPaymentAdditionalData':
             return import_module("iikocloud_client.models.card_payment_additional_data").CardPaymentAdditionalData.from_dict(obj)
+        if object_type ==  'CreditPaymentAdditionalData':
+            return import_module("iikocloud_client.models.credit_payment_additional_data").CreditPaymentAdditionalData.from_dict(obj)
         if object_type ==  'ExternalPaymentAdditionalData':
             return import_module("iikocloud_client.models.external_payment_additional_data").ExternalPaymentAdditionalData.from_dict(obj)
         if object_type ==  'LoyaltyCardPaymentAdditionalData':

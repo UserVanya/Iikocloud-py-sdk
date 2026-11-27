@@ -40,6 +40,13 @@ class TestInventoryIncomingInventoryApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_delete_inventory_incoming_inventory_v2(self) -> None:
+        """Test case for delete_inventory_incoming_inventory_v2
+
+        Delete inventory document
+        """
+        pass
+
     async def test_get_inventory_incoming_inventory(self) -> None:
         """Test case for get_inventory_incoming_inventory
 
@@ -49,6 +56,13 @@ class TestInventoryIncomingInventoryApi(unittest.IsolatedAsyncioTestCase):
 
     async def test_list_inventory_incoming_inventories(self) -> None:
         """Test case for list_inventory_incoming_inventories
+
+        Export inventories
+        """
+        pass
+
+    async def test_list_inventory_incoming_inventories_v2(self) -> None:
+        """Test case for list_inventory_incoming_inventories_v2
 
         Export inventories
         """

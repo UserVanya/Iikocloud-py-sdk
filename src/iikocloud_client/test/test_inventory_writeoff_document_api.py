@@ -40,6 +40,20 @@ class TestInventoryWriteoffDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_create_inventory_writeoff_document_v2(self) -> None:
+        """Test case for create_inventory_writeoff_document_v2
+
+        Create write-off document
+        """
+        pass
+
+    async def test_delete_inventory_writeoff_document_v2(self) -> None:
+        """Test case for delete_inventory_writeoff_document_v2
+
+        Delete write-off document
+        """
+        pass
+
     async def test_get_inventory_writeoff_document(self) -> None:
         """Test case for get_inventory_writeoff_document
 
@@ -47,8 +61,22 @@ class TestInventoryWriteoffDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_get_inventory_writeoff_document_v2(self) -> None:
+        """Test case for get_inventory_writeoff_document_v2
+
+        Get write-off document by identifier
+        """
+        pass
+
     async def test_list_inventory_writeoff_documents(self) -> None:
         """Test case for list_inventory_writeoff_documents
+
+        Export write-off documents
+        """
+        pass
+
+    async def test_list_inventory_writeoff_documents_v2(self) -> None:
+        """Test case for list_inventory_writeoff_documents_v2
 
         Export write-off documents
         """
@@ -70,6 +98,13 @@ class TestInventoryWriteoffDocumentApi(unittest.IsolatedAsyncioTestCase):
 
     async def test_update_inventory_writeoff_document(self) -> None:
         """Test case for update_inventory_writeoff_document
+
+        Edit write-off document
+        """
+        pass
+
+    async def test_update_inventory_writeoff_document_v2(self) -> None:
+        """Test case for update_inventory_writeoff_document_v2
 
         Edit write-off document
         """

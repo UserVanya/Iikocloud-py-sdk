@@ -65,6 +65,11 @@ operations:
     cleanup: null
     method: POST
     path: /api/inventory/v1/costings/calculate
+  calculate_inventory_stock_operations:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/inventory/v1/stock-operations/calculate
   calculate_loyalty_checkin:
     kind: read
     cleanup: null
@@ -550,6 +555,16 @@ operations:
     cleanup: null
     method: POST
     path: /api/1/order/init_by_table
+  list_employee_schedule_types:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/employees/v1/schedule/schedule_types/list
+  list_employee_schedules:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/employees/v1/schedule/list
   list_finance_account_transactions:
     kind: read
     cleanup: null
@@ -585,6 +600,11 @@ operations:
     cleanup: null
     method: POST
     path: /api/inventory/v1/incoming_returned_invoice/list
+  list_inventory_independent_price_lists:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/inventory/v1/independent-price-list/list
   list_inventory_internal_transfers:
     kind: read
     cleanup: null
@@ -610,6 +630,11 @@ operations:
     cleanup: null
     method: POST
     path: /api/inventory/v1/sales_document/list
+  list_inventory_storages_v2:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/inventory/v2/storages/list
   list_inventory_transformation_documents:
     kind: read
     cleanup: null
@@ -620,11 +645,41 @@ operations:
     cleanup: null
     method: POST
     path: /api/inventory/v1/writeoff_document/list
+  list_nomenclature_alcohol_classes:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/nomenclature/v1/alcohol-class/list
+  list_nomenclature_nutrition_components:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/nomenclature/v1/nutrition-component/list
+  list_nomenclature_pay_in_out_types:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/nomenclature/v1/pay-in-out-type/list
+  list_nomenclature_product_categories:
+    kind: manual_read
+    cleanup: null
+    method: POST
+    path: /api/nomenclature/v1/category/list
+  list_nomenclature_schedule_types:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/nomenclature/v1/schedule-type/list
   list_organizations:
     kind: read
     cleanup: null
     method: GET
     path: /api/1/organizations
+  list_purchasing_workflows:
+    kind: read
+    cleanup: null
+    method: POST
+    path: /api/purchasing/v1/workflows/list
   lock_delivery_draft:
     kind: compensating
     cleanup: unlock_delivery_draft

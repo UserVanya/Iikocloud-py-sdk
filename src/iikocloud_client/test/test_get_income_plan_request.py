@@ -35,14 +35,14 @@ class TestGetIncomePlanRequest(unittest.TestCase):
         model = GetIncomePlanRequest()
         if include_optional:
             return GetIncomePlanRequest(
-                date_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                date_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                date_from = 'Thu Jan 01 00:00:00 UTC 2026',
+                date_to = 'Sat Jan 31 00:00:00 UTC 2026',
                 organization_id = ''
             )
         else:
             return GetIncomePlanRequest(
-                date_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
-                date_to = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                date_from = 'Thu Jan 01 00:00:00 UTC 2026',
+                date_to = 'Sat Jan 31 00:00:00 UTC 2026',
                 organization_id = '',
         )
         """

@@ -7,7 +7,7 @@ Request for add order payments to banquet.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **organization_id** | **UUID** | Organization ID.                Can be obtained by &#x60;/api/1/organizations&#x60; operation. | 
-**payments** | [**List[Payment]**](Payment.md) | Order payments. | 
+**payments** | [**List[Payment]**](Payment.md) | Order payments.  &gt; Payment item type Credit is supported for delivery orders only.   &gt; Type **Credit** allowed from version &#x60;9.2.6&#x60;. | 
 **reserve_id** | **UUID** | Reserve ID. | 
 
 ## Example

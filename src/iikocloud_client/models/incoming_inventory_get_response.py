@@ -46,7 +46,7 @@ class IncomingInventoryGetResponse(BaseModel):
     register_turnover: Optional[StrictBool] = Field(default=None, description="Flag for tracking product movement over the period. Read-only", alias="registerTurnover")
     revision: Optional[StrictInt] = Field(default=None, description="Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested")
     status: Optional[StrictStr] = Field(default=None, description="Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted)")
-    store: Optional[StrictStr] = Field(default=None, description="Inventory store identifier (GUID)")
+    store: Optional[StrictStr] = Field(default=None, description="Inventory storage identifier (GUID)")
     user_created: Optional[StrictStr] = Field(default=None, description="User who created the document (GUID)", alias="userCreated")
     user_modified: Optional[StrictStr] = Field(default=None, description="User who last modified the document (GUID)", alias="userModified")
     additional_properties: Dict[str, Any] = {}

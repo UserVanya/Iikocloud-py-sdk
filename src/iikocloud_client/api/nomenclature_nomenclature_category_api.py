@@ -335,7 +335,7 @@ class NomenclatureNomenclatureCategoryApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/api/nomenclature/v1/nomenclature/category/create',
+            resource_path='/api/nomenclature/v1/category/create',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -642,7 +642,7 @@ class NomenclatureNomenclatureCategoryApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/api/nomenclature/v1/nomenclature/category/delete',
+            resource_path='/api/nomenclature/v1/category/delete',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -949,7 +949,7 @@ class NomenclatureNomenclatureCategoryApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/api/nomenclature/v1/nomenclature/category/list',
+            resource_path='/api/nomenclature/v1/category/list',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1256,7 +1256,7 @@ class NomenclatureNomenclatureCategoryApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/api/nomenclature/v1/nomenclature/category/restore',
+            resource_path='/api/nomenclature/v1/category/restore',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1563,7 +1563,7 @@ class NomenclatureNomenclatureCategoryApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/api/nomenclature/v1/nomenclature/category/update',
+            resource_path='/api/nomenclature/v1/category/update',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

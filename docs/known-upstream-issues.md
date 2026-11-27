@@ -8,9 +8,10 @@ snapshot. Он не заменяет сами overlays: точные guard hashe
 ## Как читать реестр
 
 `issue` — стабильный `x-iiko-sdk-guard.issue`. `Fragment` — raw upstream
-JSONPath или компонент, к которому привязана correction. Любой guard проверяет
-ровно ожидаемое число совпадений и SHA-256 исходного fragment; изменение
-upstream останавливает pipeline до нового review.
+JSONPath или компонент, к которому привязана correction. Для точечных исправлений проверяется число совпадений и SHA-256 выбранного
+фрагмента. Правила авторизации проверяют отсутствие уже заданной настройки и
+структуру исходного заголовка у каждой подходящей операции. Изменение этих
+предпосылок останавливает сборку с именем правила.
 
 Correction можно удалить только когда новый upstream выражает тот же контракт
 без overlay, generated contract tests проходят, а `verify` подтверждает
@@ -37,7 +38,7 @@ synthetic fixtures и offline tests; private captures не являются ча
 
 ## Mechanical типы и имена
 
-Источник: `openapi/overlays/types.overlay.yaml`,
+Источник: `openapi/overlays/types.overlay.yaml`, `openapi/overlays/counter-enums.overlay.yaml`,
 `openapi/model-name-overrides.yaml` и naming stage.
 
 | Issue family | Fragment | Correction | Evidence / fixture | Наблюдалось | Условие удаления |
@@ -155,3 +156,12 @@ stale, как и ожидалось. Публичное имя модели со
    контракт и только по guarded процедуре из `generation.md`.
 5. Выполните offline `sync`, `verify`, wheel checks и просмотрите generated API
    diff до commit.
+
+
+## Переход с SDK 0.3.0 на схему iiko от 26 ноября 2026 года
+
+- Пять методов категорий, включая `list_nomenclature_product_categories`, сохранили имена и сигнатуры. Клиент отправляет запросы на `/api/nomenclature/v1/category/…`. У этих операций совпали схемы запроса и ответа на прежнем и текущем адресах.
+- Для входа используйте `AuthorizationApi.authenticate_v2` с `GetAccessTokenV2Request`. Прежний вызов `authenticate` передаёт запрос на исходный адрес. Вызов выдаёт `DeprecationWarning` и сохраняет стандартную обработку HTTP-ошибок SDK.
+- Для получения опубликованных меню используйте `MenuApi.get_external_menus` и `MenuApi.get_external_menu_by_id`. Первый запрос даёт доступные меню, второй получает содержимое выбранного меню для указанных организаций. При переходе с `get_nomenclature` учитывайте состав опубликованного меню и отличия моделей категорий, размеров и цен. Прежняя операция принимала `start_revision` и возвращала собственную `revision`. У этих значений нет подтверждённого соответствия для внешнего меню. `get_nomenclature` продолжает отправлять старый запрос и передаёт HTTP 410 от сервера через обычное исключение SDK. Вариант `without_preload_content` сохраняет исходный HTTP-ответ.
+- Методы для курьеров доступны через `EmployeesApi` и `CouriersApi`. Расчёт себестоимости прежней версии остаётся доступен через `InventoryOutgoingInvoicesApi` и `InventoryCostPricesApi`.
+- Файл `openapi/compatibility.json` хранит последние опубликованные контракты двух снятых адресов, их зависимые модели и проверенные правила для прежних полей. В частности, SDK читает сохранённые меню V3 с полями `image`, `combos` и `sizes`. При обновлении сборка проверяет адреса, параметры, модели, публичные импорты и результаты сериализации.

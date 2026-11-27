@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **producer** | **str** | Manufacturer / importer | [optional] 
 **product** | **str** | Product identifier (GUID) | [optional] 
 **product_article** | **str** | Nomenclature article | [optional] 
-**store** | **str** | Store identifier (GUID) | [optional] 
+**store** | **str** | Storage identifier (GUID) | [optional] 
 **sum** | **float** | Amount including VAT. Required if price is not specified | [optional] 
 **sum_without_vat** | **float** | Amount excluding VAT | [optional] 
 **supplier_product** | **str** | Supplier product | [optional] 

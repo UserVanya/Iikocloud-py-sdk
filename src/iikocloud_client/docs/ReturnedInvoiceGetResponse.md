@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **var_date** | **str** | Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) | [optional] 
 **date_created** | **str** | Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) | [optional] 
 **date_modified** | **str** | Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) | [optional] 
-**default_store** | **str** | Default store identifier (GUID) | [optional] 
+**default_store** | **str** | Default storage identifier (GUID) | [optional] 
 **document_id** | **str** | Document identifier (GUID) | [optional] 
 **expense_account** | **str** | Expense account identifier (GUID) | [optional] 
 **incoming_invoice_id** | **str** | Associated incoming invoice identifier (GUID) | [optional] 

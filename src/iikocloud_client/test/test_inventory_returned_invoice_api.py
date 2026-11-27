@@ -40,6 +40,13 @@ class TestInventoryReturnedInvoiceApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_delete_inventory_returned_invoice_v2(self) -> None:
+        """Test case for delete_inventory_returned_invoice_v2
+
+        Delete returned invoice
+        """
+        pass
+
     async def test_get_inventory_returned_invoice(self) -> None:
         """Test case for get_inventory_returned_invoice
 

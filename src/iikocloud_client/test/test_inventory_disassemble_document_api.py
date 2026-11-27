@@ -40,6 +40,20 @@ class TestInventoryDisassembleDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_create_inventory_disassemble_document_v2(self) -> None:
+        """Test case for create_inventory_disassemble_document_v2
+
+        Create disassemble document
+        """
+        pass
+
+    async def test_delete_inventory_disassemble_document_v2(self) -> None:
+        """Test case for delete_inventory_disassemble_document_v2
+
+        Delete disassemble document
+        """
+        pass
+
     async def test_get_inventory_disassemble_document(self) -> None:
         """Test case for get_inventory_disassemble_document
 
@@ -47,8 +61,22 @@ class TestInventoryDisassembleDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_get_inventory_disassemble_document_v2(self) -> None:
+        """Test case for get_inventory_disassemble_document_v2
+
+        Get disassemble document by identifier
+        """
+        pass
+
     async def test_list_inventory_disassemble_documents(self) -> None:
         """Test case for list_inventory_disassemble_documents
+
+        Export disassemble documents
+        """
+        pass
+
+    async def test_list_inventory_disassemble_documents_v2(self) -> None:
+        """Test case for list_inventory_disassemble_documents_v2
 
         Export disassemble documents
         """
@@ -70,6 +98,13 @@ class TestInventoryDisassembleDocumentApi(unittest.IsolatedAsyncioTestCase):
 
     async def test_update_inventory_disassemble_document(self) -> None:
         """Test case for update_inventory_disassemble_document
+
+        Edit disassemble document
+        """
+        pass
+
+    async def test_update_inventory_disassemble_document_v2(self) -> None:
+        """Test case for update_inventory_disassemble_document_v2
 
         Edit disassemble document
         """

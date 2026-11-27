@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**is_chain** | **bool** | Indicates whether the organization is a chain (true) or a single entity (false). | [optional] 
 **licenses** | [**List[LicenseItem]**](LicenseItem.md) | List of licenses. | 
 **organization_id** | **UUID** | Organization Id. | 
 

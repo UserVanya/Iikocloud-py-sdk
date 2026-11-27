@@ -40,6 +40,20 @@ class TestInventoryProductionDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_create_inventory_production_document_v2(self) -> None:
+        """Test case for create_inventory_production_document_v2
+
+        Create production document
+        """
+        pass
+
+    async def test_delete_inventory_production_document_v2(self) -> None:
+        """Test case for delete_inventory_production_document_v2
+
+        Delete production document
+        """
+        pass
+
     async def test_get_inventory_production_document(self) -> None:
         """Test case for get_inventory_production_document
 
@@ -47,8 +61,22 @@ class TestInventoryProductionDocumentApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_get_inventory_production_document_v2(self) -> None:
+        """Test case for get_inventory_production_document_v2
+
+        Get production document
+        """
+        pass
+
     async def test_list_inventory_production_documents(self) -> None:
         """Test case for list_inventory_production_documents
+
+        Export production documents
+        """
+        pass
+
+    async def test_list_inventory_production_documents_v2(self) -> None:
+        """Test case for list_inventory_production_documents_v2
 
         Export production documents
         """
@@ -70,6 +98,13 @@ class TestInventoryProductionDocumentApi(unittest.IsolatedAsyncioTestCase):
 
     async def test_update_inventory_production_document(self) -> None:
         """Test case for update_inventory_production_document
+
+        Edit production document
+        """
+        pass
+
+    async def test_update_inventory_production_document_v2(self) -> None:
+        """Test case for update_inventory_production_document_v2
 
         Edit production document
         """

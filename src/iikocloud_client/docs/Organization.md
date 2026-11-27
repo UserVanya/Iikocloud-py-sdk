@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **children** | [**List[Organization]**](Organization.md) | Child organizations with the same recursive structure; an empty array is returned for a leaf node | [optional] 
 **code** | **str** | User-defined organization code; null if the code is not set | [optional] 
-**crm_id** | **int** | Numeric organization identifier in CRM | [optional] 
-**iiko_uid** | **str** | Organization identifier; null if not provided by the source | [optional] 
+**crm_id** | **int** | Numeric organization identifier in CRM; null if it is not set | [optional] 
+**iiko_uid** | **str** | Organization identifier in RMS; null if it is not set | [optional] 
 **is_cloud** | **bool** | Flag indicating that the organization runs on cloud infrastructure | [optional] 
 **name** | **str** | Display name of the organization; null if the name is not provided by the source | [optional] 
 **organization_id** | **str** | UOC organization identifier | [optional] 

@@ -31,9 +31,9 @@ class NomenclatureProductNutritionValue(BaseModel):
     carbohydrate_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Carbohydrate content, g.", alias="carbohydrateAmount")
     energy_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Energy value, kcal", alias="energyAmount")
     fat_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Fat content, g.", alias="fatAmount")
-    nutrition_components: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="Components of nutritional value", alias="nutritionComponents")
-    organization_ids: Optional[List[UUID]] = Field(default=None, description="UUIDs of the organizations (structural units) the nutrition value is set for", alias="organizationIds")
-    product_size_id: Optional[UUID] = Field(default=None, description="UUID of the dish size. null - for a dish without a size scale. The list of values can be retrieved via the \"Get a list of product sizes\" method in the \"Directories\" category", alias="productSizeId")
+    nutrition_components: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="Components of nutritional value: component GUID → amount per 100 g. The list of components can be retrieved via the \"Get a list of nutritional value components\" method in the \"Directories\" category", alias="nutritionComponents")
+    organization_ids: Optional[List[UUID]] = Field(default=None, description="UUIDs of the organizations (structural units) the nutrition value is set for. Supported only for product types with assembly charts (DISH, PREPARED, MODIFIER); for other types the value is applied to the whole organization and this field must not be passed", alias="organizationIds")
+    product_size_id: Optional[UUID] = Field(default=None, description="UUID of the dish size. null - for a dish without a size scale. Supported only for product types with assembly charts (DISH, PREPARED, MODIFIER); for other types the field must not be passed. The list of values can be retrieved via the \"Get a list of product sizes\" method in the \"Directories\" category", alias="productSizeId")
     protein_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Protein content, g.", alias="proteinAmount")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["carbohydrateAmount", "energyAmount", "fatAmount", "nutritionComponents", "organizationIds", "productSizeId", "proteinAmount"]

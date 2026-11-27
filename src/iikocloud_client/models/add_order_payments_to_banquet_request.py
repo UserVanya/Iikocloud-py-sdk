@@ -30,7 +30,7 @@ class AddOrderPaymentsToBanquetRequest(BaseModel):
     Request for add order payments to banquet.
     """ # noqa: E501
     organization_id: UUID = Field(description="Organization ID.                Can be obtained by `/api/1/organizations` operation.", alias="organizationId")
-    payments: List[Payment] = Field(description="Order payments.")
+    payments: List[Payment] = Field(description="Order payments.  > Payment item type Credit is supported for delivery orders only.   > Type **Credit** allowed from version `9.2.6`.")
     reserve_id: UUID = Field(description="Reserve ID.", alias="reserveId")
     __properties: ClassVar[List[str]] = ["organizationId", "payments", "reserveId"]
 

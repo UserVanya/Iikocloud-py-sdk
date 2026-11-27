@@ -40,6 +40,8 @@ class TestTipsPaymentItem(unittest.TestCase):
                 is_preliminary = True,
                 is_prepay = True,
                 is_processed_externally = True,
+                payment_additional_data = iikocloud_client.models.iiko_transport/public_api/contracts/deliveries/common/payment_additional_data.iikoTransport.PublicApi.Contracts.Deliveries.Common.PaymentAdditionalData(
+                    type = '', ),
                 payment_type = iikocloud_client.models.iiko_transport/public_api/contracts/deliveries/response/order/payment_type.iikoTransport.PublicApi.Contracts.Deliveries.Response.Order.PaymentType(
                     id = '', 
                     kind = null, 

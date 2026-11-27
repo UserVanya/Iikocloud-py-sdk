@@ -91,7 +91,7 @@ class ApiClient:
             self.default_headers[header_name] = header_value
         self.cookie = cookie
         # Set default User-Agent.
-        self.user_agent = 'OpenAPI-Generator/0.3.0/python'
+        self.user_agent = 'OpenAPI-Generator/0.4.0/python'
         self.client_side_validation = configuration.client_side_validation
 
     async def __aenter__(self):
@@ -188,6 +188,9 @@ class ApiClient:
             header_params['Cookie'] = self.cookie
         if header_params:
             header_params = self.sanitize_for_serialization(header_params)
+            timeout_header = header_params.get('Timeout')
+            if type(timeout_header) is int:
+                header_params['Timeout'] = str(timeout_header)
             header_params = dict(
                 self.parameters_to_tuples(header_params,collection_formats)
             )

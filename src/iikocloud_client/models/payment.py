@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from iikocloud_client.models.card_payment import CardPayment
     from iikocloud_client.models.cash_payment import CashPayment
+    from iikocloud_client.models.credit_payment import CreditPayment
     from iikocloud_client.models.external_payment import ExternalPayment
     from iikocloud_client.models.loyalty_card_payment import LoyaltyCardPayment
 
@@ -39,7 +40,7 @@ class Payment(BaseModel):
     Base class of delivery order payment item.
     """ # noqa: E501
     is_fiscalized_externally: Optional[StrictBool] = Field(default=None, description="Whether the payment item is externally fiscalized.   > Allowed from version `7.6.3`.", alias="isFiscalizedExternally")
-    is_prepay: Optional[StrictBool] = Field(default=None, description="Whether the payment item is prepay. Unavailable for `paymentKindType.LoyaltyCard`.   > Allowed from version `8.2.6`.", alias="isPrepay")
+    is_prepay: Optional[StrictBool] = Field(default=None, description="Whether the payment item is prepay. Unavailable for `paymentKindType.LoyaltyCard`.  Not supported for `paymentTypeKind.Credit`.   > Allowed from version `8.2.6`.", alias="isPrepay")
     is_processed_externally: Optional[StrictBool] = Field(default=None, description="Whether payment item is processed by external payment system (made from outside).", alias="isProcessedExternally")
     payment_additional_data: Optional[PaymentAdditionalData] = Field(default=None, description="Additional payment parameters.", alias="paymentAdditionalData")
     payment_type_id: UUID = Field(description="Payment type.                 Can be obtained by `/api/1/payment_types` operation.", alias="paymentTypeId")
@@ -60,7 +61,7 @@ class Payment(BaseModel):
 
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
-        'Card': 'CardPayment','Cash': 'CashPayment','External': 'ExternalPayment','LoyaltyCard': 'LoyaltyCardPayment'
+        'Card': 'CardPayment','Cash': 'CashPayment','Credit': 'CreditPayment','External': 'ExternalPayment','LoyaltyCard': 'LoyaltyCardPayment'
     }
 
     @classmethod
@@ -81,7 +82,7 @@ class Payment(BaseModel):
         return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
-    def from_json(cls, json_str: str) -> Optional[Union[CardPayment, CashPayment, ExternalPayment, LoyaltyCardPayment]]:
+    def from_json(cls, json_str: str) -> Optional[Union[CardPayment, CashPayment, CreditPayment, ExternalPayment, LoyaltyCardPayment]]:
         """Create an instance of Payment from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
@@ -114,7 +115,7 @@ class Payment(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: Dict[str, Any]) -> Optional[Union[CardPayment, CashPayment, ExternalPayment, LoyaltyCardPayment]]:
+    def from_dict(cls, obj: Dict[str, Any]) -> Optional[Union[CardPayment, CashPayment, CreditPayment, ExternalPayment, LoyaltyCardPayment]]:
         """Create an instance of Payment from a dict"""
         # look up the object type based on discriminator mapping
         object_type = cls.get_discriminator_value(obj)
@@ -122,6 +123,8 @@ class Payment(BaseModel):
             return import_module("iikocloud_client.models.card_payment").CardPayment.from_dict(obj)
         if object_type ==  'CashPayment':
             return import_module("iikocloud_client.models.cash_payment").CashPayment.from_dict(obj)
+        if object_type ==  'CreditPayment':
+            return import_module("iikocloud_client.models.credit_payment").CreditPayment.from_dict(obj)
         if object_type ==  'ExternalPayment':
             return import_module("iikocloud_client.models.external_payment").ExternalPayment.from_dict(obj)
         if object_type ==  'LoyaltyCardPayment':

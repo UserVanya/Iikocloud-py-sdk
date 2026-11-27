@@ -39,7 +39,7 @@ class IncomingInvoiceItem(BaseModel):
     producer: Optional[StrictStr] = Field(default=None, description="Manufacturer / importer")
     product: Optional[StrictStr] = Field(default=None, description="Product identifier (GUID)")
     product_article: Optional[StrictStr] = Field(default=None, description="Nomenclature article", alias="productArticle")
-    store: Optional[StrictStr] = Field(default=None, description="Store identifier (GUID)")
+    store: Optional[StrictStr] = Field(default=None, description="Storage identifier (GUID)")
     sum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount including VAT. Required if price is not specified")
     sum_without_vat: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount excluding VAT", alias="sumWithoutVat")
     supplier_product: Optional[StrictStr] = Field(default=None, description="Supplier product", alias="supplierProduct")

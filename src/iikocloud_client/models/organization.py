@@ -29,8 +29,8 @@ class Organization(BaseModel):
     """ # noqa: E501
     children: Optional[List[Organization]] = Field(default=None, description="Child organizations with the same recursive structure; an empty array is returned for a leaf node")
     code: Optional[StrictStr] = Field(default=None, description="User-defined organization code; null if the code is not set")
-    crm_id: Optional[StrictInt] = Field(default=None, description="Numeric organization identifier in CRM", alias="crmId")
-    iiko_uid: Optional[StrictStr] = Field(default=None, description="Organization identifier; null if not provided by the source", alias="iikoUid")
+    crm_id: Optional[StrictInt] = Field(default=None, description="Numeric organization identifier in CRM; null if it is not set", alias="crmId")
+    iiko_uid: Optional[StrictStr] = Field(default=None, description="Organization identifier in RMS; null if it is not set", alias="iikoUid")
     is_cloud: Optional[StrictBool] = Field(default=None, description="Flag indicating that the organization runs on cloud infrastructure", alias="isCloud")
     name: Optional[StrictStr] = Field(default=None, description="Display name of the organization; null if the name is not provided by the source")
     organization_id: Optional[StrictStr] = Field(default=None, description="UOC organization identifier", alias="organizationId")

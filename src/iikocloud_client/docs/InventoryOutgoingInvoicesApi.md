@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**calculate_inventory_cost_prices**](InventoryOutgoingInvoicesApi.md#calculate_inventory_cost_prices) | **POST** /api/inventory/v1/costings/calculate | Get cost prices for nomenclature items
 [**cancel_inventory_outgoing_invoice**](InventoryOutgoingInvoicesApi.md#cancel_inventory_outgoing_invoice) | **POST** /api/inventory/v1/outgoing_invoice/cancel | Cancel outgoing invoice draft
 [**create_inventory_outgoing_invoice**](InventoryOutgoingInvoicesApi.md#create_inventory_outgoing_invoice) | **POST** /api/inventory/v1/outgoing_invoice/create | Create outgoing invoice
+[**delete_inventory_outgoing_invoice_v2**](InventoryOutgoingInvoicesApi.md#delete_inventory_outgoing_invoice_v2) | **POST** /api/inventory/v2/outgoing_invoice/delete | Delete outgoing invoice
 [**get_inventory_outgoing_invoice**](InventoryOutgoingInvoicesApi.md#get_inventory_outgoing_invoice) | **POST** /api/inventory/v1/outgoing_invoice/get | Get outgoing invoice by ID
 [**list_inventory_outgoing_invoices**](InventoryOutgoingInvoicesApi.md#list_inventory_outgoing_invoices) | **POST** /api/inventory/v1/outgoing_invoice/list | Export outgoing invoices
 [**post_inventory_outgoing_invoice**](InventoryOutgoingInvoicesApi.md#post_inventory_outgoing_invoice) | **POST** /api/inventory/v1/outgoing_invoice/post | Post outgoing invoice
@@ -107,7 +108,7 @@ Name | Type | Description  | Notes
 
 Get cost prices for nomenclature items
 
-Gets cost prices for nomenclature items as of the specified date
+Returns the warehouse accounting cost price of nomenclature items as of the specified date. This is the warehouse accounting price based on actual stock movements, not the reference product cost (the costPrice field in the nomenclature response)
 
 ### Example
 
@@ -355,6 +356,92 @@ Name | Type | Description  | Notes
 **400** | Invalid request (validation/empty body/invalid JSON) |  -  |
 **401** | Unauthorized |  -  |
 **403** | Access forbidden |  -  |
+**429** | Too many requests |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_inventory_outgoing_invoice_v2**
+> OutgoingInvoiceSaveResponse delete_inventory_outgoing_invoice_v2(get_by_id_request, timeout=timeout)
+
+Delete outgoing invoice
+
+Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import iikocloud_client
+from iikocloud_client.models.get_by_id_request import GetByIDRequest
+from iikocloud_client.models.outgoing_invoice_save_response import OutgoingInvoiceSaveResponse
+from iikocloud_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api-ru.iiko.services
+# See configuration.py for a list of all supported configuration parameters.
+configuration = iikocloud_client.Configuration(
+    host = "https://api-ru.iiko.services"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = iikocloud_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with iikocloud_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = iikocloud_client.InventoryOutgoingInvoicesApi(api_client)
+    get_by_id_request = iikocloud_client.GetByIDRequest() # GetByIDRequest | Document draft deletion request body
+    timeout = 56 # int | Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds.  (optional)
+
+    try:
+        # Delete outgoing invoice
+        api_response = await api_instance.delete_inventory_outgoing_invoice_v2(get_by_id_request, timeout=timeout)
+        print("The response of InventoryOutgoingInvoicesApi->delete_inventory_outgoing_invoice_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InventoryOutgoingInvoicesApi->delete_inventory_outgoing_invoice_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **get_by_id_request** | [**GetByIDRequest**](GetByIDRequest.md)| Document draft deletion request body | 
+ **timeout** | **int**| Default: &lt;code&gt;15&lt;/code&gt;&lt;/br&gt; Example: &lt;code&gt;10&lt;/code&gt;&lt;/br&gt; Timeout in seconds.  | [optional] 
+
+### Return type
+
+[**OutgoingInvoiceSaveResponse**](OutgoingInvoiceSaveResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+**400** | Invalid request (validation/invalid JSON) |  -  |
+**401** | Unauthorized |  -  |
+**405** | Method not allowed (POST expected) |  -  |
 **429** | Too many requests |  -  |
 **500** | Internal server error |  -  |
 

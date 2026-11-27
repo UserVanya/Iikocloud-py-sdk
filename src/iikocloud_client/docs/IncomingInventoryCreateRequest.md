@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **items_first_step** | [**List[IncomingInventoryCreateFirstStepItem]**](IncomingInventoryCreateFirstStepItem.md) | First step items (dishes, preparations, modifiers). Can be an empty array | 
 **number** | **str** | Document number | [optional] 
 **organization_id** | **str** | Organization identifier (GUID) | 
-**store** | **str** | Inventory store identifier (GUID) | 
+**store** | **str** | Inventory storage identifier (GUID) | 
 
 ## Example
 

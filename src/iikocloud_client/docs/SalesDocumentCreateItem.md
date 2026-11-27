@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **price** | **float** | Price including VAT. Required if sum is not specified | [optional] 
 **product** | **str** | Product identifier (GUID) | 
 **product_size** | **str** | Product size identifier (GUID) | [optional] 
-**store** | **str** | Store identifier (GUID) | [optional] 
+**store** | **str** | Storage identifier (GUID) | [optional] 
 **sum** | **float** | Amount including VAT. Required if price is not specified | [optional] 
 **vat_percent** | **float** | VAT percentage | [optional] 
 

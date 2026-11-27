@@ -29,6 +29,7 @@ class CreationStatus(str, Enum):
     SUCCESS = 'Success'
     INPROGRESS = 'InProgress'
     ERROR = 'Error'
+    CANCELLED = 'Cancelled'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

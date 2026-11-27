@@ -30,7 +30,7 @@ class TransformationDocumentGetResponse(BaseModel):
     """ # noqa: E501
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Product quantity")
     amount_unit: Optional[StrictStr] = Field(default=None, description="Unit of measure identifier (GUID)", alias="amountUnit")
-    assembly_chart_writeoff: Optional[StrictBool] = Field(default=None, alias="assemblyChartWriteoff")
+    assembly_chart_writeoff: Optional[StrictBool] = Field(default=None, description="Write off ingredients according to the recipe card", alias="assemblyChartWriteoff")
     comment: Optional[StrictStr] = Field(default=None, description="Comment")
     conception: Optional[StrictStr] = Field(default=None, description="Concept identifier (GUID)")
     var_date: Optional[StrictStr] = Field(default=None, description="Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)", alias="date")

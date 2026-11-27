@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **product** | **str** | Product identifier (GUID) | [optional] 
 **product_article** | **str** | Nomenclature article | [optional] 
 **product_size** | **str** | Product size identifier (GUID) | [optional] 
-**store** | **str** | Store identifier (GUID) | [optional] 
+**store** | **str** | Storage identifier (GUID) | [optional] 
 **sum** | **float** | Amount including VAT. Required if price is not specified | [optional] 
 **sum_without_vat** | **float** | Amount excluding VAT | [optional] 
 **supplier_product** | **str** | Buyer&#39;s product | [optional] 

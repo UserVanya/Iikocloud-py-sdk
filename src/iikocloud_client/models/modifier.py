@@ -31,8 +31,8 @@ class Modifier(BaseModel):
     amount: Union[StrictFloat, StrictInt] = Field(description="Quantity.")
     position_id: Optional[UUID] = Field(default=None, description="Unique identifier of the item in the order.  MUST be unique for the whole system. Therefore it must be generated with Guid.NewGuid().  > If sent null, it generates automatically on iikoTransport side.", alias="positionId")
     price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unit price.")
-    product_group_id: Optional[UUID] = Field(default=None, description="Modifiers group ID (for group modifier). Required for a group modifier.                Can be obtained by `/api/1/nomenclature` operation.", alias="productGroupId")
-    product_id: UUID = Field(description="Modifier item ID.                Can be obtained by `/api/1/nomenclature` operation.", alias="productId")
+    product_group_id: Optional[UUID] = Field(default=None, description="Modifiers group ID (for group modifier). Required for a group modifier.                Can be obtained by `api/menu/v3/by_id` operation (`itemsGroups[].items[].modifierGroups[].id`).", alias="productGroupId")
+    product_id: UUID = Field(description="Modifier item ID.                Can be obtained by `api/menu/v3/by_id` operation (`itemsGroups[].items[].modifierGroups[].items[].id`).", alias="productId")
     __properties: ClassVar[List[str]] = ["amount", "positionId", "price", "productGroupId", "productId"]
 
     model_config = ConfigDict(

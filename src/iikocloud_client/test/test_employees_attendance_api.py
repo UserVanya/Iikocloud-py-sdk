@@ -40,6 +40,13 @@ class TestEmployeesAttendanceApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_list_employee_attendance_availability(self) -> None:
+        """Test case for list_employee_attendance_availability
+
+        List employee availability
+        """
+        pass
+
     async def test_list_employee_attendance_types(self) -> None:
         """Test case for list_employee_attendance_types
 

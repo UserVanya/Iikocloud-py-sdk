@@ -14,13 +14,14 @@
 """  # noqa: E501
 
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 # Define package exports
 __all__ = [
     "AddressesApi",
     "AuthorizationApi",
     "BanquetsReservesApi",
+    "CouriersApi",
     "CustomerCategoriesApi",
     "CustomersApi",
     "DeliveriesCreateAndUpdateApi",
@@ -34,6 +35,7 @@ __all__ = [
     "EmployeesAttendanceApi",
     "EmployeesEmployeesApi",
     "EmployeesPositionsApi",
+    "EmployeesScheduleApi",
     "FinanceAccountApi",
     "FinanceAccountPostingApi",
     "FinanceAccountTransactionsApi",
@@ -46,11 +48,13 @@ __all__ = [
     "FinanceIncomingServiceApi",
     "FinanceOutgoingServiceApi",
     "InventoryCatalogsApi",
+    "InventoryCostPricesApi",
     "InventoryCounteragentsApi",
     "InventoryDisassembleDocumentApi",
     "InventoryIncomingInventoryApi",
     "InventoryIncomingInvoicesApi",
     "InventoryIncomingReturnedInvoiceApi",
+    "InventoryIndependentPriceListApi",
     "InventoryInternalTransferApi",
     "InventoryOrganizationsApi",
     "InventoryOutgoingInvoicesApi",
@@ -58,6 +62,9 @@ __all__ = [
     "InventoryReturnedInvoiceApi",
     "InventorySalesDocumentApi",
     "InventoryStockBalanceApi",
+    "InventoryStockOperationsApi",
+    "InventoryStoragesApi",
+    "InventorySubstitutionRecordsApi",
     "InventoryTransformationDocumentApi",
     "InventoryWriteoffDocumentApi",
     "LicensesApi",
@@ -75,6 +82,9 @@ __all__ = [
     "OrdersApi",
     "OrganizationsApi",
     "PlatformEventsApi",
+    "PricingPriceListApi",
+    "PublicApiPurchasingOrderApi",
+    "PublicApiPurchasingWorkflowApi",
     "ReportApi",
     "ReportingIncomePlanApi",
     "ReportingOlapApi",
@@ -136,6 +146,10 @@ __all__ = [
     "AddressLegacy",
     "AddressRegion",
     "AddressStreet",
+    "AlcoholClass",
+    "AlcoholClassFilter",
+    "AlcoholClassListRequest",
+    "AlcoholClassListResponse",
     "AllergenGroup",
     "AllergenGroupDto",
     "AllergenGroupFilter",
@@ -175,6 +189,9 @@ __all__ = [
     "AttendanceTypeListResponse",
     "AttendanceUpdateRequest",
     "AttendanceUpdateResponse",
+    "AvailabilityItem",
+    "AvailabilityListRequest",
+    "AvailabilityListResponse",
     "AvailableCombo",
     "AvailablePayment",
     "AwakeTerminalGroupsRequest",
@@ -182,6 +199,7 @@ __all__ = [
     "BalanceItem",
     "BalanceSheetListRequest",
     "BalanceSheetListResponse",
+    "Barcode",
     "BarcodeDto",
     "BarcodeDto2",
     "BarcodeInfo",
@@ -282,6 +300,8 @@ __all__ = [
     "ConceptionListRequest",
     "ConceptionListResponse",
     "ConfirmDeliveryRequest",
+    "Conformity",
+    "ConformityDocument",
     "Container",
     "ContainerFilter",
     "ContainerListRequest",
@@ -290,6 +310,7 @@ __all__ = [
     "CorporationSettings",
     "CorrelationIdResponse",
     "CostPriceItem",
+    "CostPriceItemV2",
     "CounterMetric",
     "CounterPeriod",
     "Counteragent",
@@ -302,11 +323,13 @@ __all__ = [
     "CourierLocationsByTimeOffsetResponse",
     "CouriersAndCheckRoleRequest",
     "CouriersRequest",
+    "CreateCounteragentRequest",
     "CreateDraftRequest",
     "CreateOrSaveDraftResponse",
     "CreateOrUpdateCustomerRequest",
     "CreateOrUpdateCustomerResponse",
     "CreateOrderRequest",
+    "CreateOrderResponse",
     "CreateOrderSettings",
     "CreateOrderSettingsBase",
     "CreateRequest",
@@ -315,6 +338,8 @@ __all__ = [
     "CreateTableOrderRequest",
     "CreateTableOrderSettings",
     "CreationStatus",
+    "CreditPayment",
+    "CreditPaymentAdditionalData",
     "CustomCategory",
     "CustomCategoryFilter",
     "CustomCategoryListRequest",
@@ -394,11 +419,15 @@ __all__ = [
     "DeliveryZoneAddressBinding",
     "DisassembleDocumentCreateItem",
     "DisassembleDocumentCreateRequest",
+    "DisassembleDocumentCreateRequestV2",
     "DisassembleDocumentGetItem",
     "DisassembleDocumentGetResponse",
+    "DisassembleDocumentGetResponseV2",
     "DisassembleDocumentListItem",
+    "DisassembleDocumentListItemV2",
     "DisassembleDocumentSaveResponse",
     "DisassembleDocumentUpdateRequest",
+    "DisassembleDocumentUpdateRequestV2",
     "Discount",
     "DiscountCard",
     "DiscountCardMode",
@@ -429,6 +458,8 @@ __all__ = [
     "EmployeeResponse",
     "EmployeeRestoreRequest",
     "EmployeeRestoreResponse",
+    "EmployeeScheduleTypeListRequest",
+    "EmployeeScheduleTypeListResponse",
     "EmployeeUpdateRequest",
     "EmployeeWithCheckedRole",
     "EmployeesFilter",
@@ -437,6 +468,7 @@ __all__ = [
     "ErrorCode",
     "ErrorCommandStatus",
     "ErrorInfo",
+    "ErrorResponse",
     "EventAttributeDoc",
     "EventGroup",
     "EventListItem",
@@ -473,6 +505,7 @@ __all__ = [
     "ExternalPaymentAdditionalData",
     "ExternalTipsPayment",
     "FilterCondition",
+    "FilterConditionV1",
     "FilterDraftsRequest",
     "FilterDraftsResponse",
     "FinanceAccountsFilter",
@@ -498,7 +531,10 @@ __all__ = [
     "GetCommandStatusRequest",
     "GetCommandStatusResponse",
     "GetCostPricesRequest",
+    "GetCostPricesRequestV2",
     "GetCostPricesResponse",
+    "GetCostPricesResponseV2",
+    "GetCounteragentRequest",
     "GetCounteragentsRequest",
     "GetCounteragentsResponse",
     "GetCountersRequest",
@@ -576,6 +612,7 @@ __all__ = [
     "IncomingInventoryGetItem",
     "IncomingInventoryGetResponse",
     "IncomingInventoryListItem",
+    "IncomingInventoryListItemV2",
     "IncomingInventorySaveResponse",
     "IncomingInventoryUpdateRequest",
     "IncomingInvoice",
@@ -598,15 +635,28 @@ __all__ = [
     "IncomingServiceListItem",
     "IncomingServiceSaveResponse",
     "IncomingServiceUpdateRequest",
+    "IndependentPriceListCreateRequest",
+    "IndependentPriceListDeleteRequest",
+    "IndependentPriceListDeleteResponse",
+    "IndependentPriceListItem",
+    "IndependentPriceListItemRequest",
+    "IndependentPriceListListRequest",
+    "IndependentPriceListListResponse",
+    "IndependentPriceListSaveResponse",
+    "IndependentPriceListUpdateRequest",
     "InitTableOrderByPosOrderRequest",
     "InitTableOrderRequest",
     "InternalTransferCreateItem",
     "InternalTransferCreateRequest",
+    "InternalTransferCreateRequestV2",
     "InternalTransferGetItem",
     "InternalTransferGetResponse",
+    "InternalTransferGetResponseV2",
     "InternalTransferListItem",
+    "InternalTransferListItemV2",
     "InternalTransferSaveResponse",
     "InternalTransferUpdateRequest",
+    "InternalTransferUpdateRequestV2",
     "IntervalDto",
     "InventoryConception",
     "Item",
@@ -614,11 +664,15 @@ __all__ = [
     "ItemCategoryListRequest",
     "ItemCategoryListResponse",
     "ItemDeletedInfo",
+    "ItemUnit",
+    "ItemWarning",
     "ItemsGroup",
     "JurPerson",
+    "JurPersonV2",
     "KindEnum",
     "LabelDto",
     "LegalAddress",
+    "LegalRequirements",
     "LicenseItem",
     "ListPositionsRequest",
     "ListPositionsResponse",
@@ -631,6 +685,7 @@ __all__ = [
     "LoyaltyProgram",
     "LoyaltyProgramResult",
     "ManualConditionInfo",
+    "Manufacturer",
     "MarketingCampaignActionConditionBindingInfo",
     "MarketingCampaignInfo",
     "MarketingCampaignSettingsInfo",
@@ -735,6 +790,10 @@ __all__ = [
     "NotActivatedCouponRequest",
     "NotActivatedCouponResponse",
     "NotificationSendingCapabilityCheckStatus",
+    "NutritionComponent",
+    "NutritionComponentFilter",
+    "NutritionComponentListRequest",
+    "NutritionComponentListResponse",
     "NutritionInfoDto",
     "Nutritions",
     "OlapColumn",
@@ -743,24 +802,37 @@ __all__ = [
     "OlapPresetReportRequest",
     "OpenPersonalSessionRequest",
     "OperationCode",
+    "Order",
     "OrderAttentionNotificationRequest",
     "OrderCombo",
+    "OrderContents",
     "OrderDraft",
     "OrderDraftSortProperty",
+    "OrderGetRequest",
+    "OrderHistoryItem",
     "OrderInfo",
+    "OrderItem",
     "OrderItemIdentifierCode",
     "OrderItemModifier",
+    "OrderItemProduct",
     "OrderItemStatus",
     "OrderItemType",
+    "OrderListFilters",
+    "OrderListRequest",
+    "OrderListResponse",
     "OrderLocation",
     "OrderPaymentItem",
+    "OrderProductsAddRequest",
     "OrderResponse",
     "OrderSortProperty",
     "OrderStatus",
+    "OrderSupplierSelectRequest",
     "OrderTypeDefinition",
     "OrderTypeServiceType",
     "OrderTypesRequest",
     "OrderTypesResponse",
+    "OrderUnitsSelectRequest",
+    "OrderUnitsSelectUnit",
     "OrdersByDeliveryDateAndFilterRequest",
     "OrdersByDeliveryDateAndPhoneRequest",
     "OrdersByDeliveryDateAndStatusRequest",
@@ -775,6 +847,7 @@ __all__ = [
     "OrganizationLicenseInfo",
     "OrganizationSettings",
     "OrganizationSettingsParameters",
+    "OrganizationV2",
     "OrganizationsSettingsRequest",
     "OrganizationsSettingsResponse",
     "OuterEconomicActivityNomenclatureCode",
@@ -795,6 +868,10 @@ __all__ = [
     "OutgoingServiceSaveResponse",
     "OutgoingServiceUpdateRequest",
     "OverrideTaxesDto",
+    "PayInOutType",
+    "PayInOutTypeFilter",
+    "PayInOutTypeListRequest",
+    "PayInOutTypeListResponse",
     "PayOutgoingInvoiceRequest",
     "PayRequest",
     "Payment",
@@ -830,6 +907,10 @@ __all__ = [
     "PreparedRequest",
     "Price",
     "PriceItem",
+    "PriceItemV2",
+    "PriceListDeltaItem",
+    "PriceListDeltaRequest",
+    "PriceListDeltaResponse",
     "PriceListItem",
     "PriceStrategy",
     "PrintBillRequest",
@@ -867,13 +948,18 @@ __all__ = [
     "ProductType",
     "ProductionDocumentCreateItem",
     "ProductionDocumentCreateRequest",
+    "ProductionDocumentCreateRequestV2",
     "ProductionDocumentGetItem",
     "ProductionDocumentGetResponse",
+    "ProductionDocumentGetResponseV2",
     "ProductionDocumentListItem",
+    "ProductionDocumentListItemV2",
     "ProductionDocumentSaveResponse",
     "ProductionDocumentUpdateRequest",
+    "ProductionDocumentUpdateRequestV2",
     "ProductsGroupInfo",
     "ProgramType",
+    "PurchasingCreateOrderRequest",
     "RefillType",
     "RegionsRequest",
     "RegionsResponse",
@@ -939,8 +1025,22 @@ __all__ = [
     "SalesDocumentListItem",
     "SalesDocumentSaveResponse",
     "SalesDocumentUpdateRequest",
+    "SaveCounteragentResponse",
     "SaveDraftRequest",
     "Schedule",
+    "ScheduleCreateRequest",
+    "ScheduleDeleteRequest",
+    "ScheduleDeleteResponse",
+    "ScheduleListRequest",
+    "ScheduleListResponse",
+    "SchedulePaymentDetails",
+    "ScheduleResponse",
+    "ScheduleType",
+    "ScheduleTypeFilter",
+    "ScheduleTypeListRequest",
+    "ScheduleTypeListResponse",
+    "ScheduleTypeResponse",
+    "ScheduleUpdateRequest",
     "SectionSchema",
     "SelectedCustomerTag",
     "SendEmailRequest",
@@ -955,6 +1055,8 @@ __all__ = [
     "SetPaymentDateOutgoingResponse",
     "SetPaymentDateRequest",
     "SetPaymentDateResponse",
+    "ShortOrder",
+    "ShortWorkflow",
     "SimpleModifierInfo",
     "SimpleOrganizationInfo",
     "Size",
@@ -966,14 +1068,21 @@ __all__ = [
     "SmsSendingStatusInfo",
     "SortDirection",
     "SplitOrderBetweenCashRegisters",
+    "StateRegistration",
     "StockBalanceDetails",
     "StockBalanceItem",
     "StockBalanceListRequest",
     "StockBalanceListResponse",
+    "StockOperationItem",
+    "StockOperationsCalculateRequest",
+    "StockOperationsCalculateResponse",
     "StopListItem",
     "StopListUpdateWebHookEventInfo",
     "StopListsRequest",
     "StopListsResponse",
+    "Storage",
+    "StorageListResponse",
+    "StoragesListRequest",
     "Store",
     "StoreListResponse",
     "StoreSpecification",
@@ -984,7 +1093,20 @@ __all__ = [
     "StreetsByIdRequest",
     "StreetsByIdResponse",
     "StreetsResponse",
+    "SubstitutionRecordCreateItem",
+    "SubstitutionRecordCreateRequest",
+    "SubstitutionRecordGetItem",
+    "SubstitutionRecordGetResponse",
+    "SubstitutionRecordListItem",
+    "SubstitutionRecordSaveResponse",
+    "SubstitutionRecordUpdateRequest",
     "SuccessCommandStatus",
+    "SupplierPriceListCreateRequest",
+    "SupplierPriceListDeleteRequest",
+    "SupplierPriceListDeleteResponse",
+    "SupplierPriceListItemRequest",
+    "SupplierPriceListSaveResponse",
+    "SupplierPriceListUpdateRequest",
     "SwaggerEmployeeListResponse",
     "Table",
     "TableOrderCustomer",
@@ -999,6 +1121,8 @@ __all__ = [
     "TableOrdersResponse",
     "TagDto",
     "TagItem",
+    "TaskStatusRequest",
+    "TaskStatusResponse",
     "TaxCategory",
     "TaxCategoryDto",
     "TaxCategoryListRequest",
@@ -1033,6 +1157,7 @@ __all__ = [
     "TransportTransactionsCouponReportItem",
     "TransportTransactionsReportItem",
     "TreeRequest",
+    "UpdateCounteragentRequest",
     "UpdateDeliveryStatusRequest",
     "UpdateOrderCourierRequest",
     "UpdateOrderPaymentsRequest",
@@ -1048,19 +1173,30 @@ __all__ = [
     "WebHookShortFilter",
     "WebHooksFilter",
     "WeekDay",
+    "Workflow",
+    "WorkflowGetRequest",
+    "WorkflowListRequest",
+    "WorkflowListResponse",
+    "WorkflowStatusToggleResponse",
+    "WorkflowToggleRequest",
     "WriteoffDocumentCreateItem",
     "WriteoffDocumentCreateRequest",
+    "WriteoffDocumentCreateRequestV2",
     "WriteoffDocumentGetItem",
     "WriteoffDocumentGetResponse",
+    "WriteoffDocumentGetResponseV2",
     "WriteoffDocumentListItem",
+    "WriteoffDocumentListItemV2",
     "WriteoffDocumentSaveResponse",
     "WriteoffDocumentUpdateRequest",
+    "WriteoffDocumentUpdateRequestV2",
 ]
 
 # import apis into sdk package
 from iikocloud_client.api.addresses_api import AddressesApi as AddressesApi
 from iikocloud_client.api.authorization_api import AuthorizationApi as AuthorizationApi
 from iikocloud_client.api.banquets_reserves_api import BanquetsReservesApi as BanquetsReservesApi
+from iikocloud_client.api.couriers_api import CouriersApi as CouriersApi
 from iikocloud_client.api.customer_categories_api import CustomerCategoriesApi as CustomerCategoriesApi
 from iikocloud_client.api.customers_api import CustomersApi as CustomersApi
 from iikocloud_client.api.deliveries_create_and_update_api import DeliveriesCreateAndUpdateApi as DeliveriesCreateAndUpdateApi
@@ -1074,6 +1210,7 @@ from iikocloud_client.api.employees_api import EmployeesApi as EmployeesApi
 from iikocloud_client.api.employees_attendance_api import EmployeesAttendanceApi as EmployeesAttendanceApi
 from iikocloud_client.api.employees_employees_api import EmployeesEmployeesApi as EmployeesEmployeesApi
 from iikocloud_client.api.employees_positions_api import EmployeesPositionsApi as EmployeesPositionsApi
+from iikocloud_client.api.employees_schedule_api import EmployeesScheduleApi as EmployeesScheduleApi
 from iikocloud_client.api.finance_account_api import FinanceAccountApi as FinanceAccountApi
 from iikocloud_client.api.finance_account_posting_api import FinanceAccountPostingApi as FinanceAccountPostingApi
 from iikocloud_client.api.finance_account_transactions_api import FinanceAccountTransactionsApi as FinanceAccountTransactionsApi
@@ -1086,11 +1223,13 @@ from iikocloud_client.api.finance_document_transactions_api import FinanceDocume
 from iikocloud_client.api.finance_incoming_service_api import FinanceIncomingServiceApi as FinanceIncomingServiceApi
 from iikocloud_client.api.finance_outgoing_service_api import FinanceOutgoingServiceApi as FinanceOutgoingServiceApi
 from iikocloud_client.api.inventory_catalogs_api import InventoryCatalogsApi as InventoryCatalogsApi
+from iikocloud_client.api.inventory_cost_prices_api import InventoryCostPricesApi as InventoryCostPricesApi
 from iikocloud_client.api.inventory_counteragents_api import InventoryCounteragentsApi as InventoryCounteragentsApi
 from iikocloud_client.api.inventory_disassemble_document_api import InventoryDisassembleDocumentApi as InventoryDisassembleDocumentApi
 from iikocloud_client.api.inventory_incoming_inventory_api import InventoryIncomingInventoryApi as InventoryIncomingInventoryApi
 from iikocloud_client.api.inventory_incoming_invoices_api import InventoryIncomingInvoicesApi as InventoryIncomingInvoicesApi
 from iikocloud_client.api.inventory_incoming_returned_invoice_api import InventoryIncomingReturnedInvoiceApi as InventoryIncomingReturnedInvoiceApi
+from iikocloud_client.api.inventory_independent_price_list_api import InventoryIndependentPriceListApi as InventoryIndependentPriceListApi
 from iikocloud_client.api.inventory_internal_transfer_api import InventoryInternalTransferApi as InventoryInternalTransferApi
 from iikocloud_client.api.inventory_organizations_api import InventoryOrganizationsApi as InventoryOrganizationsApi
 from iikocloud_client.api.inventory_outgoing_invoices_api import InventoryOutgoingInvoicesApi as InventoryOutgoingInvoicesApi
@@ -1098,6 +1237,9 @@ from iikocloud_client.api.inventory_production_document_api import InventoryProd
 from iikocloud_client.api.inventory_returned_invoice_api import InventoryReturnedInvoiceApi as InventoryReturnedInvoiceApi
 from iikocloud_client.api.inventory_sales_document_api import InventorySalesDocumentApi as InventorySalesDocumentApi
 from iikocloud_client.api.inventory_stock_balance_api import InventoryStockBalanceApi as InventoryStockBalanceApi
+from iikocloud_client.api.inventory_stock_operations_api import InventoryStockOperationsApi as InventoryStockOperationsApi
+from iikocloud_client.api.inventory_storages_api import InventoryStoragesApi as InventoryStoragesApi
+from iikocloud_client.api.inventory_substitution_records_api import InventorySubstitutionRecordsApi as InventorySubstitutionRecordsApi
 from iikocloud_client.api.inventory_transformation_document_api import InventoryTransformationDocumentApi as InventoryTransformationDocumentApi
 from iikocloud_client.api.inventory_writeoff_document_api import InventoryWriteoffDocumentApi as InventoryWriteoffDocumentApi
 from iikocloud_client.api.licenses_api import LicensesApi as LicensesApi
@@ -1115,6 +1257,9 @@ from iikocloud_client.api.operations_api import OperationsApi as OperationsApi
 from iikocloud_client.api.orders_api import OrdersApi as OrdersApi
 from iikocloud_client.api.organizations_api import OrganizationsApi as OrganizationsApi
 from iikocloud_client.api.platform_events_api import PlatformEventsApi as PlatformEventsApi
+from iikocloud_client.api.pricing_price_list_api import PricingPriceListApi as PricingPriceListApi
+from iikocloud_client.api.public_api_purchasing_order_api import PublicApiPurchasingOrderApi as PublicApiPurchasingOrderApi
+from iikocloud_client.api.public_api_purchasing_workflow_api import PublicApiPurchasingWorkflowApi as PublicApiPurchasingWorkflowApi
 from iikocloud_client.api.report_api import ReportApi as ReportApi
 from iikocloud_client.api.reporting_income_plan_api import ReportingIncomePlanApi as ReportingIncomePlanApi
 from iikocloud_client.api.reporting_olap_api import ReportingOlapApi as ReportingOlapApi
@@ -1180,6 +1325,10 @@ from iikocloud_client.models.address_hints_service_type import AddressHintsServi
 from iikocloud_client.models.address_legacy import AddressLegacy as AddressLegacy
 from iikocloud_client.models.address_region import AddressRegion as AddressRegion
 from iikocloud_client.models.address_street import AddressStreet as AddressStreet
+from iikocloud_client.models.alcohol_class import AlcoholClass as AlcoholClass
+from iikocloud_client.models.alcohol_class_filter import AlcoholClassFilter as AlcoholClassFilter
+from iikocloud_client.models.alcohol_class_list_request import AlcoholClassListRequest as AlcoholClassListRequest
+from iikocloud_client.models.alcohol_class_list_response import AlcoholClassListResponse as AlcoholClassListResponse
 from iikocloud_client.models.allergen_group import AllergenGroup as AllergenGroup
 from iikocloud_client.models.allergen_group_dto import AllergenGroupDto as AllergenGroupDto
 from iikocloud_client.models.allergen_group_filter import AllergenGroupFilter as AllergenGroupFilter
@@ -1219,6 +1368,9 @@ from iikocloud_client.models.attendance_type_list_request import AttendanceTypeL
 from iikocloud_client.models.attendance_type_list_response import AttendanceTypeListResponse as AttendanceTypeListResponse
 from iikocloud_client.models.attendance_update_request import AttendanceUpdateRequest as AttendanceUpdateRequest
 from iikocloud_client.models.attendance_update_response import AttendanceUpdateResponse as AttendanceUpdateResponse
+from iikocloud_client.models.availability_item import AvailabilityItem as AvailabilityItem
+from iikocloud_client.models.availability_list_request import AvailabilityListRequest as AvailabilityListRequest
+from iikocloud_client.models.availability_list_response import AvailabilityListResponse as AvailabilityListResponse
 from iikocloud_client.models.available_combo import AvailableCombo as AvailableCombo
 from iikocloud_client.models.available_payment import AvailablePayment as AvailablePayment
 from iikocloud_client.models.awake_terminal_groups_request import AwakeTerminalGroupsRequest as AwakeTerminalGroupsRequest
@@ -1226,6 +1378,7 @@ from iikocloud_client.models.awake_terminal_groups_response import AwakeTerminal
 from iikocloud_client.models.balance_item import BalanceItem as BalanceItem
 from iikocloud_client.models.balance_sheet_list_request import BalanceSheetListRequest as BalanceSheetListRequest
 from iikocloud_client.models.balance_sheet_list_response import BalanceSheetListResponse as BalanceSheetListResponse
+from iikocloud_client.models.barcode import Barcode as Barcode
 from iikocloud_client.models.barcode_dto import BarcodeDto as BarcodeDto
 from iikocloud_client.models.barcode_dto2 import BarcodeDto2 as BarcodeDto2
 from iikocloud_client.models.barcode_info import BarcodeInfo as BarcodeInfo
@@ -1326,6 +1479,8 @@ from iikocloud_client.models.conception_get_by_id_request import ConceptionGetBy
 from iikocloud_client.models.conception_list_request import ConceptionListRequest as ConceptionListRequest
 from iikocloud_client.models.conception_list_response import ConceptionListResponse as ConceptionListResponse
 from iikocloud_client.models.confirm_delivery_request import ConfirmDeliveryRequest as ConfirmDeliveryRequest
+from iikocloud_client.models.conformity import Conformity as Conformity
+from iikocloud_client.models.conformity_document import ConformityDocument as ConformityDocument
 from iikocloud_client.models.container import Container as Container
 from iikocloud_client.models.container_filter import ContainerFilter as ContainerFilter
 from iikocloud_client.models.container_list_request import ContainerListRequest as ContainerListRequest
@@ -1334,6 +1489,7 @@ from iikocloud_client.models.coordinate_info import CoordinateInfo as Coordinate
 from iikocloud_client.models.corporation_settings import CorporationSettings as CorporationSettings
 from iikocloud_client.models.correlation_id_response import CorrelationIdResponse as CorrelationIdResponse
 from iikocloud_client.models.cost_price_item import CostPriceItem as CostPriceItem
+from iikocloud_client.models.cost_price_item_v2 import CostPriceItemV2 as CostPriceItemV2
 from iikocloud_client.models.counter_metric import CounterMetric as CounterMetric
 from iikocloud_client.models.counter_period import CounterPeriod as CounterPeriod
 from iikocloud_client.models.counteragent import Counteragent as Counteragent
@@ -1346,11 +1502,13 @@ from iikocloud_client.models.courier_locations_by_time_offset_request import Cou
 from iikocloud_client.models.courier_locations_by_time_offset_response import CourierLocationsByTimeOffsetResponse as CourierLocationsByTimeOffsetResponse
 from iikocloud_client.models.couriers_and_check_role_request import CouriersAndCheckRoleRequest as CouriersAndCheckRoleRequest
 from iikocloud_client.models.couriers_request import CouriersRequest as CouriersRequest
+from iikocloud_client.models.create_counteragent_request import CreateCounteragentRequest as CreateCounteragentRequest
 from iikocloud_client.models.create_draft_request import CreateDraftRequest as CreateDraftRequest
 from iikocloud_client.models.create_or_save_draft_response import CreateOrSaveDraftResponse as CreateOrSaveDraftResponse
 from iikocloud_client.models.create_or_update_customer_request import CreateOrUpdateCustomerRequest as CreateOrUpdateCustomerRequest
 from iikocloud_client.models.create_or_update_customer_response import CreateOrUpdateCustomerResponse as CreateOrUpdateCustomerResponse
 from iikocloud_client.models.create_order_request import CreateOrderRequest as CreateOrderRequest
+from iikocloud_client.models.create_order_response import CreateOrderResponse as CreateOrderResponse
 from iikocloud_client.models.create_order_settings import CreateOrderSettings as CreateOrderSettings
 from iikocloud_client.models.create_order_settings_base import CreateOrderSettingsBase as CreateOrderSettingsBase
 from iikocloud_client.models.create_request import CreateRequest as CreateRequest
@@ -1359,6 +1517,8 @@ from iikocloud_client.models.create_reserve_request import CreateReserveRequest 
 from iikocloud_client.models.create_table_order_request import CreateTableOrderRequest as CreateTableOrderRequest
 from iikocloud_client.models.create_table_order_settings import CreateTableOrderSettings as CreateTableOrderSettings
 from iikocloud_client.models.creation_status import CreationStatus as CreationStatus
+from iikocloud_client.models.credit_payment import CreditPayment as CreditPayment
+from iikocloud_client.models.credit_payment_additional_data import CreditPaymentAdditionalData as CreditPaymentAdditionalData
 from iikocloud_client.models.custom_category import CustomCategory as CustomCategory
 from iikocloud_client.models.custom_category_filter import CustomCategoryFilter as CustomCategoryFilter
 from iikocloud_client.models.custom_category_list_request import CustomCategoryListRequest as CustomCategoryListRequest
@@ -1438,11 +1598,15 @@ from iikocloud_client.models.delivery_zone import DeliveryZone as DeliveryZone
 from iikocloud_client.models.delivery_zone_address_binding import DeliveryZoneAddressBinding as DeliveryZoneAddressBinding
 from iikocloud_client.models.disassemble_document_create_item import DisassembleDocumentCreateItem as DisassembleDocumentCreateItem
 from iikocloud_client.models.disassemble_document_create_request import DisassembleDocumentCreateRequest as DisassembleDocumentCreateRequest
+from iikocloud_client.models.disassemble_document_create_request_v2 import DisassembleDocumentCreateRequestV2 as DisassembleDocumentCreateRequestV2
 from iikocloud_client.models.disassemble_document_get_item import DisassembleDocumentGetItem as DisassembleDocumentGetItem
 from iikocloud_client.models.disassemble_document_get_response import DisassembleDocumentGetResponse as DisassembleDocumentGetResponse
+from iikocloud_client.models.disassemble_document_get_response_v2 import DisassembleDocumentGetResponseV2 as DisassembleDocumentGetResponseV2
 from iikocloud_client.models.disassemble_document_list_item import DisassembleDocumentListItem as DisassembleDocumentListItem
+from iikocloud_client.models.disassemble_document_list_item_v2 import DisassembleDocumentListItemV2 as DisassembleDocumentListItemV2
 from iikocloud_client.models.disassemble_document_save_response import DisassembleDocumentSaveResponse as DisassembleDocumentSaveResponse
 from iikocloud_client.models.disassemble_document_update_request import DisassembleDocumentUpdateRequest as DisassembleDocumentUpdateRequest
+from iikocloud_client.models.disassemble_document_update_request_v2 import DisassembleDocumentUpdateRequestV2 as DisassembleDocumentUpdateRequestV2
 from iikocloud_client.models.discount import Discount as Discount
 from iikocloud_client.models.discount_card import DiscountCard as DiscountCard
 from iikocloud_client.models.discount_card_mode import DiscountCardMode as DiscountCardMode
@@ -1473,6 +1637,8 @@ from iikocloud_client.models.employee_position_response import EmployeePositionR
 from iikocloud_client.models.employee_response import EmployeeResponse as EmployeeResponse
 from iikocloud_client.models.employee_restore_request import EmployeeRestoreRequest as EmployeeRestoreRequest
 from iikocloud_client.models.employee_restore_response import EmployeeRestoreResponse as EmployeeRestoreResponse
+from iikocloud_client.models.employee_schedule_type_list_request import EmployeeScheduleTypeListRequest as EmployeeScheduleTypeListRequest
+from iikocloud_client.models.employee_schedule_type_list_response import EmployeeScheduleTypeListResponse as EmployeeScheduleTypeListResponse
 from iikocloud_client.models.employee_update_request import EmployeeUpdateRequest as EmployeeUpdateRequest
 from iikocloud_client.models.employee_with_checked_role import EmployeeWithCheckedRole as EmployeeWithCheckedRole
 from iikocloud_client.models.employees_filter import EmployeesFilter as EmployeesFilter
@@ -1481,6 +1647,7 @@ from iikocloud_client.models.employees_with_role_sign_response import EmployeesW
 from iikocloud_client.models.error_code import ErrorCode as ErrorCode
 from iikocloud_client.models.error_command_status import ErrorCommandStatus as ErrorCommandStatus
 from iikocloud_client.models.error_info import ErrorInfo as ErrorInfo
+from iikocloud_client.models.error_response import ErrorResponse as ErrorResponse
 from iikocloud_client.models.event_attribute_doc import EventAttributeDoc as EventAttributeDoc
 from iikocloud_client.models.event_group import EventGroup as EventGroup
 from iikocloud_client.models.event_list_item import EventListItem as EventListItem
@@ -1517,6 +1684,7 @@ from iikocloud_client.models.external_payment import ExternalPayment as External
 from iikocloud_client.models.external_payment_additional_data import ExternalPaymentAdditionalData as ExternalPaymentAdditionalData
 from iikocloud_client.models.external_tips_payment import ExternalTipsPayment as ExternalTipsPayment
 from iikocloud_client.models.filter_condition import FilterCondition as FilterCondition
+from iikocloud_client.models.filter_condition_v1 import FilterConditionV1 as FilterConditionV1
 from iikocloud_client.models.filter_drafts_request import FilterDraftsRequest as FilterDraftsRequest
 from iikocloud_client.models.filter_drafts_response import FilterDraftsResponse as FilterDraftsResponse
 from iikocloud_client.models.finance_accounts_filter import FinanceAccountsFilter as FinanceAccountsFilter
@@ -1542,7 +1710,10 @@ from iikocloud_client.models.get_combos_info_response import GetCombosInfoRespon
 from iikocloud_client.models.get_command_status_request import GetCommandStatusRequest as GetCommandStatusRequest
 from iikocloud_client.models.get_command_status_response import GetCommandStatusResponse as GetCommandStatusResponse
 from iikocloud_client.models.get_cost_prices_request import GetCostPricesRequest as GetCostPricesRequest
+from iikocloud_client.models.get_cost_prices_request_v2 import GetCostPricesRequestV2 as GetCostPricesRequestV2
 from iikocloud_client.models.get_cost_prices_response import GetCostPricesResponse as GetCostPricesResponse
+from iikocloud_client.models.get_cost_prices_response_v2 import GetCostPricesResponseV2 as GetCostPricesResponseV2
+from iikocloud_client.models.get_counteragent_request import GetCounteragentRequest as GetCounteragentRequest
 from iikocloud_client.models.get_counteragents_request import GetCounteragentsRequest as GetCounteragentsRequest
 from iikocloud_client.models.get_counteragents_response import GetCounteragentsResponse as GetCounteragentsResponse
 from iikocloud_client.models.get_counters_request import GetCountersRequest as GetCountersRequest
@@ -1620,6 +1791,7 @@ from iikocloud_client.models.incoming_inventory_get_first_item import IncomingIn
 from iikocloud_client.models.incoming_inventory_get_item import IncomingInventoryGetItem as IncomingInventoryGetItem
 from iikocloud_client.models.incoming_inventory_get_response import IncomingInventoryGetResponse as IncomingInventoryGetResponse
 from iikocloud_client.models.incoming_inventory_list_item import IncomingInventoryListItem as IncomingInventoryListItem
+from iikocloud_client.models.incoming_inventory_list_item_v2 import IncomingInventoryListItemV2 as IncomingInventoryListItemV2
 from iikocloud_client.models.incoming_inventory_save_response import IncomingInventorySaveResponse as IncomingInventorySaveResponse
 from iikocloud_client.models.incoming_inventory_update_request import IncomingInventoryUpdateRequest as IncomingInventoryUpdateRequest
 from iikocloud_client.models.incoming_invoice import IncomingInvoice as IncomingInvoice
@@ -1642,15 +1814,28 @@ from iikocloud_client.models.incoming_service_get_response import IncomingServic
 from iikocloud_client.models.incoming_service_list_item import IncomingServiceListItem as IncomingServiceListItem
 from iikocloud_client.models.incoming_service_save_response import IncomingServiceSaveResponse as IncomingServiceSaveResponse
 from iikocloud_client.models.incoming_service_update_request import IncomingServiceUpdateRequest as IncomingServiceUpdateRequest
+from iikocloud_client.models.independent_price_list_create_request import IndependentPriceListCreateRequest as IndependentPriceListCreateRequest
+from iikocloud_client.models.independent_price_list_delete_request import IndependentPriceListDeleteRequest as IndependentPriceListDeleteRequest
+from iikocloud_client.models.independent_price_list_delete_response import IndependentPriceListDeleteResponse as IndependentPriceListDeleteResponse
+from iikocloud_client.models.independent_price_list_item import IndependentPriceListItem as IndependentPriceListItem
+from iikocloud_client.models.independent_price_list_item_request import IndependentPriceListItemRequest as IndependentPriceListItemRequest
+from iikocloud_client.models.independent_price_list_list_request import IndependentPriceListListRequest as IndependentPriceListListRequest
+from iikocloud_client.models.independent_price_list_list_response import IndependentPriceListListResponse as IndependentPriceListListResponse
+from iikocloud_client.models.independent_price_list_save_response import IndependentPriceListSaveResponse as IndependentPriceListSaveResponse
+from iikocloud_client.models.independent_price_list_update_request import IndependentPriceListUpdateRequest as IndependentPriceListUpdateRequest
 from iikocloud_client.models.init_table_order_by_pos_order_request import InitTableOrderByPosOrderRequest as InitTableOrderByPosOrderRequest
 from iikocloud_client.models.init_table_order_request import InitTableOrderRequest as InitTableOrderRequest
 from iikocloud_client.models.internal_transfer_create_item import InternalTransferCreateItem as InternalTransferCreateItem
 from iikocloud_client.models.internal_transfer_create_request import InternalTransferCreateRequest as InternalTransferCreateRequest
+from iikocloud_client.models.internal_transfer_create_request_v2 import InternalTransferCreateRequestV2 as InternalTransferCreateRequestV2
 from iikocloud_client.models.internal_transfer_get_item import InternalTransferGetItem as InternalTransferGetItem
 from iikocloud_client.models.internal_transfer_get_response import InternalTransferGetResponse as InternalTransferGetResponse
+from iikocloud_client.models.internal_transfer_get_response_v2 import InternalTransferGetResponseV2 as InternalTransferGetResponseV2
 from iikocloud_client.models.internal_transfer_list_item import InternalTransferListItem as InternalTransferListItem
+from iikocloud_client.models.internal_transfer_list_item_v2 import InternalTransferListItemV2 as InternalTransferListItemV2
 from iikocloud_client.models.internal_transfer_save_response import InternalTransferSaveResponse as InternalTransferSaveResponse
 from iikocloud_client.models.internal_transfer_update_request import InternalTransferUpdateRequest as InternalTransferUpdateRequest
+from iikocloud_client.models.internal_transfer_update_request_v2 import InternalTransferUpdateRequestV2 as InternalTransferUpdateRequestV2
 from iikocloud_client.models.interval_dto import IntervalDto as IntervalDto
 from iikocloud_client.models.inventory_conception import InventoryConception as InventoryConception
 from iikocloud_client.models.item import Item as Item
@@ -1658,11 +1843,15 @@ from iikocloud_client.models.item_category import ItemCategory as ItemCategory
 from iikocloud_client.models.item_category_list_request import ItemCategoryListRequest as ItemCategoryListRequest
 from iikocloud_client.models.item_category_list_response import ItemCategoryListResponse as ItemCategoryListResponse
 from iikocloud_client.models.item_deleted_info import ItemDeletedInfo as ItemDeletedInfo
+from iikocloud_client.models.item_unit import ItemUnit as ItemUnit
+from iikocloud_client.models.item_warning import ItemWarning as ItemWarning
 from iikocloud_client.models.items_group import ItemsGroup as ItemsGroup
 from iikocloud_client.models.jur_person import JurPerson as JurPerson
+from iikocloud_client.models.jur_person_v2 import JurPersonV2 as JurPersonV2
 from iikocloud_client.models.kind_enum import KindEnum as KindEnum
 from iikocloud_client.models.label_dto import LabelDto as LabelDto
 from iikocloud_client.models.legal_address import LegalAddress as LegalAddress
+from iikocloud_client.models.legal_requirements import LegalRequirements as LegalRequirements
 from iikocloud_client.models.license_item import LicenseItem as LicenseItem
 from iikocloud_client.models.list_positions_request import ListPositionsRequest as ListPositionsRequest
 from iikocloud_client.models.list_positions_response import ListPositionsResponse as ListPositionsResponse
@@ -1675,6 +1864,7 @@ from iikocloud_client.models.loyalty_dynamic_discount import LoyaltyDynamicDisco
 from iikocloud_client.models.loyalty_program import LoyaltyProgram as LoyaltyProgram
 from iikocloud_client.models.loyalty_program_result import LoyaltyProgramResult as LoyaltyProgramResult
 from iikocloud_client.models.manual_condition_info import ManualConditionInfo as ManualConditionInfo
+from iikocloud_client.models.manufacturer import Manufacturer as Manufacturer
 from iikocloud_client.models.marketing_campaign_action_condition_binding_info import MarketingCampaignActionConditionBindingInfo as MarketingCampaignActionConditionBindingInfo
 from iikocloud_client.models.marketing_campaign_info import MarketingCampaignInfo as MarketingCampaignInfo
 from iikocloud_client.models.marketing_campaign_settings_info import MarketingCampaignSettingsInfo as MarketingCampaignSettingsInfo
@@ -1779,6 +1969,10 @@ from iikocloud_client.models.not_activated_coupon import NotActivatedCoupon as N
 from iikocloud_client.models.not_activated_coupon_request import NotActivatedCouponRequest as NotActivatedCouponRequest
 from iikocloud_client.models.not_activated_coupon_response import NotActivatedCouponResponse as NotActivatedCouponResponse
 from iikocloud_client.models.notification_sending_capability_check_status import NotificationSendingCapabilityCheckStatus as NotificationSendingCapabilityCheckStatus
+from iikocloud_client.models.nutrition_component import NutritionComponent as NutritionComponent
+from iikocloud_client.models.nutrition_component_filter import NutritionComponentFilter as NutritionComponentFilter
+from iikocloud_client.models.nutrition_component_list_request import NutritionComponentListRequest as NutritionComponentListRequest
+from iikocloud_client.models.nutrition_component_list_response import NutritionComponentListResponse as NutritionComponentListResponse
 from iikocloud_client.models.nutrition_info_dto import NutritionInfoDto as NutritionInfoDto
 from iikocloud_client.models.nutritions import Nutritions as Nutritions
 from iikocloud_client.models.olap_column import OlapColumn as OlapColumn
@@ -1787,24 +1981,37 @@ from iikocloud_client.models.olap_preset import OlapPreset as OlapPreset
 from iikocloud_client.models.olap_preset_report_request import OlapPresetReportRequest as OlapPresetReportRequest
 from iikocloud_client.models.open_personal_session_request import OpenPersonalSessionRequest as OpenPersonalSessionRequest
 from iikocloud_client.models.operation_code import OperationCode as OperationCode
+from iikocloud_client.models.order import Order as Order
 from iikocloud_client.models.order_attention_notification_request import OrderAttentionNotificationRequest as OrderAttentionNotificationRequest
 from iikocloud_client.models.order_combo import OrderCombo as OrderCombo
+from iikocloud_client.models.order_contents import OrderContents as OrderContents
 from iikocloud_client.models.order_draft import OrderDraft as OrderDraft
 from iikocloud_client.models.order_draft_sort_property import OrderDraftSortProperty as OrderDraftSortProperty
+from iikocloud_client.models.order_get_request import OrderGetRequest as OrderGetRequest
+from iikocloud_client.models.order_history_item import OrderHistoryItem as OrderHistoryItem
 from iikocloud_client.models.order_info import OrderInfo as OrderInfo
+from iikocloud_client.models.order_item import OrderItem as OrderItem
 from iikocloud_client.models.order_item_identifier_code import OrderItemIdentifierCode as OrderItemIdentifierCode
 from iikocloud_client.models.order_item_modifier import OrderItemModifier as OrderItemModifier
+from iikocloud_client.models.order_item_product import OrderItemProduct as OrderItemProduct
 from iikocloud_client.models.order_item_status import OrderItemStatus as OrderItemStatus
 from iikocloud_client.models.order_item_type import OrderItemType as OrderItemType
+from iikocloud_client.models.order_list_filters import OrderListFilters as OrderListFilters
+from iikocloud_client.models.order_list_request import OrderListRequest as OrderListRequest
+from iikocloud_client.models.order_list_response import OrderListResponse as OrderListResponse
 from iikocloud_client.models.order_location import OrderLocation as OrderLocation
 from iikocloud_client.models.order_payment_item import OrderPaymentItem as OrderPaymentItem
+from iikocloud_client.models.order_products_add_request import OrderProductsAddRequest as OrderProductsAddRequest
 from iikocloud_client.models.order_response import OrderResponse as OrderResponse
 from iikocloud_client.models.order_sort_property import OrderSortProperty as OrderSortProperty
 from iikocloud_client.models.order_status import OrderStatus as OrderStatus
+from iikocloud_client.models.order_supplier_select_request import OrderSupplierSelectRequest as OrderSupplierSelectRequest
 from iikocloud_client.models.order_type_definition import OrderTypeDefinition as OrderTypeDefinition
 from iikocloud_client.models.order_type_service_type import OrderTypeServiceType as OrderTypeServiceType
 from iikocloud_client.models.order_types_request import OrderTypesRequest as OrderTypesRequest
 from iikocloud_client.models.order_types_response import OrderTypesResponse as OrderTypesResponse
+from iikocloud_client.models.order_units_select_request import OrderUnitsSelectRequest as OrderUnitsSelectRequest
+from iikocloud_client.models.order_units_select_unit import OrderUnitsSelectUnit as OrderUnitsSelectUnit
 from iikocloud_client.models.orders_by_delivery_date_and_filter_request import OrdersByDeliveryDateAndFilterRequest as OrdersByDeliveryDateAndFilterRequest
 from iikocloud_client.models.orders_by_delivery_date_and_phone_request import OrdersByDeliveryDateAndPhoneRequest as OrdersByDeliveryDateAndPhoneRequest
 from iikocloud_client.models.orders_by_delivery_date_and_status_request import OrdersByDeliveryDateAndStatusRequest as OrdersByDeliveryDateAndStatusRequest
@@ -1819,6 +2026,7 @@ from iikocloud_client.models.organization_info import OrganizationInfo as Organi
 from iikocloud_client.models.organization_license_info import OrganizationLicenseInfo as OrganizationLicenseInfo
 from iikocloud_client.models.organization_settings import OrganizationSettings as OrganizationSettings
 from iikocloud_client.models.organization_settings_parameters import OrganizationSettingsParameters as OrganizationSettingsParameters
+from iikocloud_client.models.organization_v2 import OrganizationV2 as OrganizationV2
 from iikocloud_client.models.organizations_settings_request import OrganizationsSettingsRequest as OrganizationsSettingsRequest
 from iikocloud_client.models.organizations_settings_response import OrganizationsSettingsResponse as OrganizationsSettingsResponse
 from iikocloud_client.models.outer_economic_activity_nomenclature_code import OuterEconomicActivityNomenclatureCode as OuterEconomicActivityNomenclatureCode
@@ -1839,6 +2047,10 @@ from iikocloud_client.models.outgoing_service_list_item import OutgoingServiceLi
 from iikocloud_client.models.outgoing_service_save_response import OutgoingServiceSaveResponse as OutgoingServiceSaveResponse
 from iikocloud_client.models.outgoing_service_update_request import OutgoingServiceUpdateRequest as OutgoingServiceUpdateRequest
 from iikocloud_client.models.override_taxes_dto import OverrideTaxesDto as OverrideTaxesDto
+from iikocloud_client.models.pay_in_out_type import PayInOutType as PayInOutType
+from iikocloud_client.models.pay_in_out_type_filter import PayInOutTypeFilter as PayInOutTypeFilter
+from iikocloud_client.models.pay_in_out_type_list_request import PayInOutTypeListRequest as PayInOutTypeListRequest
+from iikocloud_client.models.pay_in_out_type_list_response import PayInOutTypeListResponse as PayInOutTypeListResponse
 from iikocloud_client.models.pay_outgoing_invoice_request import PayOutgoingInvoiceRequest as PayOutgoingInvoiceRequest
 from iikocloud_client.models.pay_request import PayRequest as PayRequest
 from iikocloud_client.models.payment import Payment as Payment
@@ -1874,6 +2086,10 @@ from iikocloud_client.models.prepared_chart_item_dto_v3 import PreparedChartItem
 from iikocloud_client.models.prepared_request import PreparedRequest as PreparedRequest
 from iikocloud_client.models.price import Price as Price
 from iikocloud_client.models.price_item import PriceItem as PriceItem
+from iikocloud_client.models.price_item_v2 import PriceItemV2 as PriceItemV2
+from iikocloud_client.models.price_list_delta_item import PriceListDeltaItem as PriceListDeltaItem
+from iikocloud_client.models.price_list_delta_request import PriceListDeltaRequest as PriceListDeltaRequest
+from iikocloud_client.models.price_list_delta_response import PriceListDeltaResponse as PriceListDeltaResponse
 from iikocloud_client.models.price_list_item import PriceListItem as PriceListItem
 from iikocloud_client.models.price_strategy import PriceStrategy as PriceStrategy
 from iikocloud_client.models.print_bill_request import PrintBillRequest as PrintBillRequest
@@ -1911,13 +2127,18 @@ from iikocloud_client.models.product_tag_list_response import ProductTagListResp
 from iikocloud_client.models.product_type import ProductType as ProductType
 from iikocloud_client.models.production_document_create_item import ProductionDocumentCreateItem as ProductionDocumentCreateItem
 from iikocloud_client.models.production_document_create_request import ProductionDocumentCreateRequest as ProductionDocumentCreateRequest
+from iikocloud_client.models.production_document_create_request_v2 import ProductionDocumentCreateRequestV2 as ProductionDocumentCreateRequestV2
 from iikocloud_client.models.production_document_get_item import ProductionDocumentGetItem as ProductionDocumentGetItem
 from iikocloud_client.models.production_document_get_response import ProductionDocumentGetResponse as ProductionDocumentGetResponse
+from iikocloud_client.models.production_document_get_response_v2 import ProductionDocumentGetResponseV2 as ProductionDocumentGetResponseV2
 from iikocloud_client.models.production_document_list_item import ProductionDocumentListItem as ProductionDocumentListItem
+from iikocloud_client.models.production_document_list_item_v2 import ProductionDocumentListItemV2 as ProductionDocumentListItemV2
 from iikocloud_client.models.production_document_save_response import ProductionDocumentSaveResponse as ProductionDocumentSaveResponse
 from iikocloud_client.models.production_document_update_request import ProductionDocumentUpdateRequest as ProductionDocumentUpdateRequest
+from iikocloud_client.models.production_document_update_request_v2 import ProductionDocumentUpdateRequestV2 as ProductionDocumentUpdateRequestV2
 from iikocloud_client.models.products_group_info import ProductsGroupInfo as ProductsGroupInfo
 from iikocloud_client.models.program_type import ProgramType as ProgramType
+from iikocloud_client.models.purchasing_create_order_request import PurchasingCreateOrderRequest as PurchasingCreateOrderRequest
 from iikocloud_client.models.refill_type import RefillType as RefillType
 from iikocloud_client.models.regions_request import RegionsRequest as RegionsRequest
 from iikocloud_client.models.regions_response import RegionsResponse as RegionsResponse
@@ -1983,8 +2204,22 @@ from iikocloud_client.models.sales_document_get_response import SalesDocumentGet
 from iikocloud_client.models.sales_document_list_item import SalesDocumentListItem as SalesDocumentListItem
 from iikocloud_client.models.sales_document_save_response import SalesDocumentSaveResponse as SalesDocumentSaveResponse
 from iikocloud_client.models.sales_document_update_request import SalesDocumentUpdateRequest as SalesDocumentUpdateRequest
+from iikocloud_client.models.save_counteragent_response import SaveCounteragentResponse as SaveCounteragentResponse
 from iikocloud_client.models.save_draft_request import SaveDraftRequest as SaveDraftRequest
 from iikocloud_client.models.schedule import Schedule as Schedule
+from iikocloud_client.models.schedule_create_request import ScheduleCreateRequest as ScheduleCreateRequest
+from iikocloud_client.models.schedule_delete_request import ScheduleDeleteRequest as ScheduleDeleteRequest
+from iikocloud_client.models.schedule_delete_response import ScheduleDeleteResponse as ScheduleDeleteResponse
+from iikocloud_client.models.schedule_list_request import ScheduleListRequest as ScheduleListRequest
+from iikocloud_client.models.schedule_list_response import ScheduleListResponse as ScheduleListResponse
+from iikocloud_client.models.schedule_payment_details import SchedulePaymentDetails as SchedulePaymentDetails
+from iikocloud_client.models.schedule_response import ScheduleResponse as ScheduleResponse
+from iikocloud_client.models.schedule_type import ScheduleType as ScheduleType
+from iikocloud_client.models.schedule_type_filter import ScheduleTypeFilter as ScheduleTypeFilter
+from iikocloud_client.models.schedule_type_list_request import ScheduleTypeListRequest as ScheduleTypeListRequest
+from iikocloud_client.models.schedule_type_list_response import ScheduleTypeListResponse as ScheduleTypeListResponse
+from iikocloud_client.models.schedule_type_response import ScheduleTypeResponse as ScheduleTypeResponse
+from iikocloud_client.models.schedule_update_request import ScheduleUpdateRequest as ScheduleUpdateRequest
 from iikocloud_client.models.section_schema import SectionSchema as SectionSchema
 from iikocloud_client.models.selected_customer_tag import SelectedCustomerTag as SelectedCustomerTag
 from iikocloud_client.models.send_email_request import SendEmailRequest as SendEmailRequest
@@ -1999,6 +2234,8 @@ from iikocloud_client.models.set_payment_date_outgoing_request import SetPayment
 from iikocloud_client.models.set_payment_date_outgoing_response import SetPaymentDateOutgoingResponse as SetPaymentDateOutgoingResponse
 from iikocloud_client.models.set_payment_date_request import SetPaymentDateRequest as SetPaymentDateRequest
 from iikocloud_client.models.set_payment_date_response import SetPaymentDateResponse as SetPaymentDateResponse
+from iikocloud_client.models.short_order import ShortOrder as ShortOrder
+from iikocloud_client.models.short_workflow import ShortWorkflow as ShortWorkflow
 from iikocloud_client.models.simple_modifier_info import SimpleModifierInfo as SimpleModifierInfo
 from iikocloud_client.models.simple_organization_info import SimpleOrganizationInfo as SimpleOrganizationInfo
 from iikocloud_client.models.size import Size as Size
@@ -2010,14 +2247,21 @@ from iikocloud_client.models.sms_sending_status import SmsSendingStatus as SmsSe
 from iikocloud_client.models.sms_sending_status_info import SmsSendingStatusInfo as SmsSendingStatusInfo
 from iikocloud_client.models.sort_direction import SortDirection as SortDirection
 from iikocloud_client.models.split_order_between_cash_registers import SplitOrderBetweenCashRegisters as SplitOrderBetweenCashRegisters
+from iikocloud_client.models.state_registration import StateRegistration as StateRegistration
 from iikocloud_client.models.stock_balance_details import StockBalanceDetails as StockBalanceDetails
 from iikocloud_client.models.stock_balance_item import StockBalanceItem as StockBalanceItem
 from iikocloud_client.models.stock_balance_list_request import StockBalanceListRequest as StockBalanceListRequest
 from iikocloud_client.models.stock_balance_list_response import StockBalanceListResponse as StockBalanceListResponse
+from iikocloud_client.models.stock_operation_item import StockOperationItem as StockOperationItem
+from iikocloud_client.models.stock_operations_calculate_request import StockOperationsCalculateRequest as StockOperationsCalculateRequest
+from iikocloud_client.models.stock_operations_calculate_response import StockOperationsCalculateResponse as StockOperationsCalculateResponse
 from iikocloud_client.models.stop_list_item import StopListItem as StopListItem
 from iikocloud_client.models.stop_list_update_web_hook_event_info import StopListUpdateWebHookEventInfo as StopListUpdateWebHookEventInfo
 from iikocloud_client.models.stop_lists_request import StopListsRequest as StopListsRequest
 from iikocloud_client.models.stop_lists_response import StopListsResponse as StopListsResponse
+from iikocloud_client.models.storage import Storage as Storage
+from iikocloud_client.models.storage_list_response import StorageListResponse as StorageListResponse
+from iikocloud_client.models.storages_list_request import StoragesListRequest as StoragesListRequest
 from iikocloud_client.models.store import Store as Store
 from iikocloud_client.models.store_list_response import StoreListResponse as StoreListResponse
 from iikocloud_client.models.store_specification import StoreSpecification as StoreSpecification
@@ -2028,7 +2272,20 @@ from iikocloud_client.models.streets_by_city_request import StreetsByCityRequest
 from iikocloud_client.models.streets_by_id_request import StreetsByIdRequest as StreetsByIdRequest
 from iikocloud_client.models.streets_by_id_response import StreetsByIdResponse as StreetsByIdResponse
 from iikocloud_client.models.streets_response import StreetsResponse as StreetsResponse
+from iikocloud_client.models.substitution_record_create_item import SubstitutionRecordCreateItem as SubstitutionRecordCreateItem
+from iikocloud_client.models.substitution_record_create_request import SubstitutionRecordCreateRequest as SubstitutionRecordCreateRequest
+from iikocloud_client.models.substitution_record_get_item import SubstitutionRecordGetItem as SubstitutionRecordGetItem
+from iikocloud_client.models.substitution_record_get_response import SubstitutionRecordGetResponse as SubstitutionRecordGetResponse
+from iikocloud_client.models.substitution_record_list_item import SubstitutionRecordListItem as SubstitutionRecordListItem
+from iikocloud_client.models.substitution_record_save_response import SubstitutionRecordSaveResponse as SubstitutionRecordSaveResponse
+from iikocloud_client.models.substitution_record_update_request import SubstitutionRecordUpdateRequest as SubstitutionRecordUpdateRequest
 from iikocloud_client.models.success_command_status import SuccessCommandStatus as SuccessCommandStatus
+from iikocloud_client.models.supplier_price_list_create_request import SupplierPriceListCreateRequest as SupplierPriceListCreateRequest
+from iikocloud_client.models.supplier_price_list_delete_request import SupplierPriceListDeleteRequest as SupplierPriceListDeleteRequest
+from iikocloud_client.models.supplier_price_list_delete_response import SupplierPriceListDeleteResponse as SupplierPriceListDeleteResponse
+from iikocloud_client.models.supplier_price_list_item_request import SupplierPriceListItemRequest as SupplierPriceListItemRequest
+from iikocloud_client.models.supplier_price_list_save_response import SupplierPriceListSaveResponse as SupplierPriceListSaveResponse
+from iikocloud_client.models.supplier_price_list_update_request import SupplierPriceListUpdateRequest as SupplierPriceListUpdateRequest
 from iikocloud_client.models.swagger_employee_list_response import SwaggerEmployeeListResponse as SwaggerEmployeeListResponse
 from iikocloud_client.models.table import Table as Table
 from iikocloud_client.models.table_order_customer import TableOrderCustomer as TableOrderCustomer
@@ -2043,6 +2300,8 @@ from iikocloud_client.models.table_order_web_hook_filter import TableOrderWebHoo
 from iikocloud_client.models.table_orders_response import TableOrdersResponse as TableOrdersResponse
 from iikocloud_client.models.tag_dto import TagDto as TagDto
 from iikocloud_client.models.tag_item import TagItem as TagItem
+from iikocloud_client.models.task_status_request import TaskStatusRequest as TaskStatusRequest
+from iikocloud_client.models.task_status_response import TaskStatusResponse as TaskStatusResponse
 from iikocloud_client.models.tax_category import TaxCategory as TaxCategory
 from iikocloud_client.models.tax_category_dto import TaxCategoryDto as TaxCategoryDto
 from iikocloud_client.models.tax_category_list_request import TaxCategoryListRequest as TaxCategoryListRequest
@@ -2077,6 +2336,7 @@ from iikocloud_client.models.transport_transactions_certificate_report_item impo
 from iikocloud_client.models.transport_transactions_coupon_report_item import TransportTransactionsCouponReportItem as TransportTransactionsCouponReportItem
 from iikocloud_client.models.transport_transactions_report_item import TransportTransactionsReportItem as TransportTransactionsReportItem
 from iikocloud_client.models.tree_request import TreeRequest as TreeRequest
+from iikocloud_client.models.update_counteragent_request import UpdateCounteragentRequest as UpdateCounteragentRequest
 from iikocloud_client.models.update_delivery_status_request import UpdateDeliveryStatusRequest as UpdateDeliveryStatusRequest
 from iikocloud_client.models.update_order_courier_request import UpdateOrderCourierRequest as UpdateOrderCourierRequest
 from iikocloud_client.models.update_order_payments_request import UpdateOrderPaymentsRequest as UpdateOrderPaymentsRequest
@@ -2092,11 +2352,21 @@ from iikocloud_client.models.web_hook_on_stop_list_change_data import WebHookOnS
 from iikocloud_client.models.web_hook_short_filter import WebHookShortFilter as WebHookShortFilter
 from iikocloud_client.models.web_hooks_filter import WebHooksFilter as WebHooksFilter
 from iikocloud_client.models.week_day import WeekDay as WeekDay
+from iikocloud_client.models.workflow import Workflow as Workflow
+from iikocloud_client.models.workflow_get_request import WorkflowGetRequest as WorkflowGetRequest
+from iikocloud_client.models.workflow_list_request import WorkflowListRequest as WorkflowListRequest
+from iikocloud_client.models.workflow_list_response import WorkflowListResponse as WorkflowListResponse
+from iikocloud_client.models.workflow_status_toggle_response import WorkflowStatusToggleResponse as WorkflowStatusToggleResponse
+from iikocloud_client.models.workflow_toggle_request import WorkflowToggleRequest as WorkflowToggleRequest
 from iikocloud_client.models.writeoff_document_create_item import WriteoffDocumentCreateItem as WriteoffDocumentCreateItem
 from iikocloud_client.models.writeoff_document_create_request import WriteoffDocumentCreateRequest as WriteoffDocumentCreateRequest
+from iikocloud_client.models.writeoff_document_create_request_v2 import WriteoffDocumentCreateRequestV2 as WriteoffDocumentCreateRequestV2
 from iikocloud_client.models.writeoff_document_get_item import WriteoffDocumentGetItem as WriteoffDocumentGetItem
 from iikocloud_client.models.writeoff_document_get_response import WriteoffDocumentGetResponse as WriteoffDocumentGetResponse
+from iikocloud_client.models.writeoff_document_get_response_v2 import WriteoffDocumentGetResponseV2 as WriteoffDocumentGetResponseV2
 from iikocloud_client.models.writeoff_document_list_item import WriteoffDocumentListItem as WriteoffDocumentListItem
+from iikocloud_client.models.writeoff_document_list_item_v2 import WriteoffDocumentListItemV2 as WriteoffDocumentListItemV2
 from iikocloud_client.models.writeoff_document_save_response import WriteoffDocumentSaveResponse as WriteoffDocumentSaveResponse
 from iikocloud_client.models.writeoff_document_update_request import WriteoffDocumentUpdateRequest as WriteoffDocumentUpdateRequest
+from iikocloud_client.models.writeoff_document_update_request_v2 import WriteoffDocumentUpdateRequestV2 as WriteoffDocumentUpdateRequestV2
 

@@ -54,6 +54,13 @@ class TestInventoryOutgoingInvoicesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_delete_inventory_outgoing_invoice_v2(self) -> None:
+        """Test case for delete_inventory_outgoing_invoice_v2
+
+        Delete outgoing invoice
+        """
+        pass
+
     async def test_get_inventory_outgoing_invoice(self) -> None:
         """Test case for get_inventory_outgoing_invoice
 

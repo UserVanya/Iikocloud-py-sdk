@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **amount** | **float** | Quantity. | 
 **combo_information** | [**DeliveryOrderCreateComboItemInformation**](DeliveryOrderCreateComboItemInformation.md) | Combo details if combo includes order item. | [optional] 
 **comment** | **str** | Comment. | [optional] 
-**product_size_id** | **UUID** | Size ID. Required if a stock list item has a size scale. | [optional] 
+**product_size_id** | **UUID** | Size ID. Required if a stock list item has a size scale.  Can be obtained by &#x60;api/menu/v3/by_id&#x60; operation (&#x60;itemsGroups[].items[].sizePrices[].sizeId&#x60;). | [optional] 
 **type** | **str** |  | 
 
 ## Example

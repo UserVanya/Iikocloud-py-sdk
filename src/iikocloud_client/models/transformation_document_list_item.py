@@ -40,8 +40,8 @@ class TransformationDocumentListItem(BaseModel):
     number: Optional[StrictStr] = None
     processed: Optional[StrictBool] = None
     revision: Optional[StrictInt] = Field(default=None, description="Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested")
-    store_from: Optional[StrictStr] = Field(default=None, alias="storeFrom")
-    store_to: Optional[StrictStr] = Field(default=None, alias="storeTo")
+    store_from: Optional[StrictStr] = Field(default=None, description="Write-off store identifier (GUID)", alias="storeFrom")
+    store_to: Optional[StrictStr] = Field(default=None, description="Receipt store identifier (GUID)", alias="storeTo")
     sum: Optional[Union[StrictFloat, StrictInt]] = None
     sum_without_vat: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="sumWithoutVat")
     user_created: Optional[StrictStr] = Field(default=None, alias="userCreated")

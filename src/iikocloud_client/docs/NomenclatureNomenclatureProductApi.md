@@ -1022,7 +1022,8 @@ Name | Type | Description  | Notes
 Update a product (v2)
 
 Updates an existing nomenclature product.
-The `productId` (UUID of the product to update), `name`, `type` and `amountUnitId` fields are required.
+The `productId` (UUID of the product to update), `name`, `type`, `amountUnitId` and `code` fields are required.
+Fields omitted from the request keep their current values.
 
 
 ### Example

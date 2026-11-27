@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from uuid import UUID
 from iikocloud_client.models.combo_size import ComboSize
+from iikocloud_client.models.legal_requirements import LegalRequirements
 from iikocloud_client.models.menu_v3_size_price import MenuV3SizePrice
 from iikocloud_client.models.modifier_group import ModifierGroup
 from typing import Optional, Set
@@ -37,15 +38,17 @@ class Item(BaseModel):
     is_hidden: Optional[StrictBool] = Field(default=None, description="Flag indicating whether the item is hidden.", alias="isHidden")
     item_type: Optional[StrictStr] = Field(default=None, description="Item type: \"PRODUCT\" (default), \"COMBO\".  If not set (null), treated as PRODUCT for backward compatibility with the old menu schema.", alias="itemType")
     labels: Optional[List[StrictStr]] = Field(default=None, description="List of website tags associated with the item.")
+    legal_requirements: Optional[LegalRequirements] = Field(default=None, description="Regulatory information about the item: state registration and conformity confirmation  (certificates and declarations), returned as entered by the user.  No values are substituted: absence means \"not filled in\", not \"not required\".  Not returned for combo items.  Default: null. Omitted from the response when nothing is filled in.", alias="legalRequirements")
     menu_item_id: Optional[UUID] = Field(default=None, description="Unique key of the menu item.", alias="menuItemId")
     modifier_groups: Optional[List[ModifierGroup]] = Field(default=None, description="Modifier groups.", alias="modifierGroups")
     name: StrictStr = Field(description="Item name.")
-    product_id: Optional[StrictStr] = Field(default=None, description="Product ID.  REQUIRED for regular products (itemType = null or \"PRODUCT\").  NULL for combo meals (itemType = \"COMBO\").", alias="productId")
+    okpd2_code: Optional[StrictStr] = Field(default=None, description="OKPD2 product classification code.  Expected format: `NN`, `NN.N`, `NN.NN`, `NN.NN.N`, `NN.NN.NN` or `NN.NN.NN.NNN`, e.g. `10.85.19.000`.  No value is substituted if the code is not filled in.  Not returned for combo items.  Default: null. Omitted from the response when the code is not filled in.", alias="okpd2Code")
+    product_id: Optional[StrictStr] = Field(default=None, description="Product ID.  REQUIRED for regular products.", alias="productId")
     size_prices: Optional[List[MenuV3SizePrice]] = Field(default=None, description="Prices by size.", alias="sizePrices")
     sizes: Optional[List[ComboSize]] = Field(default=None, description="Combo sizes with visual information (images, visibility).  Used only when itemType = \"COMBO\".  Ignored for PRODUCT (sizePrices[] is used instead).  Contains information specific to placement in a group.")
     sort_order: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Sort order of the item in a group (starting from 0).  Optional — for explicit sorting in the UI.", alias="sortOrder")
     tags: Optional[List[StrictStr]] = Field(default=None, description="List of internal tags associated with the item.")
-    __properties: ClassVar[List[str]] = ["allergenGroupIds", "comboId", "description", "isHidden", "itemType", "labels", "menuItemId", "modifierGroups", "name", "productId", "sizePrices", "sizes", "sortOrder", "tags"]
+    __properties: ClassVar[List[str]] = ["allergenGroupIds", "comboId", "description", "isHidden", "itemType", "labels", "legalRequirements", "menuItemId", "modifierGroups", "name", "okpd2Code", "productId", "sizePrices", "sizes", "sortOrder", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +89,9 @@ class Item(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of legal_requirements
+        if self.legal_requirements:
+            _dict['legalRequirements'] = self.legal_requirements.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in modifier_groups (list)
         _items = []
         if self.modifier_groups:
@@ -132,6 +138,11 @@ class Item(BaseModel):
         if self.labels is None and "labels" in self.model_fields_set:
             _dict['labels'] = None
 
+        # set to None if legal_requirements (nullable) is None
+        # and model_fields_set contains the field
+        if self.legal_requirements is None and "legal_requirements" in self.model_fields_set:
+            _dict['legalRequirements'] = None
+
         # set to None if menu_item_id (nullable) is None
         # and model_fields_set contains the field
         if self.menu_item_id is None and "menu_item_id" in self.model_fields_set:
@@ -141,6 +152,11 @@ class Item(BaseModel):
         # and model_fields_set contains the field
         if self.modifier_groups is None and "modifier_groups" in self.model_fields_set:
             _dict['modifierGroups'] = None
+
+        # set to None if okpd2_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.okpd2_code is None and "okpd2_code" in self.model_fields_set:
+            _dict['okpd2Code'] = None
 
         # set to None if product_id (nullable) is None
         # and model_fields_set contains the field
@@ -185,9 +201,11 @@ class Item(BaseModel):
             "isHidden": obj.get("isHidden"),
             "itemType": obj.get("itemType"),
             "labels": obj.get("labels"),
+            "legalRequirements": LegalRequirements.from_dict(obj["legalRequirements"]) if obj.get("legalRequirements") is not None else None,
             "menuItemId": obj.get("menuItemId"),
             "modifierGroups": [ModifierGroup.from_dict(_item) for _item in obj["modifierGroups"]] if obj.get("modifierGroups") is not None else None,
             "name": obj.get("name"),
+            "okpd2Code": obj.get("okpd2Code"),
             "productId": obj.get("productId"),
             "sizePrices": [MenuV3SizePrice.from_dict(_item) for _item in obj["sizePrices"]] if obj.get("sizePrices") is not None else None,
             "sizes": [ComboSize.from_dict(_item) for _item in obj["sizes"]] if obj.get("sizes") is not None else None,

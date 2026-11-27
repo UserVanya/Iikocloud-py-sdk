@@ -33,6 +33,13 @@ class TestInventoryOrganizationsApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_get_inventory_organization_tree_v2(self) -> None:
+        """Test case for get_inventory_organization_tree_v2
+
+        Get terminal groups list
+        """
+        pass
+
     async def test_list_inventory_corporation_settings(self) -> None:
         """Test case for list_inventory_corporation_settings
 

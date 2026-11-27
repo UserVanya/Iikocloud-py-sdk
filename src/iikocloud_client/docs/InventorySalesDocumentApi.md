@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancel_inventory_sales_document**](InventorySalesDocumentApi.md#cancel_inventory_sales_document) | **POST** /api/inventory/v1/sales_document/cancel | Cancel sales document draft
 [**create_inventory_sales_document**](InventorySalesDocumentApi.md#create_inventory_sales_document) | **POST** /api/inventory/v1/sales_document/create | Create sales document
+[**delete_inventory_sales_document_v2**](InventorySalesDocumentApi.md#delete_inventory_sales_document_v2) | **POST** /api/inventory/v2/sales_document/delete | Delete sales document
 [**get_inventory_sales_document**](InventorySalesDocumentApi.md#get_inventory_sales_document) | **POST** /api/inventory/v1/sales_document/get | Get sales document
 [**list_inventory_sales_documents**](InventorySalesDocumentApi.md#list_inventory_sales_documents) | **POST** /api/inventory/v1/sales_document/list | Export sales documents
 [**post_inventory_sales_document**](InventorySalesDocumentApi.md#post_inventory_sales_document) | **POST** /api/inventory/v1/sales_document/post | Post sales document
@@ -183,6 +184,92 @@ Name | Type | Description  | Notes
 **429** | Too many requests |  -  |
 **500** | Internal server error |  -  |
 **502** | Internal API server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_inventory_sales_document_v2**
+> SalesDocumentSaveResponse delete_inventory_sales_document_v2(get_by_id_request, timeout=timeout)
+
+Delete sales document
+
+Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import iikocloud_client
+from iikocloud_client.models.get_by_id_request import GetByIDRequest
+from iikocloud_client.models.sales_document_save_response import SalesDocumentSaveResponse
+from iikocloud_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api-ru.iiko.services
+# See configuration.py for a list of all supported configuration parameters.
+configuration = iikocloud_client.Configuration(
+    host = "https://api-ru.iiko.services"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = iikocloud_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with iikocloud_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = iikocloud_client.InventorySalesDocumentApi(api_client)
+    get_by_id_request = iikocloud_client.GetByIDRequest() # GetByIDRequest | Document draft deletion request body
+    timeout = 56 # int | Default: <code>15</code></br> Example: <code>10</code></br> Timeout in seconds.  (optional)
+
+    try:
+        # Delete sales document
+        api_response = await api_instance.delete_inventory_sales_document_v2(get_by_id_request, timeout=timeout)
+        print("The response of InventorySalesDocumentApi->delete_inventory_sales_document_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InventorySalesDocumentApi->delete_inventory_sales_document_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **get_by_id_request** | [**GetByIDRequest**](GetByIDRequest.md)| Document draft deletion request body | 
+ **timeout** | **int**| Default: &lt;code&gt;15&lt;/code&gt;&lt;/br&gt; Example: &lt;code&gt;10&lt;/code&gt;&lt;/br&gt; Timeout in seconds.  | [optional] 
+
+### Return type
+
+[**SalesDocumentSaveResponse**](SalesDocumentSaveResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+**400** | Invalid request (validation/invalid JSON) |  -  |
+**401** | Unauthorized |  -  |
+**405** | Method not allowed (POST expected) |  -  |
+**429** | Too many requests |  -  |
+**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

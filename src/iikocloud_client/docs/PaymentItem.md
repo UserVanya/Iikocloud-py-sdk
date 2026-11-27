@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **is_preliminary** | **bool** | Whether payment item is preliminary. | 
 **is_prepay** | **bool** | Whether the payment item is prepay.   &gt; Allowed from version &#x60;7.7.6&#x60;. | 
 **is_processed_externally** | **bool** | Payment item is processed by external payment system. | 
+**payment_additional_data** | [**PaymentAdditionalData**](PaymentAdditionalData.md) | Additional payment parameters. Filled for payment type kind Credit. | [optional] 
 **payment_type** | [**DeliveryOrderResponsePaymentType**](DeliveryOrderResponsePaymentType.md) | Payment type.                 Can be obtained by &#x60;/api/1/payment_types&#x60; operation. | 
 **sum** | **float** | Amount due. | 
 

@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from iikocloud_client.models.license_item import LicenseItem
 from typing import Optional, Set
@@ -29,9 +29,10 @@ class OrganizationLicenseInfo(BaseModel):
     """
     OrganizationLicenseInfo
     """ # noqa: E501
+    is_chain: Optional[StrictBool] = Field(default=None, description="Indicates whether the organization is a chain (true) or a single entity (false).", alias="isChain")
     licenses: List[LicenseItem] = Field(description="List of licenses.")
     organization_id: UUID = Field(description="Organization Id.", alias="organizationId")
-    __properties: ClassVar[List[str]] = ["licenses", "organizationId"]
+    __properties: ClassVar[List[str]] = ["isChain", "licenses", "organizationId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +92,7 @@ class OrganizationLicenseInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "isChain": obj.get("isChain"),
             "licenses": [LicenseItem.from_dict(_item) for _item in obj["licenses"]] if obj.get("licenses") is not None else None,
             "organizationId": obj.get("organizationId")
         })

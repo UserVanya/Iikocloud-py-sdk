@@ -4,11 +4,11 @@ All URIs are relative to *https://api-ru.iiko.services*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#create_nomenclature_product_category) | **POST** /api/nomenclature/v1/nomenclature/category/create | Create a product category
-[**delete_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#delete_nomenclature_product_category) | **POST** /api/nomenclature/v1/nomenclature/category/delete | Delete a product category
-[**list_nomenclature_product_categories**](NomenclatureNomenclatureCategoryApi.md#list_nomenclature_product_categories) | **POST** /api/nomenclature/v1/nomenclature/category/list | Get a list of product categories
-[**restore_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#restore_nomenclature_product_category) | **POST** /api/nomenclature/v1/nomenclature/category/restore | Restore a product category
-[**update_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#update_nomenclature_product_category) | **POST** /api/nomenclature/v1/nomenclature/category/update | Update a product category
+[**create_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#create_nomenclature_product_category) | **POST** /api/nomenclature/v1/category/create | Create a product category
+[**delete_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#delete_nomenclature_product_category) | **POST** /api/nomenclature/v1/category/delete | Delete a product category
+[**list_nomenclature_product_categories**](NomenclatureNomenclatureCategoryApi.md#list_nomenclature_product_categories) | **POST** /api/nomenclature/v1/category/list | Get a list of product categories
+[**restore_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#restore_nomenclature_product_category) | **POST** /api/nomenclature/v1/category/restore | Restore a product category
+[**update_nomenclature_product_category**](NomenclatureNomenclatureCategoryApi.md#update_nomenclature_product_category) | **POST** /api/nomenclature/v1/category/update | Update a product category
 
 
 # **create_nomenclature_product_category**

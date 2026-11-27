@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amount** | **float** | Product quantity | [optional] 
 **amount_unit** | **str** | Unit of measure identifier (GUID) | [optional] 
-**assembly_chart_writeoff** | **bool** |  | [optional] 
+**assembly_chart_writeoff** | **bool** | Write off ingredients according to the recipe card | [optional] 
 **comment** | **str** | Comment | [optional] 
 **conception** | **str** | Concept identifier (GUID) | [optional] 
 **var_date** | **str** | Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) | [optional] 

@@ -131,6 +131,7 @@ operations:
   POST /api/2/menu: get_external_menus
   POST /api/2/menu/by_id: get_external_menu_by_id
   POST /api/employees/v1/attendance-type/list: list_employee_attendance_types
+  POST /api/employees/v1/attendance/availability/list: list_employee_attendance_availability
   POST /api/employees/v1/attendance/create: create_employee_attendance
   POST /api/employees/v1/attendance/delete: delete_employee_attendance
   POST /api/employees/v1/attendance/list: list_employee_attendances
@@ -143,6 +144,11 @@ operations:
   POST /api/employees/v1/employee/update: update_employee
   POST /api/employees/v1/positions/get: get_employee_position
   POST /api/employees/v1/positions/list: list_employee_positions
+  POST /api/employees/v1/schedule/create: create_employee_schedule
+  POST /api/employees/v1/schedule/delete: delete_employee_schedule
+  POST /api/employees/v1/schedule/list: list_employee_schedules
+  POST /api/employees/v1/schedule/schedule_types/list: list_employee_schedule_types
+  POST /api/employees/v1/schedule/update: update_employee_schedule
   POST /api/finance/v1/account-posting/list: list_finance_account_postings
   POST /api/finance/v1/account-type/list: list_finance_account_types
   POST /api/finance/v1/account/create: create_finance_account
@@ -182,8 +188,14 @@ operations:
   POST /api/inventory/v1/conceptions/get: get_inventory_conception
   POST /api/inventory/v1/conceptions/list: list_inventory_conceptions
   POST /api/inventory/v1/costings/calculate: calculate_inventory_cost_prices
+  POST /api/inventory/v1/counteragents/create: create_inventory_counteragent
+  POST /api/inventory/v1/counteragents/get: get_inventory_counteragent
   POST /api/inventory/v1/counteragents/list: list_inventory_counteragents
+  POST /api/inventory/v1/counteragents/pricelist/create: create_inventory_supplier_price_list
+  POST /api/inventory/v1/counteragents/pricelist/delete: delete_inventory_supplier_price_list
   POST /api/inventory/v1/counteragents/pricelist/list: list_inventory_supplier_price_list
+  POST /api/inventory/v1/counteragents/pricelist/update: update_inventory_supplier_price_list
+  POST /api/inventory/v1/counteragents/update: update_inventory_counteragent
   POST /api/inventory/v1/disassemble_document/cancel: cancel_inventory_disassemble_document
   POST /api/inventory/v1/disassemble_document/create: create_inventory_disassemble_document
   POST /api/inventory/v1/disassemble_document/get: get_inventory_disassemble_document
@@ -214,6 +226,10 @@ operations:
   POST /api/inventory/v1/incoming_returned_invoice/post: post_inventory_incoming_returned_invoice
   POST /api/inventory/v1/incoming_returned_invoice/unpost: unpost_inventory_incoming_returned_invoice
   POST /api/inventory/v1/incoming_returned_invoice/update: update_inventory_incoming_returned_invoice
+  POST /api/inventory/v1/independent-price-list/create: create_inventory_independent_price_list
+  POST /api/inventory/v1/independent-price-list/delete: delete_inventory_independent_price_list
+  POST /api/inventory/v1/independent-price-list/list: list_inventory_independent_price_lists
+  POST /api/inventory/v1/independent-price-list/update: update_inventory_independent_price_list
   POST /api/inventory/v1/internal_transfer/cancel: cancel_inventory_internal_transfer
   POST /api/inventory/v1/internal_transfer/create: create_inventory_internal_transfer
   POST /api/inventory/v1/internal_transfer/get: get_inventory_internal_transfer
@@ -257,6 +273,7 @@ operations:
   POST /api/inventory/v1/sales_document/post: post_inventory_sales_document
   POST /api/inventory/v1/sales_document/unpost: unpost_inventory_sales_document
   POST /api/inventory/v1/sales_document/update: update_inventory_sales_document
+  POST /api/inventory/v1/stock-operations/calculate: calculate_inventory_stock_operations
   POST /api/inventory/v1/stock_balance/list: list_inventory_stock_balances
   POST /api/inventory/v1/stores/list: list_inventory_stores
   POST /api/inventory/v1/transformation_document/cancel: cancel_inventory_transformation_document
@@ -273,8 +290,46 @@ operations:
   POST /api/inventory/v1/writeoff_document/post: post_inventory_writeoff_document
   POST /api/inventory/v1/writeoff_document/unpost: unpost_inventory_writeoff_document
   POST /api/inventory/v1/writeoff_document/update: update_inventory_writeoff_document
+  POST /api/inventory/v2/costings/calculate: calculate_inventory_cost_prices_v2
+  POST /api/inventory/v2/disassemble_document/create: create_inventory_disassemble_document_v2
+  POST /api/inventory/v2/disassemble_document/delete: delete_inventory_disassemble_document_v2
+  POST /api/inventory/v2/disassemble_document/get: get_inventory_disassemble_document_v2
+  POST /api/inventory/v2/disassemble_document/list: list_inventory_disassemble_documents_v2
+  POST /api/inventory/v2/disassemble_document/update: update_inventory_disassemble_document_v2
+  POST /api/inventory/v2/incoming_inventory/delete: delete_inventory_incoming_inventory_v2
+  POST /api/inventory/v2/incoming_inventory/list: list_inventory_incoming_inventories_v2
+  POST /api/inventory/v2/incoming_invoice/delete: delete_inventory_incoming_invoice_v2
+  POST /api/inventory/v2/incoming_returned_invoice/delete: delete_inventory_incoming_returned_invoice_v2
+  POST /api/inventory/v2/internal_transfer/create: create_inventory_internal_transfer_v2
+  POST /api/inventory/v2/internal_transfer/delete: delete_inventory_internal_transfer_v2
+  POST /api/inventory/v2/internal_transfer/get: get_inventory_internal_transfer_v2
+  POST /api/inventory/v2/internal_transfer/list: list_inventory_internal_transfers_v2
+  POST /api/inventory/v2/internal_transfer/update: update_inventory_internal_transfer_v2
+  POST /api/inventory/v2/organizations/tree: get_inventory_organization_tree_v2
+  POST /api/inventory/v2/outgoing_invoice/delete: delete_inventory_outgoing_invoice_v2
+  POST /api/inventory/v2/production_document/create: create_inventory_production_document_v2
+  POST /api/inventory/v2/production_document/delete: delete_inventory_production_document_v2
+  POST /api/inventory/v2/production_document/get: get_inventory_production_document_v2
+  POST /api/inventory/v2/production_document/list: list_inventory_production_documents_v2
+  POST /api/inventory/v2/production_document/update: update_inventory_production_document_v2
+  POST /api/inventory/v2/returned_invoice/delete: delete_inventory_returned_invoice_v2
+  POST /api/inventory/v2/sales_document/delete: delete_inventory_sales_document_v2
+  POST /api/inventory/v2/storages/list: list_inventory_storages_v2
+  POST /api/inventory/v2/substitution_record/create: create_inventory_substitution_record_v2
+  POST /api/inventory/v2/substitution_record/delete: delete_inventory_substitution_record_v2
+  POST /api/inventory/v2/substitution_record/get: get_inventory_substitution_record_v2
+  POST /api/inventory/v2/substitution_record/list: list_inventory_substitution_records_v2
+  POST /api/inventory/v2/substitution_record/post: post_inventory_substitution_record_v2
+  POST /api/inventory/v2/substitution_record/unpost: unpost_inventory_substitution_record_v2
+  POST /api/inventory/v2/substitution_record/update: update_inventory_substitution_record_v2
+  POST /api/inventory/v2/writeoff_document/create: create_inventory_writeoff_document_v2
+  POST /api/inventory/v2/writeoff_document/delete: delete_inventory_writeoff_document_v2
+  POST /api/inventory/v2/writeoff_document/get: get_inventory_writeoff_document_v2
+  POST /api/inventory/v2/writeoff_document/list: list_inventory_writeoff_documents_v2
+  POST /api/inventory/v2/writeoff_document/update: update_inventory_writeoff_document_v2
   POST /api/licenses/v2/list: list_licenses
   POST /api/menu/v3/by_id: get_external_menu_v3_by_id
+  POST /api/nomenclature/v1/alcohol-class/list: list_nomenclature_alcohol_classes
   POST /api/nomenclature/v1/allergen-group/list: list_nomenclature_allergen_groups
   POST /api/nomenclature/v1/amount-unit/list: list_nomenclature_amount_units
   POST /api/nomenclature/v1/assembly-chart/create: create_nomenclature_assembly_chart
@@ -282,6 +337,11 @@ operations:
   POST /api/nomenclature/v1/assembly-chart/get: get_nomenclature_assembly_chart
   POST /api/nomenclature/v1/assembly-chart/list: list_nomenclature_assembly_charts
   POST /api/nomenclature/v1/assembly-chart/update: update_nomenclature_assembly_chart
+  POST /api/nomenclature/v1/category/create: create_nomenclature_product_category
+  POST /api/nomenclature/v1/category/delete: delete_nomenclature_product_category
+  POST /api/nomenclature/v1/category/list: list_nomenclature_product_categories
+  POST /api/nomenclature/v1/category/restore: restore_nomenclature_product_category
+  POST /api/nomenclature/v1/category/update: update_nomenclature_product_category
   POST /api/nomenclature/v1/container/list: list_nomenclature_containers
   POST /api/nomenclature/v1/custom-category/list: list_nomenclature_custom_categories
   POST /api/nomenclature/v1/discount-type/list: list_nomenclature_discount_types
@@ -292,13 +352,10 @@ operations:
   POST /api/nomenclature/v1/group/update: update_nomenclature_group
   POST /api/nomenclature/v1/menu/list: list_nomenclature_menu_sections
   POST /api/nomenclature/v1/modifier-schema/list: list_nomenclature_modifier_schemas
-  POST /api/nomenclature/v1/nomenclature/category/create: create_nomenclature_product_category
-  POST /api/nomenclature/v1/nomenclature/category/delete: delete_nomenclature_product_category
-  POST /api/nomenclature/v1/nomenclature/category/list: list_nomenclature_product_categories
-  POST /api/nomenclature/v1/nomenclature/category/restore: restore_nomenclature_product_category
-  POST /api/nomenclature/v1/nomenclature/category/update: update_nomenclature_product_category
+  POST /api/nomenclature/v1/nutrition-component/list: list_nomenclature_nutrition_components
   POST /api/nomenclature/v1/outer_economic_activity_nomenclature_codes/get: get_nomenclature_outer_economic_activity_code
   POST /api/nomenclature/v1/outer_economic_activity_nomenclature_codes/list: list_nomenclature_outer_economic_activity_codes
+  POST /api/nomenclature/v1/pay-in-out-type/list: list_nomenclature_pay_in_out_types
   POST /api/nomenclature/v1/place-type/list: list_nomenclature_place_types
   POST /api/nomenclature/v1/producer/list: list_nomenclature_producers
   POST /api/nomenclature/v1/product-scale/create: create_nomenclature_product_scale
@@ -314,6 +371,7 @@ operations:
   POST /api/nomenclature/v1/product/restore: restore_nomenclature_products
   POST /api/nomenclature/v1/product/update: update_nomenclature_product
   POST /api/nomenclature/v1/product/update_barcodes: update_nomenclature_product_barcodes
+  POST /api/nomenclature/v1/schedule-type/list: list_nomenclature_schedule_types
   POST /api/nomenclature/v2/assembly-chart/assembled: get_nomenclature_assembled_chart_v2
   POST /api/nomenclature/v2/assembly-chart/create: create_nomenclature_assembly_chart_v2
   POST /api/nomenclature/v2/assembly-chart/delete: delete_nomenclature_assembly_chart_v2
@@ -341,6 +399,18 @@ operations:
   POST /api/nomenclature/v3/assembly-chart/update: update_nomenclature_assembly_chart_v3
   POST /api/platform/v1/events/list: list_platform_events
   POST /api/platform/v1/events/metadata/list: list_platform_event_metadata
+  POST /api/pricing/v1/price-list/list: list_price_lists
+  POST /api/purchasing/v1/orders/create: create_purchasing_order
+  POST /api/purchasing/v1/orders/get: get_purchasing_order
+  POST /api/purchasing/v1/orders/list: list_purchasing_orders
+  POST /api/purchasing/v1/orders/products/add: add_purchasing_order_product
+  POST /api/purchasing/v1/orders/supplier/select: select_purchasing_order_supplier
+  POST /api/purchasing/v1/orders/task_status: get_purchasing_order_task_status
+  POST /api/purchasing/v1/orders/units/select: select_purchasing_order_units
+  POST /api/purchasing/v1/workflows/activate: activate_purchasing_workflow
+  POST /api/purchasing/v1/workflows/deactivate: deactivate_purchasing_workflow
+  POST /api/purchasing/v1/workflows/get: get_purchasing_workflow
+  POST /api/purchasing/v1/workflows/list: list_purchasing_workflows
   POST /api/reporting/v1/income-plan/list: get_income_plan
   POST /api/reporting/v1/olap/columns/get: get_olap_report_columns
   POST /api/reporting/v1/olap/get: get_olap_report

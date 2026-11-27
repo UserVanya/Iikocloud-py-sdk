@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, Optional, Union
 from iikocloud_client.models.delivery_order_response_payment_type import DeliveryOrderResponsePaymentType
 from iikocloud_client.models.delivery_order_response_tips_type import DeliveryOrderResponseTipsType
+from iikocloud_client.models.payment_additional_data import PaymentAdditionalData
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,10 +35,11 @@ class TipsPaymentItem(BaseModel):
     is_preliminary: StrictBool = Field(description="Whether payment item is preliminary.", alias="isPreliminary")
     is_prepay: StrictBool = Field(description="Whether the payment item is prepay.   > Allowed from version `7.7.6`.", alias="isPrepay")
     is_processed_externally: StrictBool = Field(description="Payment item is processed by external payment system.", alias="isProcessedExternally")
+    payment_additional_data: Optional[PaymentAdditionalData] = Field(default=None, description="Additional payment parameters. Filled for payment type kind Credit.", alias="paymentAdditionalData")
     payment_type: DeliveryOrderResponsePaymentType = Field(description="Payment type.                 Can be obtained by `/api/1/payment_types` operation.", alias="paymentType")
     sum: Union[StrictFloat, StrictInt] = Field(description="Amount due.")
     tips_type: Optional[DeliveryOrderResponseTipsType] = Field(default=None, description="Tips type.", alias="tipsType")
-    __properties: ClassVar[List[str]] = ["isExternal", "isFiscalizedExternally", "isPreliminary", "isPrepay", "isProcessedExternally", "paymentType", "sum", "tipsType"]
+    __properties: ClassVar[List[str]] = ["isExternal", "isFiscalizedExternally", "isPreliminary", "isPrepay", "isProcessedExternally", "paymentAdditionalData", "paymentType", "sum", "tipsType"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,12 +80,20 @@ class TipsPaymentItem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of payment_additional_data
+        if self.payment_additional_data:
+            _dict['paymentAdditionalData'] = self.payment_additional_data.to_dict()
         # override the default output from pydantic by calling `to_dict()` of payment_type
         if self.payment_type:
             _dict['paymentType'] = self.payment_type.to_dict()
         # override the default output from pydantic by calling `to_dict()` of tips_type
         if self.tips_type:
             _dict['tipsType'] = self.tips_type.to_dict()
+        # set to None if payment_additional_data (nullable) is None
+        # and model_fields_set contains the field
+        if self.payment_additional_data is None and "payment_additional_data" in self.model_fields_set:
+            _dict['paymentAdditionalData'] = None
+
         return _dict
 
     @classmethod
@@ -101,6 +111,7 @@ class TipsPaymentItem(BaseModel):
             "isPreliminary": obj.get("isPreliminary"),
             "isPrepay": obj.get("isPrepay"),
             "isProcessedExternally": obj.get("isProcessedExternally"),
+            "paymentAdditionalData": PaymentAdditionalData.from_dict(obj["paymentAdditionalData"]) if obj.get("paymentAdditionalData") is not None else None,
             "paymentType": DeliveryOrderResponsePaymentType.from_dict(obj["paymentType"]) if obj.get("paymentType") is not None else None,
             "sum": obj.get("sum"),
             "tipsType": DeliveryOrderResponseTipsType.from_dict(obj["tipsType"]) if obj.get("tipsType") is not None else None

@@ -4,8 +4,10 @@ actions:
     servers:
     - url: https://api-ru.iiko.services
   x-iiko-sdk-guard:
+    expected-absent:
+    - servers
+    - security
     expected-matches: 1
-    expected-sha256: c4c80a874f3476fbe49a03a57fe534b526348d0654c0fba9859aede16c7167e7
     issue: iiko-root-server
 - target: $.components
   update:
@@ -14,22 +16,29 @@ actions:
         scheme: bearer
         type: http
   x-iiko-sdk-guard:
+    expected-absent:
+    - securitySchemes
     expected-matches: 1
-    expected-sha256: b84b6e51c7bb57845b375a1aa0393202abeef5287606a18566bb54735a43947e
     issue: iiko-bearer-scheme
 - remove: true
   target: $.paths.*.*.parameters[?@.in == "header" && @.name == "Authorization"]
   x-iiko-sdk-guard:
-    expected-matches: 348
-    expected-sha256: 753306bad58814baae395bcd897fdf96faf242b5a79b5e0ad5efb1facb23a41e
+    expected-matches: all
+    expected-shapes:
+    - in: header
+      name: Authorization
+      required: true
+      schema:
+        type: string
     issue: remove-raw-authorization-parameters
 - target: $.paths.*["delete","get","head","options","patch","post","put","trace"]
   update:
     security:
     - BearerAuth: []
   x-iiko-sdk-guard:
-    expected-matches: 350
-    expected-sha256: 9034b953154ccd7b03d001ff12843ee0b11f98a40504273bee91348e329afb9c
+    expected-absent:
+    - security
+    expected-matches: all
     issue: require-bearer-authentication
 - remove: true
   target: $.paths["/api/1/access_token"].post.security
@@ -41,8 +50,9 @@ actions:
   update:
     security: []
   x-iiko-sdk-guard:
+    expected-absent:
+    - security
     expected-matches: 1
-    expected-sha256: 94e390264b30c11196ff6661044ccc92192c20d8521ac1074b8a94b7a78d9ae3
     issue: mark-post-/api/1/access_token-public
 - remove: true
   target: $.paths["/api/v2/access_token"].post.security
@@ -54,8 +64,9 @@ actions:
   update:
     security: []
   x-iiko-sdk-guard:
+    expected-absent:
+    - security
     expected-matches: 1
-    expected-sha256: 0400c18538ab81320a876fbd2cdcb17a407989f4b9f3a5c9c22e9986fe05b9a2
     issue: mark-post-/api/v2/access_token-public
 info:
   title: iiko Cloud bearer authentication contract

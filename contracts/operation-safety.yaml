@@ -1006,8 +1006,8 @@ operations:
     reason: "New in upstream OpenAPI 9.8.6.1 (reviewed 2026-09-25); no reviewed live read case and no verified rate budget yet."
   list_nomenclature_product_categories:
     effect: read
-    live_policy: blocked
-    reason: "New in upstream OpenAPI 9.8.6.1 (reviewed 2026-09-25); no reviewed live read case and no verified rate budget yet."
+    live_policy: manual_only
+    reason: "One page of product categories requires a separate single-use manual read grant."
   list_nomenclature_product_scales:
     effect: read
     live_policy: blocked
@@ -1400,3 +1400,283 @@ operations:
     effect: irreversible
     live_policy: manual_only
     reason: "Customer balance withdrawal is financial and has no safe automatic compensation."
+  activate_purchasing_workflow:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  add_purchasing_order_product:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  calculate_inventory_cost_prices_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  calculate_inventory_stock_operations:
+    effect: read
+    live_policy: automatic
+    reason: Reads one row of the stock journal for five minutes in the selected organization, with full details disabled.
+  create_employee_schedule:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_counteragent:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_disassemble_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_independent_price_list:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_internal_transfer_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_production_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_substitution_record_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_supplier_price_list:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_inventory_writeoff_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  create_purchasing_order:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  deactivate_purchasing_workflow:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_employee_schedule:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_disassemble_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_incoming_inventory_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_incoming_invoice_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_incoming_returned_invoice_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_independent_price_list:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_internal_transfer_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_outgoing_invoice_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_production_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_returned_invoice_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_sales_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_substitution_record_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_supplier_price_list:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  delete_inventory_writeoff_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_counteragent:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_disassemble_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_internal_transfer_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_organization_tree_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_production_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_substitution_record_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_inventory_writeoff_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_purchasing_order:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_purchasing_order_task_status:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  get_purchasing_workflow:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_employee_attendance_availability:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_employee_schedule_types:
+    effect: read
+    live_policy: automatic
+    reason: Reads one employee schedule type for the selected organization.
+  list_employee_schedules:
+    effect: read
+    live_policy: automatic
+    reason: Reads one employee schedule for one day in the selected organization, without payment details.
+  list_inventory_disassemble_documents_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_inventory_incoming_inventories_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_inventory_independent_price_lists:
+    effect: read
+    live_policy: automatic
+    reason: Reads one internal purchase-price row for the selected organization and date.
+  list_inventory_internal_transfers_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_inventory_production_documents_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_inventory_storages_v2:
+    effect: read
+    live_policy: automatic
+    reason: Reads one entry in the storage directory available to the authenticated key.
+  list_inventory_substitution_records_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_inventory_writeoff_documents_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_nomenclature_alcohol_classes:
+    effect: read
+    live_policy: automatic
+    reason: Reads one alcohol class from the nomenclature directory.
+  list_nomenclature_nutrition_components:
+    effect: read
+    live_policy: automatic
+    reason: Reads one nutrition component from the nomenclature directory.
+  list_nomenclature_pay_in_out_types:
+    effect: read
+    live_policy: automatic
+    reason: Reads one pay-in or pay-out type from the nomenclature directory.
+  list_nomenclature_schedule_types:
+    effect: read
+    live_policy: automatic
+    reason: Reads one schedule type from the nomenclature directory.
+  list_price_lists:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_purchasing_orders:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  list_purchasing_workflows:
+    effect: read
+    live_policy: automatic
+    reason: Reads one row of the procurement workflow directory. The entry describes a workflow configuration.
+  post_inventory_substitution_record_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  select_purchasing_order_supplier:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  select_purchasing_order_units:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  unpost_inventory_substitution_record_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_employee_schedule:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_counteragent:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_disassemble_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_independent_price_list:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_internal_transfer_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_production_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_substitution_record_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_supplier_price_list:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.
+  update_inventory_writeoff_document_v2:
+    effect: unknown
+    live_policy: blocked
+    reason: New operation awaiting review of effects and live request limits.

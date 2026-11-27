@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **loyalty_info** | [**DeliveryOrderCreateLoyaltyInfo**](DeliveryOrderCreateLoyaltyInfo.md) | Information about Loyalty app. | [optional] 
 **menu_id** | **str** | External menu ID. | [optional] 
 **order_type_id** | **UUID** | Order type ID.                 Can be obtained by &#x60;/api/1/deliveries/order_types&#x60; operation | [optional] 
-**payments** | [**List[Payment]**](Payment.md) | Order payment components.   &gt; Type **LoyaltyCard** allowed from version &#x60;7.1.5&#x60;. | [optional] 
+**payments** | [**List[Payment]**](Payment.md) | Order payment components.  &gt; Payment item type Credit is supported for delivery orders only.   &gt; Type **LoyaltyCard** allowed from version &#x60;7.1.5&#x60;.   &gt; Type **Credit** allowed from version &#x60;9.2.6&#x60;. | [optional] 
 **source_key** | **str** | The string key (marker) of the source (partner - api user) that created the order. Needed to limit the visibility of orders for external integration. | [optional] 
 **tips** | [**List[TipsPayment]**](TipsPayment.md) | Order tips components. | [optional] 
 

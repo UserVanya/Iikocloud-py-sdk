@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,17 +31,20 @@ class PriceListItem(BaseModel):
     """ # noqa: E501
     allowable_price_deviation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Allowable price deviation", alias="allowablePriceDeviation")
     container_id: Optional[StrictStr] = Field(default=None, description="Container/packaging identifier (GUID)", alias="containerId")
+    date_from: Optional[date] = Field(default=None, description="Price list start date (YYYY-MM-DD)", alias="dateFrom")
+    date_to: Optional[date] = Field(default=None, description="Price list end date (YYYY-MM-DD). null — indefinite", alias="dateTo")
     native_product_code: Optional[StrictStr] = Field(default=None, description="Our product code", alias="nativeProductCode")
     native_product_id: Optional[StrictStr] = Field(default=None, description="Our product identifier (GUID) matched to the supplier product", alias="nativeProductId")
     native_product_name: Optional[StrictStr] = Field(default=None, description="Our product name", alias="nativeProductName")
     native_product_num: Optional[StrictStr] = Field(default=None, description="Our product article/number", alias="nativeProductNum")
     price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Purchase price")
+    price_list_id: Optional[UUID] = Field(default=None, description="Supplier price list identifier (GUID). Required for update/delete", alias="priceListId")
     supplier_product_code: Optional[StrictStr] = Field(default=None, description="Supplier product code", alias="supplierProductCode")
     supplier_product_id: Optional[StrictStr] = Field(default=None, description="Supplier product identifier (GUID)", alias="supplierProductId")
     supplier_product_name: Optional[StrictStr] = Field(default=None, description="Supplier product name", alias="supplierProductName")
     supplier_product_num: Optional[StrictStr] = Field(default=None, description="Supplier product article/number", alias="supplierProductNum")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["allowablePriceDeviation", "containerId", "nativeProductCode", "nativeProductId", "nativeProductName", "nativeProductNum", "price", "supplierProductCode", "supplierProductId", "supplierProductName", "supplierProductNum"]
+    __properties: ClassVar[List[str]] = ["allowablePriceDeviation", "containerId", "dateFrom", "dateTo", "nativeProductCode", "nativeProductId", "nativeProductName", "nativeProductNum", "price", "priceListId", "supplierProductCode", "supplierProductId", "supplierProductName", "supplierProductNum"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,11 +106,14 @@ class PriceListItem(BaseModel):
         _obj = cls.model_validate({
             "allowablePriceDeviation": obj.get("allowablePriceDeviation"),
             "containerId": obj.get("containerId"),
+            "dateFrom": obj.get("dateFrom"),
+            "dateTo": obj.get("dateTo"),
             "nativeProductCode": obj.get("nativeProductCode"),
             "nativeProductId": obj.get("nativeProductId"),
             "nativeProductName": obj.get("nativeProductName"),
             "nativeProductNum": obj.get("nativeProductNum"),
             "price": obj.get("price"),
+            "priceListId": obj.get("priceListId"),
             "supplierProductCode": obj.get("supplierProductCode"),
             "supplierProductId": obj.get("supplierProductId"),
             "supplierProductName": obj.get("supplierProductName"),

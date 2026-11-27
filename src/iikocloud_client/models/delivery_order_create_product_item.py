@@ -34,7 +34,7 @@ class DeliveryOrderCreateProductItem(DeliveryOrderCreateItem):
     modifiers: Optional[List[Modifier]] = Field(default=None, description="Modifiers.")
     position_id: Optional[UUID] = Field(default=None, description="Unique identifier of the item in the order.  MUST be unique for the whole system. Therefore it must be generated with Guid.NewGuid().  > If sent null, it generates automatically on iikoTransport side.", alias="positionId")
     price: Union[StrictFloat, StrictInt] = Field(description="Price per item unit. Can be sent different from the price in the base menu.")
-    product_id: UUID = Field(description="ID of menu item.                Can be obtained by `/api/1/nomenclature` operation.", alias="productId")
+    product_id: UUID = Field(description="ID of menu item.                Can be obtained by `api/menu/v3/by_id` operation (`itemsGroups[].items[].productId`).  The same productId may appear in several item groups of one menu; this is by design and  does not affect order creation — the cash register treats all placements as one product.", alias="productId")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amount", "comboInformation", "comment", "productSizeId", "type", "modifiers", "positionId", "price", "productId"]
 

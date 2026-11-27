@@ -44,7 +44,7 @@ class ReserveOrderRequest(BaseModel):
     loyalty_info: Optional[DeliveryOrderCreateLoyaltyInfo] = Field(default=None, description="Information about Loyalty app.", alias="loyaltyInfo")
     menu_id: Optional[StrictStr] = Field(default=None, description="External menu ID.", alias="menuId")
     order_type_id: Optional[UUID] = Field(default=None, description="Order type ID.                 Can be obtained by `/api/1/deliveries/order_types` operation", alias="orderTypeId")
-    payments: Optional[List[Payment]] = Field(default=None, description="Order payment components.   > Type **LoyaltyCard** allowed from version `7.1.5`.")
+    payments: Optional[List[Payment]] = Field(default=None, description="Order payment components.  > Payment item type Credit is supported for delivery orders only.   > Type **LoyaltyCard** allowed from version `7.1.5`.   > Type **Credit** allowed from version `9.2.6`.")
     source_key: Optional[StrictStr] = Field(default=None, description="The string key (marker) of the source (partner - api user) that created the order. Needed to limit the visibility of orders for external integration.", alias="sourceKey")
     tips: Optional[List[TipsPayment]] = Field(default=None, description="Order tips components.")
     __properties: ClassVar[List[str]] = ["chequeAdditionalInfo", "combos", "discountsInfo", "externalData", "items", "loyaltyInfo", "menuId", "orderTypeId", "payments", "sourceKey", "tips"]

@@ -1,0 +1,1946 @@
+{
+  "equivalent_models": {
+    "FilterConditionV1": "FilterCondition"
+  },
+  "moves": [
+    {
+      "contract": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Timeout",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NomenclatureCategoryCreateRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NomenclatureCategoryWriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "from": "POST /api/nomenclature/v1/nomenclature/category/create",
+      "to": "POST /api/nomenclature/v1/category/create"
+    },
+    {
+      "contract": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Timeout",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NomenclatureCategoryDeleteRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NomenclatureCategoryWriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "from": "POST /api/nomenclature/v1/nomenclature/category/delete",
+      "to": "POST /api/nomenclature/v1/category/delete"
+    },
+    {
+      "contract": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Timeout",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NomenclatureCategoryListRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NomenclatureCategoryListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "from": "POST /api/nomenclature/v1/nomenclature/category/list",
+      "to": "POST /api/nomenclature/v1/category/list"
+    },
+    {
+      "contract": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Timeout",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NomenclatureCategoryRestoreRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NomenclatureCategoryWriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "from": "POST /api/nomenclature/v1/nomenclature/category/restore",
+      "to": "POST /api/nomenclature/v1/category/restore"
+    },
+    {
+      "contract": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Timeout",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NomenclatureCategoryUpdateRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NomenclatureCategoryWriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "from": "POST /api/nomenclature/v1/nomenclature/category/update",
+      "to": "POST /api/nomenclature/v1/category/update"
+    }
+  ],
+  "operations": {
+    "POST /api/1/access_token": {
+      "deprecated": true,
+      "description": "\n\n> Deprecated: use `/api/v2/access_token` instead.",
+      "parameters": [
+        {
+          "description": "Timeout in seconds.",
+          "in": "header",
+          "name": "Timeout",
+          "schema": {
+            "default": 15,
+            "example": 10,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Auth.GetAccessTokenRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Auth.GetAccessTokenResponse"
+              }
+            }
+          },
+          "description": "Success"
+        },
+        "400": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Bad Request"
+        },
+        "401": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Unauthorized"
+        },
+        "408": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Request Timeout"
+        },
+        "500": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Server Error"
+        }
+      },
+      "summary": "Retrieve session key for API user.",
+      "tags": [
+        "Authorization"
+      ]
+    },
+    "POST /api/1/nomenclature": {
+      "deprecated": true,
+      "description": "> Sourced from RMS Data Exchange Export menu.\n\n > Restriction group: `Data: menu`.\n\n> Deprecated, use `api/menu/v3/by_id` method instead.",
+      "parameters": [
+        {
+          "description": "Authorization token.",
+          "in": "header",
+          "name": "Authorization",
+          "required": true,
+          "schema": {
+            "example": "Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Timeout in seconds.",
+          "in": "header",
+          "name": "Timeout",
+          "schema": {
+            "default": 15,
+            "example": 10,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.NomenclatureRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.NomenclatureResponse"
+              }
+            }
+          },
+          "description": "Success"
+        },
+        "400": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Bad Request"
+        },
+        "401": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Unauthorized"
+        },
+        "408": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Request Timeout"
+        },
+        "500": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"
+              }
+            }
+          },
+          "description": "Server Error"
+        }
+      },
+      "summary": "Menu.",
+      "tags": [
+        "Menu"
+      ]
+    }
+  },
+  "previous_tags": {
+    "POST /api/1/employees/couriers": [
+      "Employees"
+    ],
+    "POST /api/1/employees/couriers/active_location": [
+      "Employees"
+    ],
+    "POST /api/1/employees/couriers/active_location/by_terminal": [
+      "Employees"
+    ],
+    "POST /api/1/employees/couriers/by_role": [
+      "Employees"
+    ],
+    "POST /api/1/employees/couriers/locations/by_time_offset": [
+      "Employees"
+    ],
+    "POST /api/1/employees/info": [
+      "Employees"
+    ],
+    "POST /api/1/employees/shift/clockin": [
+      "Employees"
+    ],
+    "POST /api/1/employees/shift/clockout": [
+      "Employees"
+    ],
+    "POST /api/1/employees/shift/is_open": [
+      "Employees"
+    ],
+    "POST /api/1/employees/shifts/by_courier": [
+      "Employees"
+    ],
+    "POST /api/inventory/v1/costings/calculate": [
+      "Inventory.OutgoingInvoices"
+    ]
+  },
+  "schema_adjustments": [
+    {
+      "path": [
+        "properties",
+        "productId",
+        "format"
+      ],
+      "schema": "CostPriceItem",
+      "upstream": "uuid"
+    },
+    {
+      "path": [
+        "properties",
+        "storeId",
+        "format"
+      ],
+      "schema": "CostPriceItem",
+      "upstream": "uuid"
+    },
+    {
+      "path": [
+        "properties",
+        "organizationId",
+        "format"
+      ],
+      "schema": "GetCostPricesRequest",
+      "upstream": "uuid"
+    },
+    {
+      "path": [
+        "properties",
+        "productId",
+        "format"
+      ],
+      "schema": "PriceItem",
+      "upstream": "uuid"
+    },
+    {
+      "path": [
+        "properties",
+        "storeId",
+        "format"
+      ],
+      "schema": "PriceItem",
+      "upstream": "uuid"
+    },
+    {
+      "path": [
+        "required"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.Licensing.OrganizationLicenseInfo",
+      "sdk": [
+        "organizationId",
+        "licenses"
+      ],
+      "upstream": [
+        "organizationId",
+        "isChain",
+        "licenses"
+      ]
+    },
+    {
+      "path": [
+        "properties",
+        "isDeleted",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.AllergenGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "isMainGroup",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboComponentGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "skipStep",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboComponentGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "priceModificationAmount",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboComponentProduct",
+      "upstream": 0
+    },
+    {
+      "path": [
+        "properties",
+        "isHidden",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboSize",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "selectSeveralTags",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.CustomerTagGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "comboId"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Item",
+      "sdk": {
+        "description": "Combo meal ID (from the Menu.combos[] array).\r\nREQUIRED for combo meals (itemType = \"COMBO\").\r\nNULL for regular products.",
+        "nullable": true,
+        "type": "string"
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "itemType"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Item",
+      "sdk": {
+        "description": "Item type: \"PRODUCT\" (default), \"COMBO\".\r\nIf not set (null), treated as PRODUCT for backward compatibility with the old menu schema.",
+        "nullable": true,
+        "type": "string"
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "sizes"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Item",
+      "sdk": {
+        "description": "Combo sizes with visual information (images, visibility).\r\nUsed only when itemType = \"COMBO\".\r\nIgnored for PRODUCT (sizePrices[] is used instead).\r\nContains information specific to placement in a group.",
+        "items": {
+          "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboSize"
+        },
+        "nullable": true,
+        "type": "array"
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "isHidden",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Item",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "image"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ItemsGroup",
+      "sdk": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.Image"
+          }
+        ],
+        "description": "Group image. Replaces ButtonImageUrl.",
+        "nullable": true
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "isHidden",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ItemsGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "combos"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.MenuV3",
+      "sdk": {
+        "description": "Combo meals.",
+        "items": {
+          "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.Combo"
+        },
+        "nullable": true,
+        "type": "array"
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "image"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.MenuV3",
+      "sdk": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.Image"
+          }
+        ],
+        "description": "Menu image. Replaces ButtonImageUrl.",
+        "nullable": true
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "image"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Modifier",
+      "sdk": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.Image"
+          }
+        ],
+        "description": "Modifier image. Replaces ButtonImageUrl.\r\nMay be overridden by iikoTransport.PublicApi.Contracts.NomenclatureV3.ModifierItem.Image.",
+        "nullable": true
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "independentQuantity",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Modifier",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "isMarked",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Modifier",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "childModifiersHaveMinMaxRestrictions",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ModifierGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "isHidden",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ModifierGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "splittable",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ModifierGroup",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "image"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ModifierItem",
+      "sdk": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.Image"
+          }
+        ],
+        "description": "Modifier image. Replaces ButtonImageUrl.\r\nIf null, the value is taken from the reference Modifier with the same Id.",
+        "nullable": true
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "canSetOpenPrice",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Product",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "isMarked",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Product",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "splittable",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Product",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "useBalanceForSell",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Product",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "isDeleted",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.ProductCategory",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "defaultQuantity",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Restrictions",
+      "upstream": 0
+    },
+    {
+      "path": [
+        "properties",
+        "freeQuantity",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Restrictions",
+      "upstream": 0
+    },
+    {
+      "path": [
+        "properties",
+        "hideIfDefaultQuantity",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Restrictions",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "maxQuantity",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Restrictions",
+      "upstream": 0
+    },
+    {
+      "path": [
+        "properties",
+        "minQuantity",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.Restrictions",
+      "upstream": 0
+    },
+    {
+      "path": [
+        "properties",
+        "image"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.SizePrice",
+      "sdk": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.NomenclatureV3.Image"
+          }
+        ],
+        "description": "Product size image. Replaces ButtonImageUrl.",
+        "nullable": true
+      }
+    },
+    {
+      "path": [
+        "properties",
+        "isDefault",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.SizePrice",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "isHidden",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.SizePrice",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "measureUnitType",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.SizePrice",
+      "upstream": "GRAM"
+    },
+    {
+      "path": [
+        "properties",
+        "weight",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.SizePrice",
+      "upstream": 0
+    },
+    {
+      "path": [
+        "properties",
+        "isDeleted",
+        "default"
+      ],
+      "schema": "iikoTransport.PublicApi.Contracts.NomenclatureV3.TaxCategory",
+      "upstream": false
+    },
+    {
+      "path": [
+        "properties",
+        "filters",
+        "items",
+        "$ref"
+      ],
+      "schema": "StoresListRequest",
+      "sdk": "#/components/schemas/FilterCondition",
+      "upstream": "#/components/schemas/FilterConditionV1"
+    }
+  ],
+  "schemas": {
+    "iikoTransport.PublicApi.Contracts.Auth.GetAccessTokenRequest": {
+      "additionalProperties": false,
+      "description": "Authentication token request.",
+      "properties": {
+        "apiLogin": {
+          "description": "API key. It is set in iikoWeb.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiLogin"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Auth.GetAccessTokenResponse": {
+      "additionalProperties": false,
+      "description": "Response to authentication token request.",
+      "properties": {
+        "correlationId": {
+          "description": "Operation ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "token": {
+          "description": "Authentication token. The standard token lifetime is 1 hour.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "correlationId",
+        "token"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Errors.ErrorResponse": {
+      "additionalProperties": false,
+      "description": "Error response.",
+      "properties": {
+        "correlationId": {
+          "description": "Operation ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "error": {
+          "description": "Error code.",
+          "nullable": true,
+          "type": "string"
+        },
+        "errorDescription": {
+          "description": "Error text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "correlationId",
+        "errorDescription"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.ChildModifierInfo": {
+      "additionalProperties": false,
+      "description": "Child modifier details.",
+      "properties": {
+        "defaultAmount": {
+          "description": "Default quantity.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        },
+        "freeOfChargeAmount": {
+          "description": "Free of charge amount. This field is supported since 7.2.4 iikoRMS version.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        },
+        "hideIfDefaultAmount": {
+          "description": "Hide if default amount applied. This field is supported since 7.2.4 iikoRMS version.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "id": {
+          "description": "ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "maxAmount": {
+          "description": "Maximum quantity.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "minAmount": {
+          "description": "Minimum quantity.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "required": {
+          "description": "Required availability.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "splittable": {
+          "description": "Modifier can be split. This field is supported since 7.2.4 iikoRMS version.",
+          "nullable": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "minAmount",
+        "maxAmount"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.GroupModifierInfo": {
+      "additionalProperties": false,
+      "description": "Information on group of modifiers.",
+      "properties": {
+        "childModifiers": {
+          "description": "List of child modifiers.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.ChildModifierInfo"
+          },
+          "type": "array"
+        },
+        "childModifiersHaveMinMaxRestrictions": {
+          "description": "Presence of max/min quantity limitations of child modifiers.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "defaultAmount": {
+          "description": "Amount by default. This field is supported since 7.2.4 iikoRMS version.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        },
+        "freeOfChargeAmount": {
+          "description": "Free amount. This field is supported since 7.2.4 iikoRMS version.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        },
+        "hideIfDefaultAmount": {
+          "description": "Hide if the amount is by default. This field is supported since 7.2.4 iikoRMS version.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "id": {
+          "description": "ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "maxAmount": {
+          "description": "Maximum quantity.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "minAmount": {
+          "description": "Minimum quantity.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "required": {
+          "description": "Required availability.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "splittable": {
+          "description": "Modifier can be split. This field is supported since 7.2.4 iikoRMS version.",
+          "nullable": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "minAmount",
+        "maxAmount",
+        "required",
+        "childModifiers"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.NomenclatureRequest": {
+      "additionalProperties": false,
+      "description": "Request for stock list by organization.",
+      "properties": {
+        "organizationId": {
+          "description": "Organization ID.\r\n            \r\nCan be obtained by `/api/1/organizations` operation.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "startRevision": {
+          "description": "The revision (version) of the menu saved on the integration side.\r\nUse `0` for the first request for each organization. In every subsequent request,\r\nthe `startRevision` field should contain the value of the `revision` field received\r\nin the response to the previous request.",
+          "example": "0 or value from previous request",
+          "format": "int64",
+          "nullable": true,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "organizationId"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.NomenclatureResponse": {
+      "additionalProperties": false,
+      "description": "Response with stock lists.",
+      "properties": {
+        "correlationId": {
+          "description": "Operation ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "groups": {
+          "description": "Stock list group.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.ProductsGroupInfo"
+          },
+          "type": "array"
+        },
+        "productCategories": {
+          "description": "Menu item category.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.ProductCategoryInfo"
+          },
+          "type": "array"
+        },
+        "products": {
+          "description": "Menu items and modifiers.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.ProductInfo"
+          },
+          "type": "array"
+        },
+        "revision": {
+          "description": "The revison (version) of the menu recevied in the response of the request.\r\nThis value should be saved by the integration and passed in the `startRevision` field\r\nof the next menu request. If the values in `revision` and `startRevision` are the same,\r\nit means there have been no changes to the menu since the previous request.\r\nIn this case, the `groups`, `productCategories`, `products` and `sizes` fields\r\nwill not contain any data.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "sizes": {
+          "description": "Item sizes.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.Size"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "correlationId",
+        "groups",
+        "productCategories",
+        "products",
+        "sizes",
+        "revision"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.OrderItemType": {
+      "description": "Flag that determines dish linkage with modifiers scheme.",
+      "enum": [
+        "Product",
+        "Compound"
+      ],
+      "title": " ",
+      "type": "string"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.Price": {
+      "additionalProperties": false,
+      "description": "Price per this item size.",
+      "properties": {
+        "currentPrice": {
+          "description": "Current price.",
+          "format": "double",
+          "type": "number"
+        },
+        "isIncludedInMenu": {
+          "description": "Is on the menu.",
+          "type": "boolean"
+        },
+        "nextDatePrice": {
+          "description": "New price validity start date (Local for the terminal).",
+          "example": "2019-08-24 14:15:22.123",
+          "format": "yyyy-MM-dd HH:mm:ss.fff",
+          "nullable": true,
+          "type": "string"
+        },
+        "nextIncludedInMenu": {
+          "description": "Will be on the menu in the future.",
+          "type": "boolean"
+        },
+        "nextPrice": {
+          "description": "New price",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "currentPrice",
+        "isIncludedInMenu",
+        "nextIncludedInMenu"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.ProductCategoryInfo": {
+      "additionalProperties": false,
+      "description": "DTO for outside transferring of product category details.",
+      "properties": {
+        "id": {
+          "description": "Product category ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "isDeleted": {
+          "description": "Is deleted attribute.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "isDeleted"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.ProductInfo": {
+      "additionalProperties": false,
+      "description": "DTO for outside transferring of external menu item details.",
+      "properties": {
+        "additionalInfo": {
+          "description": "Additional information.",
+          "nullable": true,
+          "type": "string"
+        },
+        "canSetOpenPrice": {
+          "description": "Open price.",
+          "type": "boolean"
+        },
+        "carbohydratesAmount": {
+          "description": "Carbohydrate per 100g.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "carbohydratesFullAmount": {
+          "description": "Carbohydrate per item.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "code": {
+          "description": "SKU.",
+          "nullable": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "Description.",
+          "nullable": true,
+          "type": "string"
+        },
+        "doNotPrintInCheque": {
+          "description": "Do not print on bill.",
+          "type": "boolean"
+        },
+        "energyAmount": {
+          "description": "Calories per 100g.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "energyFullAmount": {
+          "description": "Calories per item.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "fatAmount": {
+          "description": "Fat per 100g.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "fatFullAmount": {
+          "description": "Fat per item.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "fullNameEnglish": {
+          "description": "Full name in a foreign language.",
+          "nullable": true,
+          "type": "string"
+        },
+        "groupId": {
+          "description": "Stock list group in RMS.",
+          "format": "uuid",
+          "nullable": true,
+          "type": "string"
+        },
+        "groupModifiers": {
+          "description": "Modifier groups.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.GroupModifierInfo"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "imageLinks": {
+          "description": "Links to images.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "isDeleted": {
+          "description": "Is-Deleted attribute.",
+          "type": "boolean"
+        },
+        "measureUnit": {
+          "description": "Item's unit of measurement.",
+          "type": "string"
+        },
+        "modifierSchemaId": {
+          "description": "Modifier schema's ID.",
+          "format": "uuid",
+          "nullable": true,
+          "type": "string"
+        },
+        "modifierSchemaName": {
+          "description": "Modifier schema's name.",
+          "nullable": true,
+          "type": "string"
+        },
+        "modifiers": {
+          "description": "Modifiers.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.SimpleModifierInfo"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name.",
+          "type": "string"
+        },
+        "order": {
+          "description": "Product's order (priority) in menu.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "orderItemType": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.OrderItemType"
+            }
+          ],
+          "description": "Product or compound. Depends on modifiers scheme existence."
+        },
+        "parentGroup": {
+          "description": "External menu group.",
+          "format": "uuid",
+          "nullable": true,
+          "type": "string"
+        },
+        "paymentSubject": {
+          "description": "Payment subject.",
+          "nullable": true,
+          "type": "string"
+        },
+        "productCategoryId": {
+          "description": "Product category in RMS.",
+          "format": "uuid",
+          "nullable": true,
+          "type": "string"
+        },
+        "proteinsAmount": {
+          "description": "Protein per 100g.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "proteinsFullAmount": {
+          "description": "Protein per item.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        },
+        "seoDescription": {
+          "description": "SEO description for client.",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoKeywords": {
+          "description": "SEO key words.",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoText": {
+          "description": "SEO text for robots.",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoTitle": {
+          "description": "SEO header.",
+          "nullable": true,
+          "type": "string"
+        },
+        "sizePrices": {
+          "description": "Prices.",
+          "items": {
+            "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.SizePrice"
+          },
+          "type": "array"
+        },
+        "splittable": {
+          "description": "Is product splittable.",
+          "type": "boolean"
+        },
+        "tags": {
+          "description": "Tags.",
+          "items": {
+            "type": "string"
+          },
+          "nullable": true,
+          "type": "array"
+        },
+        "type": {
+          "description": "dish | good | modifier.",
+          "nullable": true,
+          "type": "string"
+        },
+        "useBalanceForSell": {
+          "description": "Weighed product.",
+          "type": "boolean"
+        },
+        "weight": {
+          "description": "Item weight.",
+          "format": "double",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "splittable",
+        "useBalanceForSell",
+        "canSetOpenPrice",
+        "id",
+        "name"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.ProductsGroupInfo": {
+      "additionalProperties": false,
+      "description": "DTO for outside transferring of external menu group details.",
+      "properties": {
+        "additionalInfo": {
+          "description": "Additional information.",
+          "nullable": true,
+          "type": "string"
+        },
+        "code": {
+          "description": "SKU.",
+          "nullable": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "Description.",
+          "nullable": true,
+          "type": "string"
+        },
+        "id": {
+          "description": "ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "imageLinks": {
+          "description": "Links to images.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "isDeleted": {
+          "description": "Is-Deleted attribute.",
+          "type": "boolean"
+        },
+        "isGroupModifier": {
+          "description": "Is group modifier attribute.\r\n* true - group modifier.\r\n* false - external menu group.",
+          "type": "boolean"
+        },
+        "isIncludedInMenu": {
+          "description": "On-the-menu attribute.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name.",
+          "type": "string"
+        },
+        "order": {
+          "description": "Group's order (priority) in menu.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "parentGroup": {
+          "description": "Parent group.",
+          "format": "uuid",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoDescription": {
+          "description": "SEO description for client.",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoKeywords": {
+          "description": "SEO key words.",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoText": {
+          "description": "SEO text for robots.",
+          "nullable": true,
+          "type": "string"
+        },
+        "seoTitle": {
+          "description": "SEO header.",
+          "nullable": true,
+          "type": "string"
+        },
+        "tags": {
+          "description": "Tags.",
+          "items": {
+            "type": "string"
+          },
+          "nullable": true,
+          "type": "array"
+        }
+      },
+      "required": [
+        "imageLinks",
+        "order",
+        "isIncludedInMenu",
+        "isGroupModifier",
+        "id",
+        "name"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.SimpleModifierInfo": {
+      "additionalProperties": false,
+      "description": "Modifier details.",
+      "properties": {
+        "defaultAmount": {
+          "description": "Default quantity.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        },
+        "freeOfChargeAmount": {
+          "description": "Free of charge amount. This field is supported since 7.2.4 iikoRMS version.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        },
+        "hideIfDefaultAmount": {
+          "description": "Hide if default amount applied. This field is supported since 7.2.4 iikoRMS version.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "id": {
+          "description": "ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "maxAmount": {
+          "description": "Maximum quantity.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "minAmount": {
+          "description": "Minimum quantity.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "required": {
+          "description": "Required availability.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "splittable": {
+          "description": "Modifier can be split. This field is supported since 7.2.4 iikoRMS version.",
+          "nullable": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "minAmount",
+        "maxAmount"
+      ],
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.Size": {
+      "additionalProperties": false,
+      "description": "Item size.",
+      "properties": {
+        "id": {
+          "description": "ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "isDefault": {
+          "description": "Is the default size in the size scale.",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name.",
+          "type": "string"
+        },
+        "priority": {
+          "description": "Priority (serial number) of the size in the size scale.",
+          "format": "int32",
+          "nullable": true,
+          "type": "integer"
+        }
+      },
+      "title": " ",
+      "type": "object"
+    },
+    "iikoTransport.PublicApi.Contracts.Nomenclature.SizePrice": {
+      "additionalProperties": false,
+      "description": "Price per item size.",
+      "properties": {
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Nomenclature.Price"
+            }
+          ],
+          "description": "Price per this item size."
+        },
+        "sizeId": {
+          "description": "Item size ID.",
+          "format": "uuid",
+          "nullable": true,
+          "type": "string"
+        }
+      },
+      "required": [
+        "sizeId",
+        "price"
+      ],
+      "title": " ",
+      "type": "object"
+    }
+  }
+}

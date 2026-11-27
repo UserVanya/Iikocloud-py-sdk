@@ -55,6 +55,7 @@ class TestItemsGroup(unittest.TestCase):
                         labels = [
                             ''
                             ], 
+                        legal_requirements = null, 
                         menu_item_id = '', 
                         modifier_groups = [
                             iikocloud_client.models.iiko_transport/public_api/contracts/nomenclature_v3/modifier_group.iikoTransport.PublicApi.Contracts.NomenclatureV3.ModifierGroup(
@@ -82,6 +83,7 @@ class TestItemsGroup(unittest.TestCase):
                                 splittable = True, )
                             ], 
                         name = '', 
+                        okpd2_code = '', 
                         product_id = '', 
                         size_prices = [
                             iikocloud_client.models.iiko_transport/public_api/contracts/nomenclature_v3/size_price.iikoTransport.PublicApi.Contracts.NomenclatureV3.SizePrice(

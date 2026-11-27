@@ -38,6 +38,7 @@ class TestGetLicenseListResponse(unittest.TestCase):
                 correlation_id = '',
                 organization_licenses = [
                     iikocloud_client.models.iiko_transport/public_api/contracts/licensing/organization_license_info.iikoTransport.PublicApi.Contracts.Licensing.OrganizationLicenseInfo(
+                        is_chain = True, 
                         licenses = [
                             iikocloud_client.models.iiko_transport/public_api/contracts/licensing/license_item.iikoTransport.PublicApi.Contracts.Licensing.LicenseItem(
                                 expires = '2019-08-24 14:15:22.123', 
@@ -54,6 +55,7 @@ class TestGetLicenseListResponse(unittest.TestCase):
                 correlation_id = '',
                 organization_licenses = [
                     iikocloud_client.models.iiko_transport/public_api/contracts/licensing/organization_license_info.iikoTransport.PublicApi.Contracts.Licensing.OrganizationLicenseInfo(
+                        is_chain = True, 
                         licenses = [
                             iikocloud_client.models.iiko_transport/public_api/contracts/licensing/license_item.iikoTransport.PublicApi.Contracts.Licensing.LicenseItem(
                                 expires = '2019-08-24 14:15:22.123', 
